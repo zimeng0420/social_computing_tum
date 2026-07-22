@@ -1,0 +1,21 @@
+{
+  "course": "Social Computing",
+  "subtitle": "Social Computing / Social Gaming Exam Q&A Review",
+  "exams": ["SS20", "RT20", "ET21", "Ctx", "SG", "SM", "Dense", "Cent", "MClust", "GClust", "CN", "SRTS", "SSP", "GT"],
+  "chapters": [
+    { "id": "ch01", "roman": "I", "title": "Social & Mobile Context", "file": "ch01_context.json", "status": "ready" },
+    { "id": "ch02", "roman": "II", "title": "Social Games & Gamification", "file": "ch02_social_games.json", "status": "ready" },
+    { "id": "ch03", "roman": "III", "title": "Social Media & Social Semantic Web", "file": "ch03_social_media.json", "status": "ready" },
+    { "id": "ch04", "roman": "IV", "title": "SNA — Dense Subnetworks", "file": "ch04_dense_subnetworks.json", "status": "ready" },
+    { "id": "ch05", "roman": "V", "title": "SNA — Centrality", "file": "ch05_centrality.json", "status": "ready" },
+    { "id": "ch06", "roman": "VI", "title": "Metric Clustering & GMM", "file": "ch06_metric_clustering.json", "status": "ready" },
+    { "id": "ch07", "roman": "VII", "title": "SNA — Graph Clustering", "file": "ch07_graph_clustering.json", "status": "ready" },
+    { "id": "ch08", "roman": "VIII", "title": "Complex Networks — Properties & Models", "file": "ch08_complex_networks.json", "status": "ready" },
+    { "id": "ch09", "roman": "IX", "title": "Social Relations in Time & Space", "file": "ch09_relations_time_space.json", "status": "ready" },
+    { "id": "ch10", "roman": "X", "title": "Social Signal Processing", "file": "ch10_social_signal_processing.json", "status": "ready" },
+    { "id": "ch11", "roman": "XI", "title": "Game Theory Basics", "file": "ch11_game_theory.json", "status": "ready" },
+    { "id": "ch12", "roman": "M1", "title": "📝 Past Exam — Endterm SS2020", "file": "ch12_exam_ss20.json", "status": "ready" },
+    { "id": "ch13", "roman": "M2", "title": "📝 Past Exam — Retake 2020", "file": "ch13_exam_rt20.json", "status": "ready" },
+    { "id": "ch14", "roman": "M3", "title": "📝 Past Exam — Endterm SS2021", "file": "ch14_exam_et21.json", "status": "ready" }
+  ]
+}

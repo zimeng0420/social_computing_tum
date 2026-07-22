@@ -1,0 +1,235 @@
+{
+  "id": "ch07",
+  "roman": "VII",
+  "title": "SNA — Graph Clustering",
+  "blurb": "★★★ Clustering the graph itself (not points in a metric space): agglomerative vs divisive strategies, Girvan-Newman modularity $Q$, edge-betweenness partitioning, and a weighted performance/quality measure. Recurring exam ground — RT20/SS20/ET21 all drew from here.",
+  "knowledge_points": [
+    {
+      "id": "agglomerative-vs-divisive",
+      "title": "🔀 Agglomerative vs. divisive graph clustering",
+      "recap": "Graph clustering partitions the vertices of a graph directly, using edges/weights as the similarity signal. **Agglomerative** (bottom-up) starts with every node as its own cluster and repeatedly **merges** the pair whose merge best improves an objective (e.g. modularity gain). **Divisive / splitting** (top-down) starts with one big cluster and repeatedly **cuts** it. A third family, **shifting-based** (local search), moves individual nodes between existing clusters to refine a partition.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P4.1"],
+          "q": "Why are **agglomerative** (bottom-up) graph-clustering algorithms considered *easier* than **splitting**-based (top-down) ones?",
+          "answer": "At each step an agglomerative method only has to pick the **best merge** among a small, well-defined set of candidate pairs — typically pairs of clusters joined by an edge — which is a **local, greedy decision** that is cheap to evaluate and to update incrementally. A splitting method instead has to decide **how to cut** a set: for a cluster of $n$ nodes there are exponentially many ways ($\\approx 2^{n-1}$) to split it, and finding a good (e.g. balanced min-cut / minimum-normalized-cut) partition is a **global, combinatorially hard problem** (graph bisection / balanced partitioning is NP-hard) that needs global information such as all-pairs shortest paths. So the search space of \"which two clusters to merge\" is far smaller and more tractable than \"how to optimally split this cluster.\"",
+          "extend": "Merging = pick best of O(edges) local moves; splitting = choose 1 of ~2^n cuts.",
+          "tags": ["Agglomerative", "Divisive", "Complexity"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P4.1"],
+          "q": "Should **shifting**-based methods be used as the **sole** graph-clustering approach? Justify.",
+          "answer": "**No.** Shifting-based methods only **refine an existing partition** by moving individual nodes between clusters to improve an objective; they presuppose an **initial clustering** (and even a fixed number of clusters) and cannot build one from scratch. Being pure **local search**, they get trapped in **local optima** and are sensitive to the starting point. They are best used as a **post-processing / refinement** step on top of an agglomerative or divisive result — not standalone.",
+          "extend": "Shifting refines, it doesn't create — combine it, don't rely on it alone.",
+          "tags": ["Shifting", "LocalSearch", "Refinement"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "In your own words, contrast the **agglomerative** and **divisive** strategies for graph clustering, naming one algorithm of each type.",
+          "answer": "**Agglomerative (bottom-up):** begin with $n$ singleton clusters and iteratively **merge** the two clusters that most improve the objective, producing a dendrogram from the leaves up (e.g. **greedy modularity maximization / fast-greedy**). **Divisive (top-down):** begin with the whole vertex set as one cluster and iteratively **remove edges / cut** to split it, producing a dendrogram from the root down (e.g. the **Girvan-Newman edge-betweenness** algorithm). Both yield a hierarchy; you then pick the level (cut of the dendrogram) that maximizes a quality measure such as modularity $Q$.",
+          "extend": "Bottom-up merges leaves upward; top-down cuts the root downward — both give a dendrogram.",
+          "tags": ["Agglomerative", "Divisive", "Dendrogram"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Which statement about the three graph-clustering strategies is **correct**?",
+          "answer": "Divisive methods must solve a hard cut problem, which is exactly why agglomerative merging is preferred as the cheaper local decision; shifting is refinement, not a from-scratch clusterer.",
+          "options": [
+            {"text": "A divisive step must choose how to cut a cluster, a search space that grows exponentially with cluster size, whereas an agglomerative step only picks the best of a small set of merges.", "correct": true},
+            {"text": "Agglomerative methods start from one cluster and split it; divisive methods start from singletons and merge them.", "correct": false},
+            {"text": "Shifting-based methods build a clustering from scratch and therefore need no initial partition.", "correct": false},
+            {"text": "Divisive methods are provably faster than agglomerative ones because they need only local information.", "correct": false}
+          ],
+          "extend": "Cut = exponential/global/hard; merge = local/cheap; shift = refine-only.",
+          "tags": ["Agglomerative", "Divisive", "Shifting"]
+        }
+      ]
+    },
+    {
+      "id": "modularity",
+      "title": "📊 Modularity $Q$ (Girvan-Newman)",
+      "recap": "**Modularity** measures how much better a given community partition is than a **random** graph with the same degree/community edge-end distribution. Define $e_{ij}=|E(C_i,C_j)|/|E|$ = fraction of all edges running between communities $i$ and $j$, and $a_i=\\sum_j e_{ij}$ = fraction of edge-ends attached to community $i$. Then $Q=\\sum_i\\left(e_{ii}-a_i^2\\right)$. High $Q$ (roughly $Q>0.3$) signals real community structure; $Q\\approx 0$ means the partition is no better than random. Maximizing $Q$ is the standard criterion for choosing where to cut a dendrogram.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P4.1"],
+          "q": "Modularity is $Q=\\sum_i\\left(e_{ii}-a_i^2\\right)$. Explain the **idea** behind this expression and the meaning of the constituents $e_{ii}$ and $a_i^2$.",
+          "answer": "**Idea:** compare the **observed** fraction of intra-community edges with the fraction you would **expect by chance** under a random graph that preserves the communities' edge-end counts; a good partition has many more internal edges than random, so $Q$ is large. \n\n- $e_{ii}=|E(C_i,C_i)|/|E|$ is the **fraction of all edges that fall inside community $i$** (both endpoints in $C_i$) — the *observed* internal density. \n- $a_i=\\sum_j e_{ij}$ is the fraction of edge-ends touching community $i$; $a_i^2$ is therefore the **expected fraction of edges lying inside $i$ if edges were rewired at random** (an edge lands in $i$ only if *both* of its independent ends attach to $i$, probability $a_i\\cdot a_i$). \n\nSumming $e_{ii}-a_i^2$ over communities gives observed-minus-expected internal edge fraction. $Q>0$ (notably $\\gtrsim 0.3$) means significantly more internal edges than chance; $Q\\approx 0$ means the partition is no better than random.",
+          "extend": "Observed internal edges ($e_{ii}$) minus random-wiring expectation ($a_i^2$), summed over communities.",
+          "tags": ["Modularity", "GirvanNewman", "NullModel"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Define the quantities $e_{ij}$ and $a_i$ used in the modularity formula, and state why $Q$ is computed as a **sum over the diagonal** $e_{ii}$ rather than over all $e_{ij}$.",
+          "answer": "$e_{ij}=|E(C_i,C_j)|/|E|$ is the **fraction of edges connecting community $i$ to community $j$**, so the matrix $(e_{ij})$ normalizes to $\\sum_{ij}e_{ij}=1$. $a_i=\\sum_j e_{ij}$ is the **fraction of edge-ends attached to community $i$** (the row sum). Only the **diagonal** $e_{ii}$ matters because community quality is about edges *within* a community: a good clustering concentrates edges on the diagonal. Off-diagonal $e_{ij}$ ($i\\neq j$) are inter-community edges, which are precisely what a good partition should *minimize*, so they enter only implicitly through $a_i$.",
+          "extend": "Diagonal = good (internal); off-diagonal = bad (bridges) and only feeds $a_i$.",
+          "tags": ["Modularity", "Notation"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "A partition yields $Q\\approx 0$. What does this most directly indicate?",
+          "answer": "$Q$ is observed-minus-expected internal edge fraction; $Q\\approx0$ means the internal-edge density equals the random-wiring expectation, i.e. no community structure is captured — regardless of how many clusters there are.",
+          "options": [
+            {"text": "The number of intra-community edges is about what random wiring with the same edge-end distribution would produce, so the partition captures essentially no community structure.", "correct": true},
+            {"text": "The graph has no edges at all.", "correct": false},
+            {"text": "The partition is optimal, since $Q=0$ is the maximum modularity.", "correct": false},
+            {"text": "Every community is a clique.", "correct": false}
+          ],
+          "extend": "$Q\\approx0$ ⇒ no better than random; $Q\\gtrsim0.3$ ⇒ genuine structure.",
+          "tags": ["Modularity", "Interpretation"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "How is modularity $Q$ used to decide **where to cut** the dendrogram produced by a hierarchical (e.g. Girvan-Newman) algorithm?",
+          "answer": "Each level of the dendrogram corresponds to one candidate partition of the graph. You **evaluate $Q$ at every level** and select the cut with the **maximum $Q$** as the final clustering. This turns the hierarchy into a concrete answer without needing to pre-specify the number of communities: the modularity peak indicates the most 'natural' scale of community structure.",
+          "extend": "Sweep the dendrogram, keep the level where $Q$ peaks.",
+          "tags": ["Modularity", "Dendrogram", "ModelSelection"]
+        }
+      ]
+    },
+    {
+      "id": "edge-betweenness-gn",
+      "title": "✂️ Edge-betweenness (Girvan-Newman) divisive algorithm",
+      "recap": "The **Girvan-Newman** divisive algorithm removes edges to reveal communities. **Edge betweenness** of an edge = the number of shortest paths (over all node pairs) that pass through it. Bridges between communities carry a large share of inter-community shortest paths, so they have **high** betweenness. The algorithm: (1) compute betweenness of all edges, (2) remove the edge with the highest value, (3) recompute, (4) repeat until the graph falls apart — building a dendrogram whose best cut is chosen by modularity $Q$.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["GClust"],
+          "q": "Describe the **Girvan-Newman edge-betweenness** algorithm and state its output.",
+          "answer": "It is a **divisive** (top-down) method. Steps: (1) compute the **edge betweenness** of every edge — the number of shortest paths between all node pairs that traverse that edge; (2) **remove the edge with the highest betweenness**; (3) **recompute** betweenness for the changed graph; (4) repeat until no edges remain. Removing high-betweenness edges progressively disconnects the graph, and the sequence of splits forms a **dendrogram**. The final clustering is the dendrogram level with **maximum modularity $Q$**.",
+          "extend": "Rip out the busiest bridge, recompute, repeat → dendrogram → cut at max $Q$.",
+          "tags": ["GirvanNewman", "EdgeBetweenness", "Divisive"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Why does an edge with **high betweenness** tend to lie *between* communities rather than inside one? And why must betweenness be **recomputed** after every removal?",
+          "answer": "Within a dense community there are **many alternative short paths**, so no single internal edge carries a large fraction of them. Between two communities, shortest paths connecting the two sides are funneled through the **few bridge edges**, so those edges accumulate very **high betweenness**. Recomputation is required because removing a bridge **reroutes** all the shortest paths that used it onto other edges; without recomputing, the next-highest edge from the old ranking might no longer be the true bottleneck, so betweenness must be updated each iteration.",
+          "extend": "Bridges are shortest-path bottlenecks; cutting one reshuffles the load, so recompute.",
+          "tags": ["EdgeBetweenness", "Bridges"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "In the Girvan-Newman algorithm, which edge is removed at each step, and what makes the method expensive?",
+          "answer": "It removes the maximum-betweenness edge, and cost comes from recomputing all-pairs shortest-path betweenness after every single removal.",
+          "options": [
+            {"text": "The edge with the highest betweenness; it is costly because edge betweenness (an all-pairs shortest-path computation) must be recomputed after every removal.", "correct": true},
+            {"text": "The edge with the lowest weight; it is cheap because betweenness is computed only once.", "correct": false},
+            {"text": "A random edge; the cost is dominated by sorting the edges.", "correct": false},
+            {"text": "The edge inside the densest community; it is costly because of clique detection.", "correct": false}
+          ],
+          "extend": "Max-betweenness edge out each round; recompute all-pairs = the expensive part.",
+          "tags": ["GirvanNewman", "Complexity"]
+        }
+      ]
+    },
+    {
+      "id": "performance-quality-measure",
+      "title": "⚖️ Weighted performance / quality measure",
+      "recap": "A clustering $C$ is good when heavy edges sit **inside** clusters and dissimilar (non-adjacent) pairs sit in **different** clusters. With normalized weights $w_e\\in[0,1]$, define the reward $perf_w(C)=const\\cdot\\bigl(f(C)+g(C)+\\vartheta\\,g_w(C)\\bigr)$ where $f(C)=\\sum_i w(E(C_i))$ (intra-cluster edge weight), $g(C)$ counts **inter-cluster non-edges** (correctly separated pairs), and $g_w(C)=|\\overline{E(C)}|-w(\\overline{E(C)})$ gives partial credit for **weak** inter-cluster edges. $\\vartheta$ tunes how much that partial credit counts.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.1"],
+          "q": "For normalized weights $w_e\\in[0,1]$ let $f(C)=\\sum_i w(E(C_i))$, $g(C)=\\sum_{u,v}[(u,v)\\notin E]\\,[u\\in C_i,v\\in C_j,\\,i\\neq j]$, and $g_w(C)=|\\overline{E(C)}|-w(\\overline{E(C)})$, giving $perf_w(C)=const\\cdot(f(C)+g(C)+\\vartheta\\,g_w(C))$. Explain the **motivation for the functional form of $g_w(C)$** and for **including the term $\\vartheta\\,g_w(C)$**.",
+          "answer": "In the unweighted measure $g(C)$ rewards only true **non-edges** between clusters (a crisp, correctly-separated pair). But with weights an inter-cluster edge is not simply 'wrong': a **weak** inter-cluster edge ($w_e\\approx 0$) is almost like a non-edge and a **strong** one ($w_e\\approx 1$) is a genuine mistake. \n\n$g_w(C)=|\\overline{E(C)}|-w(\\overline{E(C)})=\\sum_{e\\in\\overline{E(C)}}(1-w_e)$, i.e. each existing inter-cluster edge contributes $1-w_e$: a light cut edge earns almost a full point (as if it were a non-edge), a heavy one earns almost nothing. This is exactly the motivation for its form — it **extends the crisp non-edge count $g(C)$ to weighted graphs by giving partial credit**. \n\nIncluding $\\vartheta\\,g_w(C)$ lets you **weight how much that partial credit matters** relative to $f$ and $g$; the measure then degrades **gracefully** (a barely-connected split is nearly as good as a clean separation) instead of penalizing every cut edge equally regardless of its strength.",
+          "extend": "$g_w=\\sum_{\\text{cut edges}}(1-w_e)$: weak bridges score like non-edges; $\\vartheta$ dials that in.",
+          "tags": ["Performance", "WeightedGraph", "QualityMeasure"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.2"],
+          "q": "Suggest a **different functional form** for $g_w(C)$ that serves a similar purpose, and explain why it works.",
+          "answer": "Any function that gives each inter-cluster edge a reward that is **monotonically decreasing** in its weight, maximal at $w_e=0$ and minimal at $w_e=1$, serves the same role. Examples: \n- **Squared credit:** $g_w(C)=\\sum_{e\\in\\overline{E(C)}}(1-w_e)^2$ — rewards near-zero-weight cut edges strongly while penalizing near-full-weight cuts more sharply. \n- **Exponential:** $g_w(C)=\\sum_{e\\in\\overline{E(C)}}e^{-\\lambda w_e}$ — smoothly decays from $1$ toward $0$ as weight grows, with $\\lambda$ tuning steepness. \n\nBoth preserve the key property that a **light** inter-cluster edge counts almost like a correctly separated non-edge and a **heavy** one counts as a mistake, i.e. they interpolate between the crisp non-edge reward and zero exactly as the original $\\sum(1-w_e)$ does.",
+          "extend": "Any decreasing $h(w_e)$ with $h(0)=1,\\,h(1)=0$ works — e.g. $(1-w_e)^2$ or $e^{-\\lambda w_e}$.",
+          "tags": ["Performance", "QualityMeasure", "Design"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Explain the roles of $f(C)$ and $g(C)$ in $perf_w(C)$ and why a good clustering should make **both** large.",
+          "answer": "$f(C)=\\sum_i w(E(C_i))$ sums the **weights of edges lying inside clusters**, rewarding partitions that keep **strongly similar** node pairs together. $g(C)$ counts pairs in **different** clusters that have **no edge** — i.e. dissimilar pairs that are **correctly separated**. A good clustering wants strong ties inside (large $f$) *and* absent ties between clusters (large $g$); optimizing only one is trivially gamed (one giant cluster maximizes $f$ but kills $g$; all-singletons maximizes $g$ but kills $f$), so the measure sums them to balance intra-cluster cohesion against inter-cluster separation.",
+          "extend": "$f$ = keep strong edges in; $g$ = keep non-edges apart; sum stops the trivial degenerate clusterings.",
+          "tags": ["Performance", "Intra", "Inter"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Under $g_w(C)=\\sum_{e\\in\\overline{E(C)}}(1-w_e)$, how much does a single inter-cluster edge of weight $w_e=0.1$ contribute?",
+          "answer": "Each cut edge contributes $1-w_e$, so a weight-$0.1$ edge contributes $0.9$ — nearly a full point, treating this weak bridge almost as a correctly separated non-edge.",
+          "options": [
+            {"text": "$0.9$, because a weak cut edge earns almost a full point, like a non-edge.", "correct": true},
+            {"text": "$0.1$, equal to its weight.", "correct": false},
+            {"text": "$0$, because any inter-cluster edge is a mistake.", "correct": false},
+            {"text": "$1.0$, because every cut edge counts as one non-edge.", "correct": false}
+          ],
+          "extend": "Contribution $=1-w_e$; low weight ⇒ near-full credit.",
+          "tags": ["Performance", "WeightedGraph"]
+        }
+      ]
+    },
+    {
+      "id": "relation-to-metric-clustering",
+      "title": "🔗 Relation to metric clustering",
+      "recap": "**Metric clustering** groups points that live in a space with a distance/similarity function (e.g. $k$-means, GMM). **Graph clustering** groups the vertices of a graph using its edges/weights as the *only* similarity signal — there is no ambient coordinate space and no guarantee of a metric (triangle inequality can fail; similarities may be missing entirely, not just large). The two connect: a similarity graph can be built from metric data (e.g. $k$-NN or $\\varepsilon$-graphs, the basis of spectral clustering), but graph clustering also handles cases where **only relational data** exist.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "How does **graph clustering** relate to and differ from classical **metric (distance-based) clustering**?",
+          "answer": "**Relation:** both aim to group similar objects and separate dissimilar ones, and metric data can be *turned into* a graph (e.g. a $k$-nearest-neighbour or $\\varepsilon$-similarity graph), so graph-clustering methods (like spectral clustering) can be applied to metric data. **Differences:** (1) metric clustering assumes objects sit in a **space with a distance function** obeying metric axioms (e.g. the triangle inequality), whereas graph clustering uses only the **edges/weights** of a graph, which need **not** form a metric; (2) in a graph, similarity between two nodes may be **entirely absent** (no edge), not merely large, and can be **non-transitive**; (3) graph clustering exploits **connectivity/structure** (paths, cuts, betweenness) that has no direct metric analogue. So graph clustering is the tool when you have **relational data** rather than points in a feature space.",
+          "extend": "Metric = points + distance axioms; graph = edges only, possibly non-metric, non-transitive, missing.",
+          "tags": ["MetricClustering", "GraphClustering", "Comparison"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "You have feature vectors and want to use a graph-clustering method. How can you bridge from **metric data to a graph**, and what modelling choice does this force?",
+          "answer": "Build a **similarity graph** on the points: connect each point to its **$k$ nearest neighbours** (or to all points within distance $\\varepsilon$), and set edge weights from the distance via a kernel such as $w_{uv}=\\exp(-d(u,v)^2/2\\sigma^2)$. Graph clustering (e.g. spectral / modularity-based) then runs on this graph — this is the standard route into **spectral clustering**. The forced modelling choice is the **graph-construction hyperparameters** ($k$ or $\\varepsilon$, and the kernel scale $\\sigma$): they decide which similarities become edges and thus strongly shape the resulting clusters.",
+          "extend": "$k$-NN / $\\varepsilon$-graph + kernel weights = metric→graph bridge (spectral clustering); tuning $k,\\varepsilon,\\sigma$ is the catch.",
+          "tags": ["SimilarityGraph", "Spectral", "MetricClustering"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["GClust"],
+          "q": "Which property is guaranteed in **metric** clustering but **not** in general graph clustering?",
+          "answer": "Metric clustering assumes a genuine distance function, so the triangle inequality holds and every pair has a defined (finite) similarity; a general similarity graph guarantees neither — pairs may simply have no edge and 'closeness' need not be transitive.",
+          "options": [
+            {"text": "A distance function satisfying the metric axioms (e.g. the triangle inequality) with a defined similarity for every pair.", "correct": true},
+            {"text": "That every pair of objects is joined by an edge.", "correct": false},
+            {"text": "That the number of clusters is known in advance.", "correct": false},
+            {"text": "That clusters are always cliques.", "correct": false}
+          ],
+          "extend": "Metric ⇒ triangle inequality + all pairwise distances defined; graph ⇒ neither guaranteed.",
+          "tags": ["MetricClustering", "GraphClustering"]
+        }
+      ]
+    }
+  ]
+}

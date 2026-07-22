@@ -1,0 +1,226 @@
+{
+  "id": "ch01",
+  "roman": "I",
+  "title": "Social & Mobile Context",
+  "blurb": "★★★ Context foundations: mobile vs social context, short-/long-/ultra-short-term granularities, context dimensions, design use in mobile apps & social games, and privacy/inference risks. Almost every past exam opens with a 'define X in your own words' + a scenario design question from this chapter.",
+  "knowledge_points": [
+    {
+      "id": "mobile-context",
+      "title": "📱 Mobile context — definition & time granularity",
+      "recap": "Following Dey, **context** is any information that characterises the situation of an entity (person, place, object) relevant to an interaction. **Mobile context** is the situation of a mobile user — location, time, activity, device state and environment — as it changes while the user moves. It is layered by time granularity: **long-term context** is stable over weeks/years (home, workplace, habits, demographics), **short-term context** changes over minutes to hours (current location, current activity), and the professor's **tentative 'ultra-short-term context'** captures sub-second-to-seconds signals (gaze, gesture, a momentary micro-state).",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["Ctx"],
+          "q": "Define **mobile context** in your own words and distinguish **short-term** from **long-term** mobile context. Give one example of each.",
+          "answer": "**Mobile context** is the set of information that characterises the situation a mobile user is currently in — where they are, when, what device/environment they are in and what they are doing — usable to adapt an application to that situation. It is separated by how fast it changes: **short-term mobile context** varies over minutes to hours and describes the *current* situation (e.g. the user is *right now* walking near the main station); **long-term mobile context** is stable over weeks to years and describes persistent traits (e.g. the user's home is in Munich and they commute by bike every weekday). Short-term context tells you what to do *now*; long-term context is a stable prior that personalises the app.",
+          "extend": "Short-term = 'now', long-term = 'stable prior'.",
+          "tags": ["MobileContext","Definition"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "The lecture proposes a tentative **'ultra-short-term context'**. Attempt a definition and say why it is only *tentative*.",
+          "answer": "**Ultra-short-term context** is the situation of the user at a **sub-second-to-seconds granularity** — momentary, rapidly-decaying signals such as gaze direction, a gesture, a facial micro-expression, a sudden change in acceleration or a fleeting shift of attention. It sits below short-term context on the time axis. It is only **tentative** because it is hard to sense reliably, hard to interpret meaningfully (a micro-signal is ambiguous out of context), and it is not yet clear it forms a genuinely distinct, useful category rather than just noisy sampling of short-term context.",
+          "extend": "Ultra-short-term = the gaze/gesture split-second layer, still speculative.",
+          "tags": ["MobileContext","UltraShortTerm"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Which of the following is best classified as **long-term** mobile context?",
+          "answer": "The user's usual workplace location is stable over months/years, so it is long-term context. The current GPS fix, the fact that the user is currently running, and the phone's momentary battery-drain spike all change over seconds-to-hours and are therefore short-term (or ultra-short-term) context.",
+          "options": [
+            {"text": "The user's usual workplace and daily commute route", "correct": true},
+            {"text": "The current GPS coordinate read this second", "correct": false},
+            {"text": "The user is currently running (accelerometer)", "correct": false},
+            {"text": "A momentary battery-drain spike", "correct": false}
+          ],
+          "extend": "Stable-over-months ⇒ long-term.",
+          "tags": ["MobileContext","MC"]
+        }
+      ]
+    },
+    {
+      "id": "social-context",
+      "title": "👥 Social context — own-words definition & granularity",
+      "recap": "**Social context** is the *social* part of a user's situation: which other people are relevant right now, how they relate to the user and to each other, and the social setting/norms in play. **Short-term social context** = who the user is co-present with or interacting with *now* and in what momentary social role. **Long-term social context** = the user's stable social network — friends, family, colleagues, community memberships that persist. The tentative **ultra-short-term social context** captures split-second social micro-signals (eye contact, turn-taking, a gesture toward someone).",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P1.2"],
+          "q": "Provide a definition of **Social Context** in your own words.",
+          "answer": "**Social context** is the configuration of *other people* that is relevant to a user's current situation: who is present or being interacted with, what relationships hold between the user and those people (and among the people themselves), and the resulting social setting, roles and norms. Where general context characterises the situation of an entity, social context is specifically the **social dimension** of that situation — the 'with whom, in what relationship and what social setting' layer that shapes how a person behaves and what an application should offer.",
+          "extend": "Social context = 'who is around, how related, in what social setting'.",
+          "tags": ["SocialContext","Definition"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P1.2"],
+          "q": "Define **short-term mobile social context** in your own words, and attempt a definition of the tentative **'ultra-short-term social context'**.",
+          "answer": "**Short-term mobile social context** is the momentarily-relevant social situation of a mobile user: which other people the user is co-present with or interacting with *right now*, the nature of that immediate social setting, and the short-lived roles/relationships active in it — as this changes over minutes to hours while the user moves (e.g. 'currently sitting with two colleagues in a café'). It is the 'who am I with, and in what social role, at this moment' layer.\n\n**Ultra-short-term social context** (tentative) would be the social situation at a **sub-second-to-seconds** granularity: the instantaneous dynamics of an ongoing social exchange — eye contact, gaze direction, a gesture toward another person, a facial micro-expression, turn-taking or a flash of shared attention. It is the momentary 'social micro-event' layer beneath short-term social context, and is tentative because such signals are noisy, ambiguous and hard to sense.",
+          "extend": "Short-term social = 'who I'm with now'; ultra-short-term social = the eye-contact/turn-taking micro-layer.",
+          "tags": ["SocialContext","ShortTerm","UltraShortTerm"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Contrast **short-term** and **long-term** social context with one example each, and explain why both are useful to a social application.",
+          "answer": "**Short-term social context** is the immediate, transient social situation — e.g. 'the user is right now in a group chat / physically with three friends at a concert'. **Long-term social context** is the user's persistent social structure — e.g. 'these three are the user's close friends, and the user belongs to a hiking community'. Both matter: short-term context tells the app *what is happening now* (whom to notify, what to suggest this minute), while long-term context is a **stable prior** about the user's ties (whom to trust, whom to recommend, which community norms apply), letting the app personalise and interpret the short-term signals correctly.",
+          "extend": "Now-situation vs stable social graph — apps need both.",
+          "tags": ["SocialContext","ShortTerm","LongTerm"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Which item is an example of **long-term social context** (not short-term)?",
+          "answer": "A persistent friendship / family tie is stable over years, so it is long-term social context. Being in a meeting right now, a person who just walked past, and the current group conversation are all transient and thus short-term social context.",
+          "options": [
+            {"text": "The user's close-friend and family relationships in their social network", "correct": true},
+            {"text": "The user is in a meeting with two colleagues right now", "correct": false},
+            {"text": "A stranger who just walked past the user", "correct": false},
+            {"text": "The group conversation the user is engaged in this minute", "correct": false}
+          ],
+          "extend": "Persistent ties ⇒ long-term social context.",
+          "tags": ["SocialContext","MC"]
+        }
+      ]
+    },
+    {
+      "id": "context-dimensions",
+      "title": "🧭 Context taxonomies & dimensions",
+      "recap": "Context is multi-dimensional. Common dimensions in the lecture: **location** (where), **activity** (what the user is doing), **social** (people & relationships around), **physiological/psychological states** (mood, stress, arousal, emotion), and **media context** (which media the user is currently consuming or producing). Time cross-cuts all of them via the long-/short-/ultra-short-term granularity. A good design first asks *which dimensions can I sense, and at which time granularity?*",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Name and briefly describe the main **dimensions of context** used to characterise a mobile user's situation.",
+          "answer": "Key dimensions are: **(1) Location** — where the user is (absolute or semantic, e.g. 'at home'); **(2) Activity** — what the user is doing (walking, driving, in a meeting); **(3) Social context** — who is around and how they relate to the user; **(4) Physiological/psychological states** — mood, emotion, stress, arousal; **(5) Media context** — which media/content the user is currently consuming or producing. Each dimension also has a **time granularity** (long-/short-/ultra-short-term). Together they describe the situation an app should adapt to.",
+          "extend": "Location · Activity · Social · Psych-states · Media — each at a time scale.",
+          "tags": ["ContextDimensions","Taxonomy"]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": ["Ctx"],
+          "q": "What is meant by **media context**, and why is it a distinct dimension?",
+          "answer": "**Media context** is the media/content environment of the user at a given time — which media the user is currently **consuming or producing** (e.g. listening to a podcast, reading news, sharing photos). It is distinct because it constrains attention and available modalities (a driver listening to audio cannot read text) and because the *content itself* is a rich signal about interests and current focus that neither location nor activity fully captures.",
+          "extend": "Media context = the content the user is consuming/producing right now.",
+          "tags": ["ContextDimensions","MediaContext"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "A wearable infers that the user is **stressed and anxious**. Which context dimension does this belong to?",
+          "answer": "Stress and anxiety are **psychological/physiological states**. Location is where the user is, activity is what they are doing, and social context is who is around — none of which is the emotional/arousal state itself.",
+          "options": [
+            {"text": "Psychological / physiological states", "correct": true},
+            {"text": "Location context", "correct": false},
+            {"text": "Activity context", "correct": false},
+            {"text": "Media context", "correct": false}
+          ],
+          "extend": "Mood/stress/arousal ⇒ psychological-states dimension.",
+          "tags": ["ContextDimensions","MC"]
+        }
+      ]
+    },
+    {
+      "id": "context-applications",
+      "title": "🎮 Using context in mobile apps & social games",
+      "recap": "Context is valuable because it lets an app or game **adapt to the user's real situation**: recommend what fits the moment, tailor difficulty, spark real-world interaction, and drive retention through persistent social ties. Design questions ask you to invent *one idea per context type* (mobile / short-term social / long-term social) and say *how it is used*. Judge your own ideas on the professor's criteria: **creativity, user acceptance, realism, utility, fun, business potential**.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P1.3"],
+          "q": "A company designs a new mobile **dating app**. Give **one idea each** for (a) a **mobile context**, (b) a **short-term social context**, (c) a **long-term social context**, and explain how each is used (think: creativity, user acceptance, realism, utility, fun, business potential).",
+          "answer": "**(a) Mobile context — GPS location + time.** Use the current location and time-of-day to surface matches who are *nearby right now and also free tonight* (‘people within 2 km who just set themselves as available’), enabling spontaneous real-world meetups. *Utility/business:* lowers friction to an actual date and drives premium ‘boost near me’ purchases; realistic and widely accepted (already normal in dating apps).\n\n**(b) Short-term social context — current co-presence/solo state.** Detect that the user is *currently alone* (no partner/friends co-present via Bluetooth) and in a social venue such as a bar → nudge them with icebreakers or a ‘who else here is single and open to chat’ prompt at the receptive moment. *Fun/acceptance:* timing suggestions to when the user is actually available and in the mood raises response rates without being intrusive if opt-in.\n\n**(c) Long-term social context — the persistent friend graph.** Use mutual friends / shared communities from the user's long-term social network to prioritise *friend-of-a-friend* matches and show shared social overlap. *User acceptance/safety/business:* social overlap increases trust and safety and improves match quality, a strong differentiator and retention driver.",
+          "extend": "Dating: nearby-now (mobile) · alone-in-a-bar (short social) · friend-of-a-friend (long social).",
+          "tags": ["Application","DatingApp","Scenario"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P1.3"],
+          "q": "A social **game about infectious diseases** lets players infect and cure each other, and pathogens & medications can be traded or looted. Give **one idea each** for a **mobile context**, a **short-term social context** and a **long-term social context**, and how it is used in the game.",
+          "answer": "**Mobile context — real GPS proximity.** You can only *infect* or *cure* players who are physically near you right now, so pathogens spread through real co-location, mirroring a real epidemic. *Use:* ties the core mechanic to the real world and encourages players to move around and meet (fun + realism + physical activity).\n\n**Short-term social context — current co-present group.** Whoever you are currently grouped with (a party, a lecture hall) forms a temporary ‘outbreak cluster’ in which you can trade medications or launch a coordinated cure raid in real time. *Use:* rewards spontaneous cooperation with people you happen to be with, boosting in-person social play.\n\n**Long-term social context — persistent friend/guild network.** Your stable friends form immunity alliances and inherit/trade rare pathogen strains and medications over time; long-term allies build reputation and shared stockpiles. *Use:* drives long-term cooperation, loyalty and retention beyond any single session (business potential).",
+          "extend": "Disease game: infect-by-proximity (mobile) · outbreak cluster of who you're with (short social) · immunity guild of long-term friends (long social).",
+          "tags": ["Application","SocialGame","Scenario"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "In general, **why** does using context make a mobile app more valuable? Give the core argument and one caveat.",
+          "answer": "**Core argument:** context lets the app **adapt to the user's actual situation** rather than treating every user and moment identically — the *right* content/recommendation/notification at the *right* place, time and social setting. This raises relevance, engagement and perceived intelligence, and enables entirely new location- and social-aware experiences (LBS, social matchmaking, context-aware games). **Caveat:** it depends on **reliable sensing and correct inference** — a wrong context guess (interrupting at a bad moment, mis-reading mood) harms the experience, and gathering context data raises privacy concerns that can reduce user acceptance.",
+          "extend": "Right thing, right situation — but only if the inference is right and privacy is respected.",
+          "tags": ["Application","Motivation"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "A location-based social game spawns rare items only where several friends are physically together. Which context types does this mechanic mainly exploit?",
+          "answer": "It combines **mobile context** (physical GPS location/co-location) with **long-term social context** (the persistent friend relationships). It does not primarily rely on the media dimension, nor on a single user's isolated activity, nor purely on transient strangers.",
+          "options": [
+            {"text": "Mobile (co-location) + long-term social context (friend ties)", "correct": true},
+            {"text": "Media context only", "correct": false},
+            {"text": "A single user's activity context only", "correct": false},
+            {"text": "Ultra-short-term gaze context only", "correct": false}
+          ],
+          "extend": "Friends-together-at-a-place ⇒ mobile + long-term social.",
+          "tags": ["Application","MC"]
+        }
+      ]
+    },
+    {
+      "id": "context-privacy-inference",
+      "title": "🔒 Privacy & inference concerns of context",
+      "recap": "Context data is powerful and therefore sensitive. Sensors let systems **infer** far more than the user knowingly discloses — location traces reveal home/work/health, social co-presence reveals relationships, and long-term social context can be used as strong **ML features** to predict beliefs or attributes. This creates privacy risks (surveillance, profiling, unintended disclosure) and calls for consent, data minimisation and transparency. The same inferential power that improves classifiers is exactly what makes context privacy-critical.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P1.2"],
+          "q": "You build an ML classifier that decides for each post whether it is a **conspiracy-theory post** (class 1) or not. Suggest **two different long-term social context features** you could add to the network's input that would likely improve performance, and give reasoning for each.",
+          "answer": "**Feature 1 — conspiracy-density of the poster's stable social neighbourhood.** For the author, compute the fraction of their persistent friends/followees whose past posts were labelled conspiracy content (an aggregate over the long-term social graph). *Reasoning:* beliefs spread by **homophily** and cluster in echo chambers, so a user embedded in a conspiracy-leaning neighbourhood is far more likely to post such content. This provides a strong **prior** even when the post text alone is short or ambiguous, which pure text features cannot supply.\n\n**Feature 2 — long-term community/group membership embedding.** Run community detection on the stable social network and feed the author's membership vector (or an embedding of the persistent groups/pages they belong to) as input. *Reasoning:* membership in known conspiracy-oriented communities is a **stable, high-signal** indicator that shifts the base rate for the whole account; it captures social context the isolated post lacks and helps the model generalise across differently-worded posts from the same milieu.\n\n(Either could be paired with: long-term reshare sources — from *whom* the user has consistently reshared over months — for the same homophily reason.)",
+          "extend": "Homophily wins: neighbourhood conspiracy-density + long-term community membership as priors.",
+          "tags": ["Privacy","Inference","ML","LongTermSocial"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Why is inferring context from sensors **problematic** from a privacy standpoint? Explain the intuition.",
+          "answer": "Because inference lets a system learn **far more than the user intentionally disclosed**. Innocuous raw signals — a location trace, Bluetooth co-presence, the long-term social graph — can be combined to derive highly sensitive attributes the user never chose to reveal: home and workplace, health conditions, romantic and social relationships, religion or political/conspiratorial leanings. The user cannot meaningfully consent to disclosures they don't realise are being made, inferences can be **wrong yet consequential**, and the aggregated context enables profiling and surveillance. Hence context systems need data minimisation, transparency and genuine opt-in consent.",
+          "extend": "Sensors + inference ⇒ you reveal what you never chose to share.",
+          "tags": ["Privacy","Inference"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Ctx"],
+          "q": "Which statement best captures the core privacy risk of context inference?",
+          "answer": "The core risk is that combining many weak, individually-harmless context signals lets a system infer sensitive attributes the user never explicitly shared. It is not that context data is always anonymous, nor that inference is always accurate, nor that only the raw GPS coordinate matters — the danger is precisely the derived, unconsented knowledge.",
+          "options": [
+            {"text": "Aggregated context signals can be used to infer sensitive attributes the user never disclosed", "correct": true},
+            {"text": "Context data is inherently anonymous, so there is no real risk", "correct": false},
+            {"text": "Context inference is always accurate, so it is safe to act on", "correct": false},
+            {"text": "Only the raw GPS coordinate is sensitive; everything else is harmless", "correct": false}
+          ],
+          "extend": "Weak signals combine into strong, unconsented inferences.",
+          "tags": ["Privacy","MC"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "id": "ch14",
+  "roman": "M3",
+  "title": "📝 Past Exam — Endterm SS2021 (full paper)",
+  "blurb": "★★★ The complete real Endterm of 23 Jul 2021 (ET21), reconstructed for end-to-end practice: 6 problems × 10 credits covering social context & games, dense subnetworks, centrality, GMM/graph clustering, complex-network models & social signal processing, and Kleinberg/game theory. Model full-marks answers for every graded sub-question.",
+  "knowledge_points": [
+    {
+      "id": "p1-social-context-games",
+      "title": "P1 — Social Context & Social Games",
+      "recap": "Tests two ideas: (1) how *long-term social context* (author history, community embedding) can be fed as extra features to a text classifier to boost accuracy, and (2) how the psychological **Flow** conditions of Nakamura & Csikszentmihalyi (2002) must be extended/adapted for social games built on short-term social interaction. Both are 'design/hypothesise in your own words' questions, not recall.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P1.2"],
+          "q": "**Long-term Social Context (6P).** You work at a large social-networking company with an NLP specialist building a per-post classifier deciding *'is a conspiracy-theory post'* (class 1) vs *'is not'* (class 0). Her neural network takes the **post text and author id** and outputs $p(\\text{class }1)$ (with $p(\\text{class }0)=1-p(\\text{class }1)$), trained on millions of hand-labelled posts. Suggest **two different ideas for long-term social context** that can be added to the network's input features and are likely to increase performance. Give a **reasoning for each** (why that context helps).",
+          "answer": "Long-term social context = comparatively **stable, slowly-changing** properties of the author and their social embedding (as opposed to the momentary content of one post). Two useful features:\n\n1. **Author's historical posting profile / stance history.** Aggregate the author's *past* labelled or scored posts into features such as the fraction previously classified as conspiratorial, topical distribution, and typical vocabulary. *Reasoning:* conspiracy-theory posting is strongly a **per-author trait** — an author who has repeatedly posted such content has a high prior probability of doing so again, so the author's long-term history is a strong Bayesian prior that disambiguates borderline texts the text alone cannot resolve.\n2. **Community / homophily embedding of the author.** Encode the author's position in the social graph — e.g. an embedding of the groups, followees and communities they belong to, or the average conspiracy-score of their neighbourhood. *Reasoning:* by **homophily** and social influence, conspiracy content spreads within tightly-knit communities; knowing an author sits inside a community that predominantly shares such content raises the likelihood their post is conspiratorial, again supplying information not present in a single post's words.\n\nBoth features are *long-term* (accumulated over the author's history / network position), so they inject a stable prior that complements the volatile textual signal and reduces errors on short or ambiguous posts.",
+          "extend": "Long-term context = who the author is over time + which community they sit in (homophily prior), not what one post says.",
+          "tags": ["SocialContext","Classification","Homophily"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P1.3"],
+          "q": "**Flow in social games (4P).** Conditions for Flow [Nakamura & Csikszentmihalyi, 2002]: (i) engaging **challenges at a level matched to skills** (neither overmatching nor underutilising), (ii) **clear proximal goals**, (iii) **immediate feedback**. Which additional conditions, or variants of the above, are plausible for Flow in **social games whose mechanics build heavily on short-term social interaction**? Develop **two hypotheses**.",
+          "answer": "In socially-driven games the challenge, goals and feedback are no longer purely individual — they are *co-produced with other players in real time*. Two hypotheses:\n\n1. **Social skill–challenge balance (mutual matching).** *Hypothesis:* Flow additionally requires the **social difficulty to match the players' social/relational skills and to be balanced across the interacting partners** — e.g. matchmaking of comparable skill and communication ability. *Rationale:* a partner far stronger (overmatching) or far weaker (underutilising) breaks the individual challenge-skill balance and destroys immersion; the classic single-player condition must be extended to the *dyad/group*.\n\n2. **Immediate social feedback / responsiveness of partners.** *Hypothesis:* Flow requires **prompt, contingent responses from the other players** (fast reciprocation, visible acknowledgement of one's actions), i.e. a social variant of the 'immediate feedback' condition. *Rationale:* in short-term social interaction the reward loop is driven by others' reactions; laggy, unresponsive or absent social feedback removes the sense of progress and control, so responsiveness of co-players becomes a necessary extra condition. (A further plausible variant: **shared / clear common proximal goals** that all interacting players understand identically, so coordination itself does not become friction.)",
+          "extend": "Extend each solo Flow condition to the dyad: matched partner skill, immediate *social* feedback, shared proximal goals.",
+          "tags": ["Flow","SocialGames","Hypotheses"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P1.3"],
+          "q": "Which of the following is one of the original Nakamura & Csikszentmihalyi (2002) conditions for **Flow** cited in the exam?",
+          "answer": "The three cited conditions are: challenges matched to skills (neither overmatching nor underutilising), **clear proximal goals**, and immediate feedback. 'Monetary reward', 'large audience' and 'randomised loot' are not Flow conditions — Flow is about the intrinsic challenge-skill-feedback loop.",
+          "options": [
+            {"text": "Clear proximal goals", "correct": true},
+            {"text": "A large spectating audience", "correct": false},
+            {"text": "Monetary reward for winning", "correct": false},
+            {"text": "Randomised loot drops", "correct": false}
+          ],
+          "extend": "Flow triad: matched challenge · clear proximal goals · immediate feedback.",
+          "tags": ["Flow","MC"]
+        }
+      ]
+    },
+    {
+      "id": "p2-dense-subnetworks",
+      "title": "P2 — Social Semantic Web & Dense Subnetworks",
+      "recap": "Covers the Social Semantic Web (RDF vs OWL/RDFS mapped onto Java, and how rich metadata aids trustworthiness) and dense-subnetwork models (N-cliques, why the Clique decision problem is NP-hard intuitively, and how to study clique vs non-clique dyads empirically despite that hardness). Recall the N-clique definition: $U\\subseteq G$ is an $N$-clique iff $\\forall u,v\\in U:\\ \\mathrm{dist}_G(u,v)\\le N$.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P2.1"],
+          "q": "**Social Semantic Web (4P).** (a) RDF describes relations among **X**, whereas OWL and RDFS describe relations among **Y**. What is the equivalent of X in Java and the equivalent of Y in Java? (b) Imagine all of social media had extensive metadata specified with Social-Semantic-Web technologies. How would that contribute to the **trustworthiness** of social media?",
+          "answer": "**(a)** RDF states relations among **individual instances / concrete resources** (concrete things, described by subject–predicate–object triples). OWL and RDFS state relations among **classes / concepts and their properties** (the schema/ontology: subclass, domain, range, class hierarchy). In **Java** the equivalents are: **X = objects (instances)**, **Y = classes** (and their type hierarchy). So RDF ≈ statements about objects; RDFS/OWL ≈ the class definitions and inheritance those objects instantiate.\n\n**(b)** Rich, machine-readable metadata improves trustworthiness because it makes claims **explicit, typed and interlinked** so they can be checked automatically: provenance (who authored/published a statement, when, from which source) becomes machine-verifiable; assertions can be **cross-referenced and consistency-checked** against other linked data and ontological constraints (contradictions become detectable via reasoning); and identity of entities is disambiguated by shared URIs, so the same person/fact can be tracked and corroborated across sources. In short, semantic metadata enables **automated provenance tracking, reasoning-based consistency checking and cross-source corroboration**, all of which let users and systems judge how credible a piece of content is.",
+          "extend": "RDF = objects (instances); RDFS/OWL = classes. Metadata → provenance + reasoning-checkable consistency → trust.",
+          "tags": ["SemanticWeb","RDF","Trust"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P2.2"],
+          "q": "**N-Cliques (2P).** In the given graph, find all **maximal 2-cliques**. (Definition: $U\\subseteq G$ is an $N$-clique iff $\\forall u,v\\in U:\\ \\mathrm{dist}_G(u,v)\\le N$.) Explain the method you use.",
+          "answer": "A **2-clique** is a vertex set $U$ in which **every pair is at graph distance $\\le 2$** — i.e. every two members are either adjacent or share a common neighbour. **Maximal** means $U$ cannot be enlarged by any further vertex without violating that condition. *(The exam figure is not reproduced here; the required procedure is what earns the marks.)*\n\n**Method:** (1) compute the distance matrix / all pairwise shortest paths; (2) build the auxiliary graph $G^{(2)}$ that has an edge between $u,v$ exactly when $\\mathrm{dist}_G(u,v)\\le 2$; (3) the **maximal 2-cliques of $G$ are precisely the maximal (ordinary 1-)cliques of $G^{(2)}$**, which you enumerate — start from a pair at distance $\\le 2$ and keep adding any vertex that is within distance 2 of *all* current members, stopping when no vertex can be added; discard any set contained in a larger one. Report every such inclusion-maximal set. **Caveat of N-cliques:** the diameter of an $N$-clique measured *inside $U$* can exceed $N$ (paths may run through vertices outside $U$), which is why N-clans/N-clubs refine the notion — worth stating for full credit.",
+          "extend": "2-clique = every pair within distance 2 → maximal cliques of the 'distance-≤2' graph.",
+          "tags": ["NClique","DenseSubnetworks"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P2.3"],
+          "q": "**Cliques & complexity (4P).** Cliques model small groups well but are computationally hard. (a) $\\mathrm{Clique}(G,k)$ = *'does $G$ have a clique of size $\\ge k$'* is NP-complete (shown via a P-mapping to SAT). Give a **less mathematical, intuitive** explanation for why this problem is so hard. (b) Despite this complexity, how can we nevertheless **empirically compare** properties of dyadic social relations *within* cliques to those *outside* cliques in a large social network?",
+          "answer": "**(a)** The difficulty is **combinatorial explosion with no exploitable shortcut**: to be sure a $k$-clique exists you may have to consider astronomically many candidate subsets of vertices ($\\binom{n}{k}$), and adding one vertex to a partial group requires it to be connected to **all** current members simultaneously — a global 'all-pairs' constraint that cannot be satisfied greedily. There is no known way to build the answer incrementally or to verify absence without effectively checking exponentially many possibilities; a locally promising dense region can still fail to contain a large clique. Intuitively: **finding a fully mutually-connected group is like an all-or-nothing group-formation problem where every added member must already be friends with everyone inside, and there is no cheap rule to steer the search.**\n\n**(b)** We do **not** need to solve the NP-hard *global optimisation* to do empirical comparison. Instead: **sample**. Detect many (not necessarily all/maximal) cliques with heuristics or by sampling small complete subgraphs; then compute the dyadic properties of interest (tie strength, interaction frequency, reciprocity, homophily, etc.) for pairs that lie **inside a common clique** and for a comparable **random sample of pairs outside any clique**, and compare the two distributions statistically. Enumerating small cliques (e.g. triangles / small $k$) is cheap, and statistical comparison of sampled within-clique vs. outside-clique dyads answers the empirical question **without** enumerating maximum cliques over the whole network.",
+          "extend": "Hard = all-pairs 'everyone-must-know-everyone' constraint, no greedy shortcut. Study it by sampling small cliques + statistical comparison.",
+          "tags": ["Cliques","NP-complete","Empirical"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P2.2"],
+          "q": "By the exam's definition, $U\\subseteq G$ is a **2-clique** iff…",
+          "answer": "The definition given is $\\forall u,v\\in U:\\ \\mathrm{dist}_G(u,v)\\le N$; for $N=2$ every pair must be within graph distance 2. It does **not** require every pair to be adjacent (that would be an ordinary clique, distance $\\le 1$).",
+          "options": [
+            {"text": "Every pair of vertices in $U$ is within graph distance $\\le 2$", "correct": true},
+            {"text": "Every pair of vertices in $U$ is directly adjacent", "correct": false},
+            {"text": "$U$ contains exactly 2 vertices", "correct": false},
+            {"text": "$U$ has at least 2 edges", "correct": false}
+          ],
+          "extend": "N-clique ⇔ all pairwise distances ≤ N (2-clique = distance ≤ 2, not adjacency).",
+          "tags": ["NClique","MC"]
+        }
+      ]
+    },
+    {
+      "id": "p3-centrality",
+      "title": "P3 — SNA Centrality",
+      "recap": "Four sub-questions on centrality: interpreting the advantage of random-walk centrality over shortest-path/current-flow measures; the max-flow (vitality) betweenness $c(u)=\\sum_{s,t}(f_{st}(G)-f_{st}(G\\setminus\\{u\\}))/f_{st}(G)$ and why normalising by $f_{st}(G)$ matters; and the rough idea of Jacobi power iteration for PageRank $c=dPc+(1-d)\\mathbf{1}$.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.1"],
+          "q": "**Random-walk centrality (3P).** Interpret the figure regarding the **advantages of random-walk-based centrality** compared to the other two centrality concepts discussed in it (shortest-path betweenness and current-flow / geodesic-based measures).",
+          "answer": "*(Figure not reproduced; the conceptual advantage is what is graded.)* Shortest-path betweenness assumes flow travels **only along geodesics** and credits a vertex only if it lies on a shortest path. That is unrealistic for many social/information processes: messages, gossip, infections and money do **not** know the global shortest path — they wander. **Random-walk (Newman) centrality** models traffic as a **random walk** from $s$ to $t$ and scores a vertex by the *expected number of times a random walk passes through it*. Its advantage: it counts contributions from **all** paths (weighted by how likely a random walker actually uses them), so it credits vertices that lie on many *near-shortest* or alternative routes, not just the single geodesic. This makes it **more robust and realistic** for diffusion-like processes and avoids the brittle 'winner-take-all' behaviour of shortest-path betweenness where a tiny structural change reroutes the geodesic and abruptly changes the scores.",
+          "extend": "Random walk = flow that wanders → credits all routes a walker really uses, not just the single geodesic → robust & realistic.",
+          "tags": ["RandomWalk","Centrality"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.2"],
+          "q": "**Max-Flow / Vitality Betweenness (2P).** For the centrality $$c(u)=\\sum_{s,t\\in V;\\, u\\neq s,t}\\frac{f_{st}(G)-f_{st}(G\\setminus\\{u\\})}{f_{st}(G)}$$ (where $f_{st}(G)$ is the max $s$–$t$ flow in $G$), state and explain **one** advantage of this concept over simple **Shortest-Path Betweenness**. Do not state more than one.",
+          "answer": "Define the terms: $f_{st}(G)$ is the **maximum $s$–$t$ flow** (throughput capacity) between $s$ and $t$ in the whole graph, $f_{st}(G\\setminus\\{u\\})$ is the max flow after **deleting vertex $u$**; the summand is the *fractional drop in throughput* caused by removing $u$, so $c(u)$ measures how much overall network flow-capacity vitally depends on $u$.\n\n**One advantage:** it captures a vertex's importance for **overall throughput / capacity across all parallel paths**, not merely for lying on geodesics. Max-flow uses *all* edge-disjoint routes between $s$ and $t$, so a vertex is deemed central if removing it **reduces the total transmissible flow** — even when it is not on any shortest path. Shortest-path betweenness ignores this: it only counts geodesics and would miss a vertex that carries a lot of capacity via slightly longer but parallel routes. Hence max-flow betweenness better reflects **robustness/bottleneck importance** for bandwidth-like processes.",
+          "extend": "Vitality = throughput lost when you delete u → measures capacity/bottleneck importance across ALL routes, not just geodesics.",
+          "tags": ["MaxFlow","Vitality","Betweenness"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.3"],
+          "q": "**Normalisation (2P).** In expression $c(u)=\\sum_{s,t}\\frac{f_{st}(G)-f_{st}(G\\setminus\\{u\\})}{f_{st}(G)}$, what is the motivation for normalising each summand by dividing by $f_{st}(G)$?",
+          "answer": "Dividing by $f_{st}(G)$ turns each summand into a **relative (fractional) reduction in flow**, i.e. the *proportion* of the $s$–$t$ throughput that vertex $u$ is responsible for, a dimensionless number in $[0,1]$. Motivation: without normalisation, pairs $(s,t)$ with intrinsically **large max-flow capacity would dominate** the sum, so $u$ would look central merely because it happens to sit between high-capacity pairs, regardless of how *essential* it is to them. By normalising, every pair contributes on the **same scale** — 'what fraction of *this* pair's connection does $u$ carry' — so a vertex that is a critical bottleneck for a low-capacity pair is counted comparably to one that is critical for a high-capacity pair. It makes contributions **comparable and additive** and prevents high-capacity pairs from swamping the measure.",
+          "extend": "Normalise → fraction of each pair's flow that u carries → all (s,t) pairs weighted equally, no capacity-bias.",
+          "tags": ["MaxFlow","Normalisation"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.4"],
+          "q": "**PageRank via Jacobi power iteration (3P).** For PageRank $c=dPc+(1-d)(1,1,\\dots,1)^T$ solved by Jacobi power iteration $c_i^{(k+1)}=d\\sum_j P_{ij}c_j^{(k)}+(1-d)$, explain the **rough idea** of Jacobi power iteration. (Merely paraphrasing the formula in words is not the point.)",
+          "answer": "PageRank is the solution of a large **fixed-point / linear system** $c=dPc+(1-d)\\mathbf{1}$; directly inverting the matrix is infeasible for web-scale graphs. Jacobi power iteration solves it **iteratively**: start from an arbitrary guess $c^{(0)}$ (e.g. all ones), and repeatedly **plug the current estimate into the right-hand side to produce the next one**, $c^{(k+1)}=dPc^{(k)}+(1-d)\\mathbf{1}$, updating every component using only the *previous* iteration's values (that 'use old values for all coordinates simultaneously' is what makes it *Jacobi*, as opposed to Gauss–Seidel which reuses freshly-updated ones). \n\n*Why it works / the real idea:* this is exactly simulating the **random-surfer Markov process** — each step redistributes rank mass along links (the $dPc$ term) plus a teleport/restart contribution $(1-d)\\mathbf{1}$. Because the process is a contraction (damping $d<1$ guarantees a unique fixed point and convergence), the iterates **converge to the stationary rank vector**; one stops when $\\lVert c^{(k+1)}-c^{(k)}\\rVert$ falls below a tolerance. So the rough idea is: **avoid solving the system exactly — instead iterate the cheap matrix–vector update from any start until it settles at the fixed point.**",
+          "extend": "Don't invert the matrix — iterate cₖ₊₁ = dPcₖ+(1−d)1 from any start; damping makes it a contraction → converges to the stationary rank.",
+          "tags": ["PageRank","PowerIteration"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P3.4"],
+          "q": "Why is **power iteration** used to compute PageRank instead of directly solving $c=dPc+(1-d)\\mathbf{1}$ by matrix inversion?",
+          "answer": "Direct inversion is $O(n^3)$ and needs the full matrix — infeasible for web-scale $n$. Power iteration only needs cheap sparse matrix–vector products and converges because damping makes the map a contraction. It is not chosen because inversion gives a wrong answer, nor because $P$ is non-square (it is square).",
+          "options": [
+            {"text": "Inversion is computationally infeasible at web scale; iteration uses cheap sparse mat-vec products and converges", "correct": true},
+            {"text": "Matrix inversion would give a mathematically incorrect PageRank", "correct": false},
+            {"text": "$P$ is not a square matrix so it cannot be inverted", "correct": false},
+            {"text": "Power iteration does not require the graph to be connected while inversion does", "correct": false}
+          ],
+          "extend": "Web-scale ⇒ no matrix inverse; iterate sparse mat-vec until convergence.",
+          "tags": ["PageRank","MC"]
+        }
+      ]
+    },
+    {
+      "id": "p4-clustering-gmm",
+      "title": "P4 — Graph Clustering Performance & Gaussian Mixture Models",
+      "recap": "Two threads. Graph-clustering performance $\\mathrm{perf}_w(C)=\\text{const}\\cdot(f(C)+g(C)+\\vartheta g_w(C))$ with $f$ rewarding intra-cluster edge weight, $g$ rewarding absent inter-cluster edges, and $g_w$ correcting for edge *weights* inside clusters. And Gaussian Mixture Models: interpreting the MLE solutions with responsibilities $\\gamma(z_{nk})$, why they are not closed-form (responsibilities depend on the unknown parameters), and that the algorithmic fix is **EM**.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.1"],
+          "q": "**Graph-clustering performance (2P).** With normalised weights $w_e\\in[0,1]$, $f(C)=\\sum_{i=1}^{k}w(E(C_i))$, $g(C)=\\sum_{u,v\\in V}[(u,v)\\notin E]\\,[u\\in C_i,v\\in C_j,i\\neq j]$, $g_w(C)=|E(C)|-w(E(C))$, and $\\mathrm{perf}_w(C)=\\text{const}\\cdot(f(C)+g(C)+\\vartheta g_w(C))$. Explain the motivation for the **functional form of $g_w(C)$** and for **including $\\vartheta g_w(C)$** into $\\mathrm{perf}(C)=\\text{const}\\cdot(f(C)+g(C))$.",
+          "answer": "**What the base terms do:** $f(C)$ rewards **weight of edges present inside clusters** (good clustering = heavy intra-cluster edges); $g(C)$ rewards **pairs correctly separated** — non-adjacent pairs placed in different clusters. But $f$ only sums intra-cluster *weights*: a cluster full of edges that all have **low weight** still costs little, and $f$ cannot tell 'few strong edges' from 'many weak edges'.\n\n**Form of $g_w(C)=|E(C)|-w(E(C))$:** it is the **gap between the number of intra-cluster edges and their total weight**, i.e. it accumulates $\\sum_{e\\in E(C)}(1-w_e)$ — the amount by which the internal edges fall short of the maximal weight 1. So $g_w$ is a **penalty that grows when a cluster's internal edges are numerous but *weak***. It measures 'wasted' internal connections.\n\n**Why include $\\vartheta g_w(C)$:** on its own $f+g$ can be maximised by lumping together vertices joined by many *weak* edges. Adding $\\vartheta g_w$ (with tunable weight $\\vartheta$) **penalises clusters whose internal edges are weak**, so the objective now prefers clusters that are internally connected by *strong* edges, not merely by *many* edges. $\\vartheta$ trades off this weight-quality penalty against the count-based reward, letting the analyst tune how much edge *strength* (vs. mere presence) matters.",
+          "extend": "g_w = Σ(1−wₑ) over intra edges = penalty for internally weak clusters; ϑg_w makes the score prefer strong intra edges, not just many.",
+          "tags": ["GraphClustering","Performance"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["ET21 P4.2"],
+          "q": "**Alternative $g_w$ (2P).** Suggest a **different functional form for $g_w(C)$** that serves a similar purpose. (Notation hint: $\\overline{|E(C)|}$ for the count and $w(\\overline{E(C)})$ for the weight of edges *not* inside clusters / the complementary term.)",
+          "answer": "The purpose is to reward **weight quality of intra-cluster edges** (equivalently penalise weak internal edges). Any monotone alternative that grows with the intra-cluster weight *deficit* works. Examples:\n\n- **Ratio form:** $g_w(C)=\\dfrac{w(E(C))}{|E(C)|}$ — the **average internal edge weight** (to be *rewarded* rather than penalised, flip its sign in perf). It directly measures mean intra-cluster strength and is scale-controlled.\n- **Squared / emphasised deficit:** $g_w(C)=\\sum_{e\\in E(C)}(1-w_e)^2$ — same deficit as the original but penalising very weak edges more sharply.\n- **Complement-based:** reward weight on the *cut* being low, e.g. penalise $w(\\overline{E(C)})$ (weight sitting on inter-cluster non-edges/cut), mirroring $g$ but weight-aware.\n\nAny of these preserves the goal — favour clusters whose internal ties are strong — while differing in normalisation or how harshly weak edges are punished. State the chosen form and note it must be combined with a suitable sign/weight $\\vartheta$ so that stronger internal clusters score better.",
+          "extend": "Same job (reward strong intra edges): e.g. mean internal weight w(E(C))/|E(C)|, or squared deficit Σ(1−wₑ)².",
+          "tags": ["GraphClustering","Design"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.3"],
+          "q": "**GMM MLE interpretation (2P).** For a single Gaussian, MLE gives $\\mu^*=\\frac1N\\sum_n x_n$ (empirical mean) and $\\Sigma^*=\\frac1N\\sum_n (x_n-\\mu)(x_n-\\mu)^T$ (empirical covariance). For a GMM the stationarity conditions give $\\mu_k^*=\\frac1{N_k}\\sum_n \\gamma(z_{nk})x_n$, $\\Sigma_k^*=\\frac1{N_k}\\sum_n \\gamma(z_{nk})(x_n-\\mu_k)(x_n-\\mu_k)^T$, $\\pi_k^*=\\frac{N_k}{N}=\\frac1N\\sum_n\\gamma(z_{nk})$, with responsibilities $\\gamma(z_{nk})=\\frac{\\pi_k\\,\\mathcal N(x_n|\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\,\\mathcal N(x_n|\\mu_j,\\Sigma_j)}$ and $N_k=\\sum_n\\gamma(z_{nk})$. Taking the single-Gaussian solutions and the meaning of the responsibilities, **why do the GMM solutions make intuitive sense?** Interpret $\\mu_k^*$ and $\\Sigma_k^*$.",
+          "answer": "The responsibility $\\gamma(z_{nk})=p(z_k=1|x_n)$ is the **soft assignment**: the posterior probability that datapoint $x_n$ was generated by component $k$ (a number in $[0,1]$, summing to 1 over $k$). $N_k=\\sum_n\\gamma(z_{nk})$ is the **effective number of points belonging to component $k$**.\n\nWith that reading, the GMM formulas are **exactly the single-Gaussian empirical mean and covariance, but *weighted* by responsibilities**:\n- $\\mu_k^*=\\frac1{N_k}\\sum_n\\gamma(z_{nk})x_n$ is the **responsibility-weighted mean** — the centre of mass of the data where each point counts only as much as it 'belongs' to cluster $k$. Points confidently in $k$ ($\\gamma\\approx1$) fully contribute; points belonging to other components ($\\gamma\\approx0$) are ignored. Compare the single-Gaussian $\\mu^*=\\frac1N\\sum_n x_n$: identical, except membership is soft.\n- $\\Sigma_k^*=\\frac1{N_k}\\sum_n\\gamma(z_{nk})(x_n-\\mu_k)(x_n-\\mu_k)^T$ is the **responsibility-weighted empirical covariance** — the spread of component $k$'s data around its own mean, again counting each point by its membership.\n- $\\pi_k^*=N_k/N$ is the **fraction of the data (softly) belonging to $k$**, the natural estimate of the mixing weight.\n\nSo intuitively: if we *knew* the assignments, each component would just be fit by the ordinary empirical mean/covariance of its own points; since assignments are uncertain, we use **fractional (soft) memberships** $\\gamma(z_{nk})$ as the weights. That is why the GMM equations are the natural generalisation of the single-Gaussian MLE.",
+          "extend": "Same empirical mean/cov as one Gaussian, just weighted by soft memberships γ(z_nk); N_k = effective #points in cluster k.",
+          "tags": ["GMM","MLE","Responsibilities"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.4"],
+          "q": "**GMM — the catch (2P).** Someone claims: *'We have explicit expressions for $\\{\\pi_k^*,\\mu_k^*,\\Sigma_k^*\\}$, so fitting a GMM is just writing a Python function that directly evaluates them, exactly as for the single Gaussian $\\mu^*,\\Sigma^*$.'* What do you reply? What is the **mathematical problem** with the equations for $\\{\\pi_k^*,\\mu_k^*,\\Sigma_k^*\\}$?",
+          "answer": "The claim is **wrong**: those are **not** closed-form solutions. Unlike the single-Gaussian case — where $\\mu^*,\\Sigma^*$ depend only on the data $x_n$ and can be evaluated in one pass — the GMM formulas are **implicit / circular (coupled fixed-point equations)**. Each of $\\mu_k^*,\\Sigma_k^*,\\pi_k^*$ is written in terms of the **responsibilities** $\\gamma(z_{nk})=\\frac{\\pi_k\\mathcal N(x_n|\\mu_k,\\Sigma_k)}{\\sum_j\\pi_j\\mathcal N(x_n|\\mu_j,\\Sigma_j)}$, **but the responsibilities themselves depend on the unknown parameters $\\pi_k,\\mu_k,\\Sigma_k$** we are trying to find. So the right-hand side contains the very quantities on the left — you **cannot just plug in the data and read off the answer**. The log-likelihood of a mixture has the sum *inside* the log, $\\ln\\sum_k\\pi_k\\mathcal N(\\cdot)$, which does not decouple, so the MLE equations are transcendental and have no direct closed-form solution.",
+          "extend": "Not closed form: μ,Σ,π depend on γ, and γ depends on μ,Σ,π — a circular fixed point (log-of-sum won't decouple).",
+          "tags": ["GMM","MLE","FixedPoint"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P4.5"],
+          "q": "**GMM — the fix (2P).** What is the **algorithmic solution** to the mathematical problem with the equations for $\\{\\pi_k^*,\\mu_k^*,\\Sigma_k^*\\}$?",
+          "answer": "The **Expectation–Maximisation (EM) algorithm** — solve the coupled fixed-point equations **iteratively** by alternating:\n1. **Initialise** $\\pi_k,\\mu_k,\\Sigma_k$ (e.g. from k-means or randomly).\n2. **E-step:** with the *current* parameters fixed, compute the responsibilities $\\gamma(z_{nk})=\\frac{\\pi_k\\mathcal N(x_n|\\mu_k,\\Sigma_k)}{\\sum_j\\pi_j\\mathcal N(x_n|\\mu_j,\\Sigma_j)}$.\n3. **M-step:** with the responsibilities fixed, re-estimate the parameters using the given formulas $\\mu_k=\\frac1{N_k}\\sum_n\\gamma(z_{nk})x_n$, $\\Sigma_k=\\frac1{N_k}\\sum_n\\gamma(z_{nk})(x_n-\\mu_k)(x_n-\\mu_k)^T$, $\\pi_k=N_k/N$, $N_k=\\sum_n\\gamma(z_{nk})$.\n4. **Repeat** E- and M-steps until the log-likelihood converges.\n\nThis breaks the circular dependence (params ↔ responsibilities) by fixing one to update the other. EM is guaranteed to **not decrease the log-likelihood** each iteration, converging to a (local) maximum.",
+          "extend": "EM: alternate E-step (compute γ from current params) and M-step (update params from γ) until log-likelihood converges.",
+          "tags": ["GMM","EM"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P4.5"],
+          "q": "In the EM algorithm for a GMM, what is computed in the **E-step**?",
+          "answer": "The E-step fixes the current parameters and computes the **responsibilities** $\\gamma(z_{nk})$ (posterior component memberships). Updating $\\mu_k,\\Sigma_k,\\pi_k$ happens in the M-step; the number of components $K$ is a fixed hyperparameter, not estimated by EM.",
+          "options": [
+            {"text": "The responsibilities $\\gamma(z_{nk})$ from the current parameters", "correct": true},
+            {"text": "The updated means and covariances $\\mu_k,\\Sigma_k$", "correct": false},
+            {"text": "The mixing weights $\\pi_k$ only", "correct": false},
+            {"text": "The optimal number of components $K$", "correct": false}
+          ],
+          "extend": "E = expectation of hidden memberships = responsibilities; M = update params.",
+          "tags": ["GMM","EM","MC"]
+        }
+      ]
+    },
+    {
+      "id": "p5-complex-networks-ssp",
+      "title": "P5 — Poisson Random Graphs & Social Signal Processing",
+      "recap": "P5.1 critiques a colleague's use of a Poisson random graph $G_{n,p}$ (with $p=z/n$) as a 'Facebook-like' model: three separate criticisms of the small-world argument, the unrealistic random mixing pattern (no homophily), and the vanishing clustering coefficient $C^{(1)}=p=O(1/n)$. P5.2 asks how to classify dyads as acquaintance vs close-friend from interaction geometry $\\delta d(t),\\delta\\theta(t),\\overline{\\delta d}(t)$ without training data.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P5.1"],
+          "q": "**Poisson Random Graph — small world (2P).** A colleague models a large Facebook-like network with a PRG $G_{n,p}$, and argues the small-world property $l(n)\\propto\\log n$ holds: keeping $z$ constant with $p=z/n$, mean degree $np=z$, degree variance $np(1-p)$ does not grow with $n$, so $z$ is 'very typical'; one then expects $\\approx z^d$ nodes at distance $d$, so solving $z^l=n$ gives $l(n)=\\log n/\\log z$. Choose **one point** in his argument and argue why it is **not entirely correct**.",
+          "answer": "**Attack the '$z^d$ nodes at distance $d$' step.** The colleague treats the neighbourhood as a *tree that branches by exactly $z$ at every level* and never revisits nodes, which is why he gets $z^d$ nodes at distance $d$. This is only valid **while the explored region is small compared to $n$**. As $d$ grows and $z^d$ approaches $n$, the branches start to **collide / overlap** (the graph is finite and the walk revisits already-reached vertices), so the number of *new* nodes at distance $d$ is far less than $z^d$ — the growth saturates. Hence equating $z^l=n$ and reading off $l=\\log n/\\log z$ is a **rough approximation that ignores neighbourhood overlap and finite-size saturation**; the branching-tree picture breaks exactly in the regime that determines the diameter.\n\n*(Alternative valid targets: (i) using the **mean** degree $z$ as if all nodes had degree $z$ ignores the Poisson spread and low-degree nodes/small components; (ii) the argument implicitly assumes the giant component / connectivity, which for fixed $z$ is not guaranteed for all nodes.)*",
+          "extend": "z^d assumes a non-overlapping branching tree — false once z^d ~ n, where branches collide and growth saturates.",
+          "tags": ["PoissonRandomGraph","SmallWorld"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P5.1"],
+          "q": "**PRG — mixing pattern (2P).** The colleague randomly assigns ethnographic attributes 'white' and 'personOfColor' to nodes 'to have some diversity', giving a **random mixing pattern**. Explain why that is typically **not realistic**.",
+          "answer": "Real social networks exhibit strong **homophily / assortative mixing** ('birds of a feather'): people disproportionately connect to others **similar** to themselves along attributes like ethnicity, so the observed mixing pattern is **assortative**, not random. A PRG that assigns attributes independently of the edges produces a **random (proportional) mixing pattern** — the probability that an edge links two groups depends only on their sizes, with **no correlation between a node's attribute and its neighbours' attributes**. This misses the empirically dominant effect that similar individuals cluster together and cross-group ties are under-represented. Consequently the simulated network would show far more inter-group mixing than any real Facebook-like network, making it unrealistic for studying phenomena (segregation, information diffusion across groups) that hinge on homophily.",
+          "extend": "Real networks are homophilous/assortative; independent attribute assignment gives no attribute-neighbour correlation → unrealistically well-mixed.",
+          "tags": ["PoissonRandomGraph","Homophily","Mixing"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P5.1"],
+          "q": "**PRG — clustering coefficient (2P).** You further criticise the idea by noting the PRG's clustering coefficient is $C^{(1)}=p=O(1/n)$ (with mean degree $z$ fixed). Why is this **problematic** for the goal of modelling a Facebook-like network?",
+          "answer": "The clustering coefficient measures **transitivity** — the probability that two neighbours of a node are themselves connected ('friends of my friends are my friends'). In a PRG every possible edge exists independently with probability $p$, so two neighbours are linked with probability just $p=z/n$, giving $C^{(1)}=p=O(1/n)\\to 0$ as $n\\to\\infty$. **Real social networks (Facebook-like) have a high, roughly constant clustering coefficient** — dense triangles, tight-knit communities — that does **not** vanish with size. So the PRG produces **essentially no local clustering** for large $n$, directly contradicting one of the most salient structural features of social networks. It therefore fails to reproduce community structure and triadic closure, making it a poor model for the stated goal despite (arguably) matching the small-world path length.",
+          "extend": "PRG clustering p=O(1/n)→0, but real social nets keep high constant clustering (triangles/communities) — PRG kills the community structure.",
+          "tags": ["PoissonRandomGraph","ClusteringCoefficient"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P5.2"],
+          "q": "**Social Signal Processing (4P).** Observing the 2018 Vienna Opera Ball, you must derive an unweighted social network with edge types **'acquaintanceOrFriend'** and **'closeFriendOrPartner'**. For every pair that interacted at least once, a CV specialist gives accurate interaction-geometry parameters over time: $\\delta d(t)$ = interpersonal distance, $\\delta\\theta(t)$ = relative upper-body orientation, $\\overline{\\delta d}(t)$ = average interpersonal distance of people within 10m (inverse measure of local crowdedness). With **no training data** (so no ML), how do you classify each pair?",
+          "answer": "Use an **unsupervised, rule/threshold-based classifier grounded in proxemics** (Hall's interpersonal zones): closeness of a relationship shows up as **smaller interpersonal distance** and **more face-to-face (frontal) mutual orientation**, sustained over time. Concretely:\n\n1. **Normalise for crowdedness.** Raw distance $\\delta d(t)$ is confounded by how packed the room is — in a crowd everyone stands close. Divide/compare $\\delta d(t)$ against the local baseline $\\overline{\\delta d}(t)$: a pair that stands *much closer than the people around them* signals intimacy, whereas being close only because the room is crowded does not. Use the ratio $\\delta d(t)/\\overline{\\delta d}(t)$.\n2. **Aggregate over time** (e.g. take the fraction of interaction time, or the minimum/median) of: relative distance being in the **intimate/personal zone** and orientation $\\delta\\theta(t)$ being near **face-to-face** (small relative angle). Sustained small distance + frontal orientation ⇒ strong tie.\n3. **Threshold into the two classes.** If the crowd-normalised distance is very small *and* the pair is frequently face-to-face for a long time ⇒ **'closeFriendOrPartner'**; if they interact but at a larger (personal/social) distance and less consistently frontal ⇒ **'acquaintanceOrFriend'**. Choose the two thresholds from proxemic theory (Hall's zones) or by an unsupervised split (e.g. a natural gap / clustering into two groups of the aggregated feature), which needs no labels.\n\nKey insight for full marks: **use $\\overline{\\delta d}(t)$ to normalise away crowdedness** so that 'close' means *closer than the local norm*, and combine distance with **orientation** and **temporal persistence** rather than a single snapshot.",
+          "extend": "Proxemics + crowd-normalised distance (δd/δd̄) + face-to-face orientation, aggregated over time, thresholded (or unsupervised 2-way split) — no labels needed.",
+          "tags": ["SocialSignalProcessing","Proxemics","Unsupervised"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P5.1"],
+          "q": "For a Poisson random graph $G_{n,p}$ with fixed mean degree $z$ (so $p=z/n$), the clustering coefficient behaves as…",
+          "answer": "Two independently-drawn neighbours are connected with probability $p=z/n$, so $C=p=O(1/n)\\to0$. This is the key mismatch with real social networks, which keep a high, roughly constant clustering coefficient.",
+          "options": [
+            {"text": "$C=p=O(1/n)\\to 0$ as $n\\to\\infty$", "correct": true},
+            {"text": "$C\\to 1$ as $n\\to\\infty$", "correct": false},
+            {"text": "$C$ stays constant and high, like real social networks", "correct": false},
+            {"text": "$C=z$ independent of $n$", "correct": false}
+          ],
+          "extend": "PRG clustering = p = z/n → 0; real nets stay high.",
+          "tags": ["PoissonRandomGraph","MC"]
+        }
+      ]
+    },
+    {
+      "id": "p6-kleinberg-game-theory",
+      "title": "P6 — Kleinberg Model & Cournot Game Theory",
+      "recap": "P6.1: Kleinberg's decentralized-routing model uses long-range edges drawn with $P(j)\\propto r(i,j)^{-\\alpha}$ (grid distance) or $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$ (occupation tree); design an analogous $P(j)$ when 'closeness' is defined by free-text personality descriptions $T(i)$. P6.2: solve a Cournot duopoly Nash equilibrium with $c_1=5q_1^2$, $c_2=10q_2^2$, $p(q)=3-q$, $q=q_1+q_2$ — set up profits, take first-order conditions to get best responses, and solve.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P6.1"],
+          "q": "**Kleinberg model (4P).** Long-range edges are sampled with $P(j)\\propto r(i,j)^{-\\alpha}$ for grid distance $r(i,j)$, or on a $b$-ary occupation tree with $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$ ($\\mathrm{lca}(i,j)$ = height/path length to the nearest common ancestor). Now we want decentralized routing with respect to **personal character**, given for each individual $i$ as a free-text essay $T(i)$. Suggest an expression for $P(j)$ in this case and explain your approach.",
+          "answer": "The Kleinberg recipe needs a **distance/dissimilarity** $\\rho(i,j)$ between individuals such that long-range links are more likely to *closer* (more similar) people, with $P(j)\\propto \\rho(i,j)^{-\\alpha}$ (or an exponential analogue). So I must turn the essays $T(i)$ into a similarity/distance:\n\n1. **Embed the text.** Map each essay to a vector using a lecture/exercise technique — e.g. a **TF–IDF / bag-of-words vector** or a semantic **document/word embedding** $\\mathbf{v}(i)=\\mathrm{embed}(T(i))$.\n2. **Define a distance** between two personalities, e.g. $\\rho(i,j)=1-\\cos(\\mathbf{v}(i),\\mathbf{v}(j))$ (cosine *dissimilarity*) or Euclidean distance $\\lVert\\mathbf{v}(i)-\\mathbf{v}(j)\\rVert$.\n3. **Plug into the Kleinberg form:** $$P(j)\\ \\propto\\ \\rho(i,j)^{-\\alpha}\\ =\\ \\big(1-\\cos(\\mathbf{v}(i),\\mathbf{v}(j))\\big)^{-\\alpha},$$ normalised over all $j\\neq i$. Equivalently one could use similarity directly, $P(j)\\propto \\big(\\cos(\\mathbf{v}(i),\\mathbf{v}(j))\\big)^{+\\alpha}$, or an exponential $P(j)\\propto e^{-\\beta\\rho(i,j)}$ mirroring the tree case.\n\n**Why this works:** it reproduces the essential Kleinberg property — a person holds many links to *similar-character* individuals and few to very different ones — so that a greedy decentralized router can always forward the message to a contact whose personality is *closer* to the target's, giving efficient (poly-log) routing when $\\alpha$ is tuned to the 'dimension' of the personality space. The key idea is: **convert the essays into vectors, define a similarity-based distance, and feed that distance into the same $P(j)\\propto \\rho^{-\\alpha}$ law.**",
+          "extend": "Embed essays → vector; distance = 1−cosine; P(j) ∝ (1−cos(v_i,v_j))^{−α} — same Kleinberg law on a text-similarity metric.",
+          "tags": ["Kleinberg","Routing","TextSimilarity"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P6.2"],
+          "q": "**Cournot competition — Nash equilibrium (6P).** Company 1: output $q_1$, cost $c_1(q_1)=5q_1^2$, profit $u_1=q_1\\,p(q)-c_1(q_1)$. Company 2: output $q_2$, cost $c_2(q_2)=10q_2^2$, profit $u_2=q_2\\,p(q)-c_2(q_2)$. Demand/price $p(q)=3-q$ with $q=q_1+q_2$. **Compute the Nash equilibrium, showing your steps** (first-order best-response conditions and the equilibrium expression; the final numerical value need not be simplified).",
+          "answer": "**Set up the profits** with $p(q)=3-q_1-q_2$:\n$$u_1=q_1(3-q_1-q_2)-5q_1^2=3q_1-q_1^2-q_1q_2-5q_1^2=3q_1-6q_1^2-q_1q_2,$$\n$$u_2=q_2(3-q_1-q_2)-10q_2^2=3q_2-q_1q_2-q_2^2-10q_2^2=3q_2-q_1q_2-11q_2^2.$$\n\n**Best-response first-order conditions** (each firm maximises its profit over its *own* output, taking the other's as fixed — the general form is $\\partial u_i/\\partial q_i=p(q)+q_i\\,p'(q)-c_i'(q_i)=0$ with $p'=-1$):\n\n$$\\frac{\\partial u_1}{\\partial q_1}=3-12q_1-q_2=0\\ \\Rightarrow\\ q_1=r_1(q_2)=\\frac{3-q_2}{12},$$\n$$\\frac{\\partial u_2}{\\partial q_2}=3-q_1-22q_2=0\\ \\Rightarrow\\ q_2=r_2(q_1)=\\frac{3-q_1}{22}.$$\n\n(Second derivatives $\\partial^2u_1/\\partial q_1^2=-12<0$, $\\partial^2u_2/\\partial q_2^2=-22<0$ ⇒ these are maxima.)\n\n**Nash equilibrium = intersection of the best responses.** Substitute $r_2$ into $r_1$:\n$$q_1^*=\\frac{3-\\frac{3-q_1^*}{22}}{12}=\\frac{\\frac{66-(3-q_1^*)}{22}}{12}=\\frac{63+q_1^*}{264}\\ \\Rightarrow\\ 264\\,q_1^*=63+q_1^*\\ \\Rightarrow\\ 263\\,q_1^*=63.$$\n$$\\boxed{q_1^*=\\frac{63}{263}},\\qquad q_2^*=\\frac{3-q_1^*}{22}=\\frac{3-\\frac{63}{263}}{22}=\\frac{726/263}{22}=\\boxed{\\frac{33}{263}}.$$\n\nSo the (unique) Nash equilibrium is $(q_1^*,q_2^*)=\\left(\\tfrac{63}{263},\\tfrac{33}{263}\\right)$ — company 1 produces more because its marginal cost ($10q_1$) is lower than company 2's ($20q_2$). *(Per the exam you may stop at the expression $q_1^*=63/263$ without further numerical evaluation.)*",
+          "extend": "FOC: ∂uᵢ/∂qᵢ = p+qᵢp′−cᵢ′ = 0 → r₁=(3−q₂)/12, r₂=(3−q₁)/22; solve → q₁*=63/263, q₂*=33/263.",
+          "tags": ["Cournot","NashEquilibrium","BestResponse"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P6.2"],
+          "q": "In the Cournot model above, the **first-order condition** each firm uses to derive its best response $r_i$ is:",
+          "answer": "Each firm maximises its own profit $u_i=q_i p(q)-c_i(q_i)$ over its own output, giving $\\partial u_i/\\partial q_i = p(q)+q_i p'(q)-c_i'(q_i)=0$ — marginal revenue equals marginal cost, accounting for the firm's own effect on the price via $q_i p'(q)$. It is not $\\partial u_i/\\partial q_j$ (that is the rival's output), and one does not set profit itself to zero.",
+          "options": [
+            {"text": "$\\partial u_i/\\partial q_i = p(q)+q_i p'(q)-c_i'(q_i)=0$", "correct": true},
+            {"text": "$\\partial u_i/\\partial q_j = 0$ (derivative w.r.t. the rival's output)", "correct": false},
+            {"text": "$u_i(q_1,q_2)=0$ (set the profit to zero)", "correct": false},
+            {"text": "$p(q)=c_i'(q_i)$ ignoring the $q_i p'(q)$ term", "correct": false}
+          ],
+          "extend": "Cournot FOC: MR = MC including own price impact → p + qᵢp′ − cᵢ′ = 0.",
+          "tags": ["Cournot","FOC","MC"]
+        }
+      ]
+    }
+  ]
+}

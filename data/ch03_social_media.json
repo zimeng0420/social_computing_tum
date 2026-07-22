@@ -1,0 +1,226 @@
+{
+  "id": "ch03",
+  "roman": "III",
+  "title": "Social Media & Social Semantic Web",
+  "blurb": "★★★ How social-media communication forms are characterized (many axes), plus the Social Semantic Web (RDF vs RDFS/OWL, triples, trust from metadata) — a recurring exam source (RT20, SS20, ET21).",
+  "knowledge_points": [
+    {
+      "id": "forms-of-communication",
+      "title": "🗣️ Forms & axes of communication in social media",
+      "recap": "Social media supports many kinds of communication, and the lecture characterizes them along a set of *axes*. Concrete/structural axes include cardinality of participants ($1{:}1$, $1{:}n$, $m{:}n$), audience specification (direct vs indirect addressing), channel directedness (uni- vs bi-directional), sender anonymity, threadedness, content type, transmission style (continuous stream vs discrete messages), and the UI/device used. More abstract axes describe the *purpose and context*: the communicators' goals, the degree of commercialization, a speech-act characterization (locutionary, illocutionary, perlocutionary), and the social/situational context. Thinking along these axes lets you classify any tool (email, Twitter, a chat, a forum) precisely.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P2.3"],
+          "q": "The slides list several axes for characterizing forms of communication (e.g. **cardinality**, **channel directedness**, **transmission style**). Name and describe **TWO more axes** that are *not* in that list.",
+          "answer": "Any two well-explained axes beyond the ones given, e.g.:\n\n- **Audience specification (direct vs indirect):** whether the message is addressed to specific recipients (a direct email, an @-mention) or broadcast to an unspecified/latent audience (a public post read by whoever happens to follow you).\n- **Sender anonymity:** whether the sender's identity is known, pseudonymous, or fully anonymous — this strongly shapes accountability and trust.\n\nOther acceptable axes: **threadedness** (flat vs nested/reply-tree structure), **content type** (text, image, audio, video), **goals** of the communicators, **degree of commercialization**, **speech-act characterization** (locutionary/illocutionary/perlocutionary), **UI/device** used, or the **context** of communication. Each answer must *name* the axis and *describe* what varies along it.",
+          "extend": "Pick axes on a different 'level' than the examples: one structural (anonymity), one purpose-oriented (goals) — shows breadth.",
+          "tags": ["Communication axes", "Social media"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Explain the difference between the **concrete/structural** axes and the **abstract** axes used to characterize communication forms, giving one example of each.",
+          "answer": "**Concrete/structural axes** describe *observable, formal* properties of the communication channel and message — e.g. **cardinality** ($1{:}1$, $1{:}n$, $m{:}n$), channel directedness (uni-/bi-directional), threadedness, or transmission style (stream vs discrete). They can be read off the medium itself.\n\n**Abstract axes** describe the *purpose, meaning and situation* — e.g. the communicators' **goals**, degree of **commercialization**, the **speech-act** characterization, or the **context**. They require interpreting intent, not just observing form. Together the two levels give a full profile: *how* the message flows (structure) and *why/what for* (pragmatics).",
+          "extend": "Structure = 'what you can measure'; abstract = 'what you must interpret'.",
+          "tags": ["Communication axes", "Pragmatics"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "In the **speech-act** characterization of a message, distinguish the **locutionary**, **illocutionary** and **perlocutionary** aspects. Illustrate with the message 'It's cold in here.'",
+          "answer": "- **Locutionary act:** the literal utterance and its propositional meaning — *saying* that the temperature in the room is low.\n- **Illocutionary act:** the intended communicative force / what the speaker is *doing* by saying it — here, a **request** to close the window or turn up the heating.\n- **Perlocutionary act:** the actual *effect* on the hearer — the listener gets up and closes the window (or feels nagged).\n\nSame words, three layers: literal content, intended act, and produced effect. This axis matters for social media because interfaces (likes, shares) carry illocutionary force beyond literal text.",
+          "extend": "Locution = words said, illocution = act intended, perlocution = effect achieved.",
+          "tags": ["Speech acts", "Pragmatics"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "A public tweet posted to all of an account's followers, with no specific addressee, is best characterized on the **cardinality** and **audience-specification** axes as:",
+          "answer": "A public broadcast tweet has one sender and many potential receivers ($1{:}n$) and is *not* aimed at named recipients, so it is **indirect** in audience specification. A $1{:}1$ direct message would be the opposite on both axes.",
+          "options": [
+            {"text": "$1{:}n$ cardinality, indirect audience specification", "correct": true},
+            {"text": "$1{:}1$ cardinality, direct audience specification", "correct": false},
+            {"text": "$m{:}n$ cardinality, direct audience specification", "correct": false},
+            {"text": "$1{:}1$ cardinality, indirect audience specification", "correct": false}
+          ],
+          "extend": "Broadcast-to-followers = one-to-many + indirect (no named target).",
+          "tags": ["Communication axes", "Cardinality"]
+        }
+      ]
+    },
+    {
+      "id": "social-semantic-web-idea",
+      "title": "🌐 The Social Semantic Web — basic idea",
+      "recap": "The **Semantic Web** aims to make the meaning of web content machine-readable: instead of pages meant only for humans, data is annotated so that software can *understand* what things are and how they relate. The **Social Semantic Web** applies this to social media and user-generated content: people's contributions, tags, relationships and interactions get explicit, formal semantics (shared vocabularies/ontologies). Machines can then integrate, reason over and connect social data across platforms — e.g. knowing that two profiles denote the same person, or that a 'friend' relation implies something. It marries the *bottom-up, participatory* social web (Web 2.0) with the *formal, machine-interpretable* Semantic Web.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P2.1"],
+          "q": "Describe the basic **idea** of the **Social Semantic Web**. *(Note: merely listing terms from the slides does not count — actually explain it.)*",
+          "answer": "The core idea is to give **social/user-generated content explicit, machine-readable meaning**. Ordinary social-media data (posts, tags, profiles, relationships) is meant for humans; the Social Semantic Web adds **formal semantic annotations** based on shared vocabularies/ontologies so that *machines can interpret and reason* about it — not just display it.\n\nConcretely, entities and their relations are expressed as **RDF triples** (subject–predicate–object) using standardized vocabularies (RDFS/OWL, e.g. FOAF, SIOC). This lets software **integrate data across platforms**, recognize that different identifiers refer to the same person or concept, infer implicit facts, and answer richer queries. In short: it combines the **participatory, bottom-up social web (Web 2.0)** with the **formal, machine-understandable Semantic Web**, turning a web of documents into a web of *linked, meaningful social data*.",
+          "extend": "Not 'more tags' — it's making the *meaning* of social data machine-processable so systems can reason and link across platforms.",
+          "tags": ["Social Semantic Web", "Semantic Web"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Why is it called the *Social* Semantic Web — what does the 'social' add on top of the plain Semantic Web?",
+          "answer": "The plain **Semantic Web** is about machine-readable meaning for web data in general. The **Social** Semantic Web focuses that machinery on **people, their content, and their relationships**: profiles, friendships, tags, comments, and interactions become formally described. It is fed **bottom-up** by ordinary users (Web 2.0 participation) rather than only by experts, and the semantics of interest are inherently social (who knows whom, who authored/endorsed what). So 'social' = the *domain* (people and their networks) plus the *collaborative, user-driven* way the data and even the vocabularies are produced.",
+          "extend": "Semantic Web = meaning for machines; Social Semantic Web = that meaning applied to people, ties and user-generated content.",
+          "tags": ["Social Semantic Web", "Web 2.0"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Which statement best captures the goal of the Social Semantic Web?",
+          "answer": "The aim is machine-interpretable meaning for social data so systems can reason and integrate it. It does not require abandoning user participation (the opposite — it builds on it), is not merely a visual redesign, and is not about restricting content to text.",
+          "options": [
+            {"text": "Make user-generated social content and its relationships formally machine-interpretable so software can integrate and reason over it", "correct": true},
+            {"text": "Replace user participation with expert-curated encyclopedias", "correct": false},
+            {"text": "Improve the visual design and responsiveness of social-media front-ends", "correct": false},
+            {"text": "Restrict social platforms to plain text to make crawling easier", "correct": false}
+          ],
+          "extend": "Goal = reason over linked *social* data, not redesign UIs.",
+          "tags": ["Social Semantic Web"]
+        }
+      ]
+    },
+    {
+      "id": "rdf-rdfs-owl-triples",
+      "title": "🔗 RDF vs RDFS/OWL & the triple model",
+      "recap": "Knowledge on the Semantic Web is written as **triples**: *subject – predicate – object* (e.g. *Alice – knows – Bob*). **RDF** describes relations among **instances/individuals** — the concrete data. **RDFS** and **OWL** describe relations among **classes and vocabulary** — the schema/ontology level: what classes exist, how they subclass, what properties mean and constrain. A useful analogy: in **Java, RDF ≈ objects/instances**, while **RDFS/OWL ≈ classes/types** that define what those objects are. OWL is more expressive than RDFS (richer class axioms, cardinality, equivalence), enabling automated reasoning.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P2.1"],
+          "q": "**RDF** describes relations among **X**, whereas **OWL** and **RDFS** describe relations among **Y**. What is the equivalent of **X** in Java, and what is the equivalent of **Y** in Java?",
+          "answer": "**X = instances/individuals** (the concrete things and their data); **Y = classes / the vocabulary** (the schema defining kinds of things and properties).\n\nIn Java terms: **X ≈ objects (instances)** — the concrete `new` objects and the links between them — and **Y ≈ classes / types** — the class definitions that say what fields and relationships instances may have. So RDF is the object level, RDFS/OWL is the class-definition level.",
+          "extend": "RDF = objects, RDFS/OWL = classes. Data vs schema.",
+          "tags": ["RDF", "RDFS", "OWL", "Java analogy"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SM"],
+          "q": "What is an **RDF triple**? Give its three parts and one concrete example, and say which parts are typically **URIs**.",
+          "answer": "An RDF statement is a **triple** of the form **subject – predicate – object**. The **subject** is the resource being described, the **predicate** is the property/relation, and the **object** is the value or the related resource.\n\nExample: *(ex:Alice, foaf:knows, ex:Bob)* — 'Alice knows Bob'. The **subject and predicate are URIs** (globally unique identifiers), and the **object is either a URI** (another resource) **or a literal** (e.g. a string/number like `\"Alice\"`). A set of such triples forms a directed labelled graph.",
+          "extend": "Subject–predicate–object; subject+predicate are URIs, object is URI or literal.",
+          "tags": ["RDF", "Triples"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Why do we need **RDFS/OWL** on top of RDF — what can you express with them that plain RDF triples cannot?",
+          "answer": "Plain **RDF** just asserts facts (triples) about individuals; it has no notion of what a term *means* schema-wise. **RDFS/OWL** add a **vocabulary/ontology layer**: you can declare **classes**, **subclass** and **subproperty** hierarchies, **domain/range** of properties (RDFS), and in **OWL** richer axioms like class equivalence, `sameAs`, disjointness, cardinality and property characteristics (transitive, inverse). This lets a **reasoner infer new triples** (e.g. if `owl:sameAs` links two profiles, facts merge; if a property is transitive, chains close) and lets data from different sources be integrated consistently. RDF = the assertions, RDFS/OWL = the meaning and rules that make reasoning possible.",
+          "extend": "RDF states facts; RDFS/OWL define terms and enable inference.",
+          "tags": ["RDFS", "OWL", "Reasoning"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["ET21 P2.1"],
+          "q": "Continuing the Java analogy: the statement `Bob rdf:type foaf:Person` corresponds most closely to which Java construct?",
+          "answer": "Saying an individual is of a type (`rdf:type`) is like instantiating a class — `Bob` is an *object* whose *class* is `Person`. RDF supplies the individual (`Bob`), while `foaf:Person` is the class defined at the RDFS/OWL level, exactly like a Java class vs its instance.",
+          "options": [
+            {"text": "An object `Bob` being an instance of the class `Person` (`Bob instanceof Person`)", "correct": true},
+            {"text": "Declaring a new interface named `Person`", "correct": false},
+            {"text": "Overriding a method inherited from a superclass", "correct": false},
+            {"text": "Importing a package into the current namespace", "correct": false}
+          ],
+          "extend": "`rdf:type` = 'instance-of' = Java object of a class.",
+          "tags": ["RDF", "Java analogy"]
+        }
+      ]
+    },
+    {
+      "id": "metadata-trust",
+      "title": "🛡️ Semantic metadata & trust in social media",
+      "recap": "Trust in social media depends on knowing *who* said *what*, *when*, *on what basis*, and *how it connects to other facts*. Rich **semantic metadata** (provenance, authorship, timestamps, source, endorsements, formally-typed relationships) makes these signals **explicit and machine-checkable**. Systems can then cross-verify claims against multiple sources, trace provenance, detect contradictions, and let users (or algorithms) judge **trustworthiness** rather than taking content at face value. Metadata does not *guarantee* truth, but it makes trust *assessable and computable*.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P2.1"],
+          "q": "If **all** social media were annotated with extensive metadata in Social-Semantic-Web technologies, how would that contribute to the **trustworthiness** of social media?",
+          "answer": "Rich, machine-readable metadata makes the signals that trust depends on **explicit and verifiable**:\n\n- **Provenance & authorship:** every claim carries who created it, when, and from what source, so origin can be traced and impersonation/forgery detected.\n- **Cross-verification & consistency:** because facts are formally linked (RDF/OWL), a reasoner can **corroborate a claim against independent sources** and **flag contradictions**, exposing false or unsupported statements.\n- **Reputation & context:** endorsements, credentials and relationship types become computable, so the standing of a source and the context of a statement can be assessed automatically.\n- **Transparency for users/agents:** both people and software can make an **informed, evidence-based trust judgement** instead of taking content at face value.\n\nCaveat: metadata makes trustworthiness **assessable and computable**, but it does not by itself guarantee truth — the metadata itself can be false, so it must also be authenticated.",
+          "extend": "Metadata = explicit provenance + cross-checkable links ⇒ trust becomes computable (but metadata itself must be trusted too).",
+          "tags": ["Trust", "Metadata", "Provenance"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Give **one** reason semantic metadata helps trust and **one** reason it is *not* sufficient on its own.",
+          "answer": "**Pro:** metadata makes **provenance and relationships explicit and machine-checkable**, so claims can be traced to a source and automatically cross-verified against other data.\n\n**Counter:** the metadata itself can be **fabricated or self-asserted** — a malicious actor can attach false authorship or fake endorsements. Without **authentication/signatures and a trusted party generating the metadata**, formal annotations just move the trust problem one level up rather than solving it.",
+          "extend": "Metadata makes trust *checkable*, but 'who vouches for the metadata?' remains.",
+          "tags": ["Trust", "Metadata"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Which metadata element most directly supports **provenance-based** trust assessment of a social-media post?",
+          "answer": "Provenance is about origin and history, so authorship + source + timestamp is the direct signal. Font/colour is presentation, character count is trivial, and the number of emojis carries no reliable trust information.",
+          "options": [
+            {"text": "A machine-readable record of the author, original source, and creation time", "correct": true},
+            {"text": "The font and colour theme used to render the post", "correct": false},
+            {"text": "The exact character count of the post", "correct": false},
+            {"text": "The number of emojis in the post", "correct": false}
+          ],
+          "extend": "Provenance = author + source + time, formalized.",
+          "tags": ["Trust", "Provenance"]
+        }
+      ]
+    },
+    {
+      "id": "folksonomies-web2",
+      "title": "🏷️ Folksonomies, tagging & Web 2.0",
+      "recap": "**Web 2.0** describes the participatory web: users *produce* content and value grows with participation (blogs, wikis, social networks, mashups, the 'wisdom of crowds'). A key mechanism is **collaborative tagging**: users freely attach keyword **tags** to resources. The emergent, bottom-up classification that results is a **folksonomy** (folk + taxonomy) — a user–resource–tag structure, in contrast to a top-down expert **taxonomy/ontology**. Folksonomies are cheap, adaptive and reflect real usage, but suffer from ambiguity, synonymy and no formal hierarchy — which is exactly the gap the Social Semantic Web tries to bridge.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Define a **folksonomy** in your own words and contrast it with a formal **taxonomy/ontology**. Give one advantage and one disadvantage of folksonomies.",
+          "answer": "A **folksonomy** is a **bottom-up classification that emerges from users freely tagging resources** — the aggregate of many (user, resource, tag) assignments. Unlike a **taxonomy/ontology**, which is **designed top-down by experts** with a fixed, hierarchical, formally-defined vocabulary, a folksonomy has **no predefined structure or controlled vocabulary**.\n\n- **Advantage:** cheap, scalable and **adaptive** — it reflects the community's actual language and evolves instantly with new concepts.\n- **Disadvantage:** **ambiguity, synonymy/polysemy and no hierarchy** (e.g. `apple` the fruit vs the company; `NYC` vs `New York`), which hurts precision and machine reasoning.",
+          "extend": "Folksonomy = crowd tags, no hierarchy; taxonomy = expert tree, controlled — cheap/adaptive vs precise/ambiguous.",
+          "tags": ["Folksonomy", "Tagging", "Web 2.0"]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": ["SM"],
+          "q": "A folksonomy is often modelled as a structure over three kinds of entities. Name them and say how this relates to RDF triples.",
+          "answer": "A folksonomy is a set of **tag assignments**, each relating a **user**, a **resource** (the tagged item), and a **tag** — i.e. a *tripartite* (user, resource, tag) structure, sometimes with a timestamp. This maps naturally onto **RDF triples**: a tagging can be expressed as subject–predicate–object statements (e.g. *user tagged resource*, *resource hasTag tag*), which is how the Social Semantic Web gives folksonomy data explicit, machine-readable semantics and links it to shared vocabularies.",
+          "extend": "Folksonomy = (user, resource, tag) triples ⇒ naturally RDF-izable.",
+          "tags": ["Folksonomy", "RDF"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["SM"],
+          "q": "Which of the following is a defining characteristic of **Web 2.0** compared with the earlier 'Web 1.0'?",
+          "answer": "Web 2.0's essence is user participation: content is co-created by users and platforms improve as more people contribute. Read-only static pages and expert-only publishing describe Web 1.0; requiring semantic annotation is the Semantic Web, a separate idea.",
+          "options": [
+            {"text": "Users collectively create the content and value grows with participation", "correct": true},
+            {"text": "Pages are static and read-only, authored by site owners", "correct": false},
+            {"text": "Only accredited experts may publish content", "correct": false},
+            {"text": "All content must carry formal ontological annotations", "correct": false}
+          ],
+          "extend": "Web 2.0 = participation / user-generated content; not the same as the Semantic Web.",
+          "tags": ["Web 2.0", "Participation"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "ch05",
+  "roman": "V",
+  "title": "SNA — Centrality",
+  "blurb": "★★★ Core must-know. How to quantify the 'importance' of a vertex: degree, closeness/eccentricity (minisum vs minimax), shortest-path betweenness and its variants, eigenvector/PageRank, random-walk centrality, and max-flow (vitality) betweenness. One of the most heavily examined chapters.",
+  "knowledge_points": [
+    {
+      "id": "degree-centrality",
+      "title": "🎯 Degree centrality (in / out)",
+      "recap": "The simplest centrality: a vertex is important if it has many neighbours. In a directed graph the in-degree $\\deg^-(v)=|\\Gamma^-(v)|$ (number of incoming edges / predecessors) and out-degree $\\deg^+(v)=|\\Gamma^+(v)|$ (outgoing edges / successors) are counted separately. In-degree often models 'popularity / prestige' (how many point to you), out-degree models 'gregariousness / activity' (how many you point to). It is purely local — it ignores the wider structure of the network.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "Define **degree centrality** in your own words, and explain the difference between in-degree and out-degree centrality in a directed social graph.",
+          "answer": "**Degree centrality** ranks a vertex by the number of edges incident to it: the more direct neighbours, the more central. In a **directed** graph this splits into two measures. **In-degree** $c(v)=\\deg^-(v)=|\\Gamma^-(v)|$ counts incoming edges (predecessors) and models **prestige / popularity** — e.g. how many people follow $v$. **Out-degree** $c(v)=\\deg^+(v)=|\\Gamma^+(v)|$ counts outgoing edges (successors) and models **activity / gregariousness** — e.g. how many people $v$ follows. It is a **local** measure: it only sees immediate neighbours and ignores the position of $v$ in the global structure.",
+          "extend": "In = prestige (who points at you); Out = activity (who you point at).",
+          "tags": ["Degree","Directed"]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": ["Cent"],
+          "q": "Give **one** situation where degree centrality is misleading and a global centrality would be preferable.",
+          "answer": "A vertex can have **high degree but sit in an isolated cluster**, so despite many neighbours it neither reaches nor influences the rest of the network. Conversely a **bridge** node connecting two dense groups may have only degree 2 yet be structurally critical — captured by betweenness but not by degree. Degree only counts immediate contacts, so whenever *reach* or *brokerage across the whole graph* matters, closeness or betweenness are preferable.",
+          "extend": "Degree is blind to bridges — a degree-2 broker beats a degree-50 clique member.",
+          "tags": ["Degree","Limitations"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "In a directed follower graph (edge $a\\to b$ means '$a$ follows $b$'), which quantity best measures how **popular** a user $b$ is?",
+          "answer": "Popularity = how many people follow you = number of incoming edges = **in-degree** $\\deg^-(b)$. Out-degree measures how many accounts $b$ follows (activity, not popularity). Total degree conflates the two, and betweenness measures brokerage, not popularity.",
+          "options": [
+            {"text": "In-degree $\\deg^-(b)$", "correct": true},
+            {"text": "Out-degree $\\deg^+(b)$", "correct": false},
+            {"text": "Total degree $\\deg^-(b)+\\deg^+(b)$", "correct": false},
+            {"text": "Betweenness of $b$", "correct": false}
+          ],
+          "extend": "Followers point AT you → incoming → in-degree.",
+          "tags": ["Degree","MC"]
+        }
+      ]
+    },
+    {
+      "id": "closeness-eccentricity",
+      "title": "📏 Closeness & eccentricity — minisum vs minimax",
+      "recap": "Distance-based centralities score a vertex by how 'near' it is to everyone else. **Closeness** solves a **minisum** problem: pick the vertex that minimises the *sum* (or mean) of shortest-path distances, $c_{\\text{clo}}(v)=1/\\sum_{w}d(v,w)$ — good for a location that is on average fast to reach all others (e.g. a warehouse minimising total travel). **Eccentricity** / the graph **center** solves a **minimax** problem: minimise the *maximal* distance to any other vertex, $\\text{ecc}(v)=\\max_w d(v,w)$ — good when the worst case matters (e.g. an emergency service that must reach the farthest point quickly). Minisum optimises the average; minimax optimises the worst case.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P3.1"],
+          "q": "Compare **minimax (eccentricity)** centrality and **minisum (closeness)** centrality: what does each of them model?",
+          "answer": "Both are distance-based, but they aggregate the shortest-path distances $d(v,w)$ from $v$ to all other vertices differently.\n\n- **Minisum = closeness.** It minimises the **sum / average** of distances, $c_{\\text{clo}}(v)=1/\\sum_{w\\neq v} d(v,w)$. The most central vertex is the one that is on average closest to everybody. It models **overall / typical reachability** — e.g. where to place a facility so the *total* travel of all customers is smallest.\n- **Minimax = eccentricity (graph center).** The eccentricity $\\text{ecc}(v)=\\max_{w} d(v,w)$; the center minimises it. The best vertex is the one whose **farthest** neighbour is as near as possible. It models the **worst case** — e.g. an emergency/fire station that must guarantee that even the most distant point is reached quickly.\n\nSo minisum optimises the **average** cost (good throughput), minimax optimises the **maximum** cost (fairness / guarantee for the worst-off vertex).",
+          "extend": "Minisum = warehouse (total travel); minimax = fire station (worst-case travel).",
+          "tags": ["Closeness","Eccentricity","Compare"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "Write down the **closeness centrality** of a vertex $v$ and explain why one divides by the sum of distances.",
+          "answer": "$$c_{\\text{clo}}(v)=\\frac{1}{\\sum_{w\\neq v} d(v,w)}$$ where $d(v,w)$ is the length of a **shortest path** from $v$ to $w$. The sum $\\sum_w d(v,w)$ is the *total farness* of $v$ — large when $v$ is far from others. We take the **reciprocal** so that *small farness ↦ large centrality*, i.e. the closer $v$ sits to everyone the higher its score. (One often multiplies by $n-1$ to get the reciprocal of the *mean* distance, making the value comparable across graphs of different size.)",
+          "extend": "Closeness = 1 / total distance → near everyone = high score.",
+          "tags": ["Closeness","Formula"]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": ["Cent"],
+          "q": "What practical problem arises with plain closeness centrality on a **disconnected** graph, and how is it usually handled?",
+          "answer": "If $v$ cannot reach some $w$ then $d(v,w)=\\infty$, so $\\sum_w d(v,w)=\\infty$ and closeness collapses to $0$ for essentially every vertex — the ranking becomes useless. Standard fixes: **(i)** compute closeness only within each connected component, or **(ii)** use **harmonic centrality** $\\sum_{w\\neq v} 1/d(v,w)$, where unreachable pairs contribute $1/\\infty=0$ and the sum stays finite and well-behaved.",
+          "extend": "One unreachable node makes the sum ∞ → use harmonic centrality (sum of 1/d).",
+          "tags": ["Closeness","Harmonic","Limitations"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "You must place a **single fire station** on a road network so that even the **most distant** neighbourhood can be reached as fast as possible. Which centrality problem does this correspond to?",
+          "answer": "'Most distant point reached as fast as possible' = minimise the **maximum** distance = a **minimax** problem, solved by the vertex of smallest **eccentricity** (the graph center). Closeness/minisum would instead minimise the *average* travel, which can leave one far neighbourhood dangerously slow to reach.",
+          "options": [
+            {"text": "Minimax — minimise the maximal distance (eccentricity / center)", "correct": true},
+            {"text": "Minisum — minimise the sum of distances (closeness)", "correct": false},
+            {"text": "Maximise degree centrality", "correct": false},
+            {"text": "Maximise betweenness centrality", "correct": false}
+          ],
+          "extend": "Worst-case guarantee ⇒ minimax ⇒ eccentricity.",
+          "tags": ["Eccentricity","Minimax","MC"]
+        }
+      ]
+    },
+    {
+      "id": "shortest-path-betweenness",
+      "title": "🌉 Shortest-path betweenness & its variants",
+      "recap": "Betweenness measures **brokerage**: a vertex is central if many shortest paths run *through* it, i.e. if it controls the flow of information. Formally $c(v)=\\sum_{a\\neq v}\\sum_{b\\neq v}\\delta_{ab}(v)$ with $\\delta_{ab}(v)=\\sigma_{ab}(v)/\\sigma_{ab}$, where $\\sigma_{ab}$ is the number of shortest paths from $a$ to $b$ and $\\sigma_{ab}(v)$ how many of them pass through $v$. Because relying on *the* shortest path is fragile and unrealistic, several variants relax it: only counting $k$ **node-disjoint** shortest paths, allowing paths up to $(1+\\varepsilon)$ times the shortest length, or restricting to paths that must pass through a given set $Z$.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["Cent"],
+          "q": "State the **shortest-path betweenness** of a vertex $v$ and define **every** symbol in the formula.",
+          "answer": "$$c(v)=\\sum_{a\\neq v}\\sum_{b\\neq v}\\delta_{ab}(v),\\qquad \\delta_{ab}(v)=\\frac{\\sigma_{ab}(v)}{\\sigma_{ab}}.$$\n\n- $a,b$: the source and target vertices, both different from $v$ (we sum over all ordered/unordered pairs).\n- $\\sigma_{ab}$: the **total number of shortest paths** from $a$ to $b$.\n- $\\sigma_{ab}(v)$: the number of **those** shortest paths that **pass through** $v$.\n- $\\delta_{ab}(v)=\\sigma_{ab}(v)/\\sigma_{ab}$: the **pair-dependency**, i.e. the *fraction* of $a$–$b$ shortest paths going through $v$ (a value in $[0,1]$; if there are several shortest paths the 'credit' is split among them).\n\n$c(v)$ sums this fraction over all pairs: high $c(v)$ means $v$ lies on a large share of shortest paths and thus **controls information flow** between others (a broker/gatekeeper).",
+          "extend": "Betweenness = Σ fraction of shortest paths you sit on = brokerage.",
+          "tags": ["Betweenness","Formula"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P3.2"],
+          "q": "Simple shortest-path betweenness only counts *the* shortest path(s). **Motivate** the following two variants: (1) counting $k$ **node-disjoint** shortest paths with small $k$; (2) counting paths **not longer than $(1+\\varepsilon)\\,d(a,b)$**.",
+          "answer": "Both variants make betweenness more **robust and realistic**, because in reality information does not travel only along the single unique geodesic.\n\n**(1) $k$ node-disjoint shortest paths (small $k$).** Instead of all shortest paths, count at most $k$ **vertex-disjoint** ones. This models **redundancy / robustness of flow**: information/traffic uses a few *independent* routes, so if one broker fails another disjoint path still works. Keeping $k$ small also **caps the influence of a single pair** and makes the measure computationally cheaper and less sensitive to many near-identical parallel geodesics.\n\n**(2) Paths of length $\\le (1+\\varepsilon)\\,d(a,b)$.** Real flow rarely insists on the *exact* minimum; people/packets happily use routes that are **slightly longer**. Admitting all paths within a factor $(1+\\varepsilon)$ of the shortest distance captures these **near-optimal detours**, so a vertex that lies on many almost-shortest paths correctly gets credit. It removes the brittle 'all-or-nothing' behaviour where a tiny change in one edge weight suddenly reroutes *the* geodesic and swings the score.",
+          "extend": "(1) redundancy via disjoint routes; (2) people use 'good enough' paths, not only the exact shortest.",
+          "tags": ["Betweenness","Variants"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P3.3"],
+          "q": "Consider a betweenness variant that only counts shortest paths **passing through at least one node of a predetermined set $Z$**. Give **one pro** and **one counter** argument for this variant. (Application: large companies.)",
+          "answer": "The variant restricts $\\sigma_{ab},\\sigma_{ab}(v)$ to shortest $a$–$b$ paths that traverse **at least one member of a fixed set $Z$** (e.g. the set of official managers / mandatory checkpoints in a big company).\n\n**Pro:** It measures brokerage **relative to a relevant sub-structure**. If $Z$ is the set of decision-makers, the score tells you which people are important *for flows that actually go through management* — realistic for a company where information is supposed to pass via certain hubs/gatekeepers, and it lets an analyst focus centrality on a controlled/policy-relevant channel.\n\n**Counter:** It is **arbitrary and biased by the choice of $Z$** — results depend entirely on how $Z$ is picked, and it **ignores informal / shadow communication** that bypasses $Z$ entirely. Real influence in a company often flows through back-channels that never touch the official set $Z$, so the measure can badly misjudge the true information brokers.",
+          "extend": "Pro: focuses on policy-relevant channels through Z; Con: Z is arbitrary and misses informal bypass paths.",
+          "tags": ["Betweenness","Variants","Scenario"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "In $\\delta_{ab}(v)=\\sigma_{ab}(v)/\\sigma_{ab}$, why divide $\\sigma_{ab}(v)$ by the total number of shortest paths $\\sigma_{ab}$?",
+          "answer": "When several shortest paths connect $a$ and $b$, no single intermediary controls the flow completely — the 'credit' must be **shared**. Dividing by $\\sigma_{ab}$ gives each pair a **total weight of exactly 1** distributed as the *fraction* of geodesics through $v$, so pairs with many alternative routes do not over-count and each $\\delta_{ab}(v)\\in[0,1]$.",
+          "options": [
+            {"text": "To give each pair total weight 1 and split credit among all equally-short paths", "correct": true},
+            {"text": "To convert the count into a probability of failure", "correct": false},
+            {"text": "To make betweenness equal to closeness", "correct": false},
+            {"text": "Because $\\sigma_{ab}$ is always 1, so it has no effect", "correct": false}
+          ],
+          "extend": "Each pair contributes total 1, split across its shortest paths.",
+          "tags": ["Betweenness","MC"]
+        }
+      ]
+    },
+    {
+      "id": "eigenvector-pagerank",
+      "title": "⭐ Eigenvector centrality & PageRank",
+      "recap": "Recursive idea: *you are important if important vertices point to you.* Eigenvector centrality sets $c=\\lambda^{-1}A^{\\top}c$ (score = weighted sum of neighbours' scores). **PageRank** refines this by (a) letting each vertex pass its score **divided among its out-neighbours** and (b) adding a **damping/teleport** term so mass does not get trapped in sinks: $c=dPc+(1-d)\\mathbf{1}$. For $d\\approx 1$ this reduces to $c(p)=\\sum_{q\\in\\Gamma^-(p)} c(q)/\\deg^+(q)$. Because inverting $(I-dP)$ is huge, PageRank is solved iteratively (Jacobi / power iteration) until the score vector converges.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P3.1"],
+          "q": "For $d\\approx 1$, PageRank reduces to $$c(p)=\\sum_{q\\in\\Gamma^-(p)}\\frac{c(q)}{\\deg^+(q)}.$$ **Explain** this expression and every symbol in it.",
+          "answer": "This says the importance of a page $p$ is the **sum of importance it receives from the pages that link to it**.\n\n- $\\Gamma^-(p)$: the set of **in-neighbours / predecessors** of $p$ — every page $q$ that has a link *pointing to* $p$.\n- $c(q)$: the current PageRank (importance) of such a linking page $q$.\n- $\\deg^+(q)$: the **out-degree** of $q$, the number of outgoing links $q$ has.\n- $c(q)/\\deg^+(q)$: page $q$ **splits its own importance equally** among all pages it links to; $p$ receives one such share.\n\nSo a page is important if it is pointed to by **few-but-important** pages: a link from a high-$c$ page that links to almost nobody (small $\\deg^+$) transfers a lot of weight, whereas a link from a page that links to everything transfers little. It is **recursive** — $c(p)$ depends on the $c(q)$, which is why it is solved by iteration. (This is exactly the random-surfer stationary distribution with damping $d\\to1$.)",
+          "extend": "You inherit each linker's score ÷ its out-degree — few important pointers beat many weak ones.",
+          "tags": ["PageRank","Formula"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.4"],
+          "q": "PageRank solves $c=dPc+(1-d)\\mathbf{1}$. Explain the **rough idea of the Jacobi / power iteration** used to solve it — do more than restate the formula.",
+          "answer": "Directly solving $c=dPc+(1-d)\\mathbf{1}$ means inverting $(I-dP)$, which for a web-scale matrix (billions of pages) is **infeasible**. Jacobi power iteration solves it **iteratively** by turning the fixed-point equation into an update rule:\n\n$$c^{(t+1)} = d\\,P\\,c^{(t)} + (1-d)\\mathbf{1}.$$\n\n**Idea:** start from an arbitrary guess $c^{(0)}$ (e.g. the uniform vector). Repeatedly **plug the current estimate into the right-hand side** to get a better one — each step redistributes every vertex's current score to its out-neighbours via $P$ (the 'flow' step) and adds back the constant teleport term $(1-d)\\mathbf{1}$ (the 'restart' step). Because $dP$ is a **contraction** ($d<1$, $P$ column-stochastic), successive iterates **converge geometrically** to the unique fixed point $c$; iterate until the change $\\lVert c^{(t+1)}-c^{(t)}\\rVert$ falls below a tolerance. Each iteration is only a **sparse matrix–vector product**, i.e. cheap and parallelisable — that is why it scales where direct inversion cannot.",
+          "extend": "Guess → repeatedly apply c ← dPc+(1−d)1 → contraction converges. Sparse mat-vec, no inversion.",
+          "tags": ["PageRank","PowerIteration","Algorithm"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "In $c=dPc+(1-d)\\mathbf{1}$, what is the role of the **damping factor $d$** and the term $(1-d)\\mathbf{1}$? Why are they needed?",
+          "answer": "$d\\in(0,1)$ (typically $\\approx 0.85$) is the probability that the **random surfer follows a link**; with probability $1-d$ it **teleports** to a random page, which is the role of the constant term $(1-d)\\mathbf{1}$. They are needed to cure two pathologies of pure link-following: **(i) sinks / dangling pages** with no out-links (or small cycles) that would otherwise **trap and accumulate** all the probability mass, and **(ii) disconnected components** the surfer could never leave. Teleportation makes the underlying Markov chain **irreducible and aperiodic**, guaranteeing a **unique, positive** stationary distribution to which the iteration converges.",
+          "extend": "d = follow a link; (1−d) = random jump. Jump guarantees a unique score and escapes sinks.",
+          "tags": ["PageRank","Damping"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "Two pages have the **same number of incoming links**. According to PageRank, which one ends up more important?",
+          "answer": "PageRank is not a raw link count: a page inherits $c(q)/\\deg^+(q)$ from each linker $q$. So the page whose linkers are themselves **high-scoring and link to few others** gains more weight. Equal in-degree does not imply equal PageRank — the *quality* (score) and *selectivity* (out-degree) of the linkers decide.",
+          "options": [
+            {"text": "The one linked to by higher-scoring pages that have fewer other out-links", "correct": true},
+            {"text": "They are necessarily equal because in-degrees are equal", "correct": false},
+            {"text": "The one with the larger out-degree", "correct": false},
+            {"text": "The one closer to the graph center (smaller eccentricity)", "correct": false}
+          ],
+          "extend": "Quality of linkers, not their count, breaks the tie.",
+          "tags": ["PageRank","MC"]
+        }
+      ]
+    },
+    {
+      "id": "random-walk-centrality",
+      "title": "🚶 Random-walk centrality",
+      "recap": "Instead of assuming flow follows shortest paths, model it as a **random walk**: at each step move to a uniformly-chosen neighbour. With adjacency $A$ and the column-normalised transition matrix $M_{ij}=A_{ij}/k_j$ (probability of stepping from $j$ to $i$, where $k_j$ is $j$'s degree), the entry $p_{js}=[M^r]_{js}$ is the probability of being at vertex $j$ after $r$ steps when the walk started at $s$. Summing/limiting these gives a centrality that credits vertices frequently *visited* by diffusing information — a more realistic model than geodesics for rumour spread, and closely related to PageRank (which is a damped random walk).",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["RT20 P3.2"],
+          "q": "In random-walk centrality one uses $p_{js}=[M^r]_{js}$ with $M_{ij}=A_{ij}/k_j$. **Explain** this expression and each symbol.",
+          "answer": "It describes a **random walker** diffusing through the graph.\n\n- $A$: the adjacency matrix, $A_{ij}=1$ if there is an edge between $i$ and $j$ (else $0$).\n- $k_j$: the **degree** of vertex $j$.\n- $M_{ij}=A_{ij}/k_j$: the **transition matrix**. It is the probability that a walker currently at $j$ steps to $i$ — from $j$ it picks one of its $k_j$ neighbours **uniformly at random**, so each incident edge has probability $1/k_j$. (Columns sum to 1: $M$ is column-stochastic.)\n- $[M^r]_{js}$: the $(j,s)$ entry of the $r$-th matrix power. Since $M$ propagates the distribution one step at a time, $M^r$ gives the $r$-step transition probabilities.\n\nTherefore $p_{js}=[M^r]_{js}$ is the **probability of finding the walker at vertex $j$ after exactly $r$ steps, given it started at $s$.** Vertices with high visiting probability are 'central' in the sense that a diffusing piece of information passes through them often — modelling spread that does *not* follow shortest paths.",
+          "extend": "M = step to a uniform random neighbour (÷degree); Mʳ = r-step probabilities; entry = 'where is the walker after r steps'.",
+          "tags": ["RandomWalk","Formula"]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "Why can a **random-walk** model of information flow be more realistic than **shortest-path** betweenness?",
+          "answer": "Shortest-path measures assume information (a) **knows** the globally optimal route and (b) travels **only** along it — an unrealistic 'omniscient' assumption for rumours, gossip or infections. A random walk instead assumes flow **wanders locally**, taking any available edge without global knowledge, possibly revisiting and using non-shortest routes. This matches real diffusion, where messages meander and a vertex gains importance from being **frequently visited**, not just from lying on a geodesic. It also naturally spreads credit over many paths rather than the brittle exact shortest one.",
+          "extend": "Real rumours wander; they don't know or stick to the shortest path.",
+          "tags": ["RandomWalk","Motivation"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "In the random-walk transition matrix $M_{ij}=A_{ij}/k_j$, what does dividing by the degree $k_j$ achieve?",
+          "answer": "Dividing by $k_j$ makes the walker choose **uniformly among the $k_j$ neighbours** of $j$, giving each outgoing step probability $1/k_j$. This makes column $j$ of $M$ **sum to 1** (a valid probability distribution / column-stochastic matrix), so $M^r$ correctly yields $r$-step probabilities.",
+          "options": [
+            {"text": "It spreads probability 1 uniformly over $j$'s $k_j$ neighbours, making $M$ column-stochastic", "correct": true},
+            {"text": "It converts distances into probabilities", "correct": false},
+            {"text": "It removes self-loops from the graph", "correct": false},
+            {"text": "It counts the number of shortest paths through $j$", "correct": false}
+          ],
+          "extend": "÷kⱼ = pick a neighbour at random; columns sum to 1.",
+          "tags": ["RandomWalk","MC"]
+        }
+      ]
+    },
+    {
+      "id": "maxflow-vitality-betweenness",
+      "title": "🌊 Max-flow / vitality betweenness",
+      "recap": "A vitality measure asks: *how much does removing a vertex hurt the network's ability to carry flow?* Max-flow betweenness sets $c(u)=\\sum_{s,t}\\big(f_{st}(G)-f_{st}(G\\setminus\\{u\\})\\big)/f_{st}(G)$, where $f_{st}(G)$ is the maximum $s$–$t$ flow in $G$ and $f_{st}(G\\setminus\\{u\\})$ the max flow after deleting $u$. Unlike shortest-path betweenness, it uses the **whole capacity of the network**, not just geodesics, so a vertex that carries flow along many longer routes is correctly rewarded. Normalising each summand by $f_{st}(G)$ turns the drop into a **relative fraction of lost flow**, making pairs comparable regardless of their raw flow magnitude.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.2"],
+          "q": "State the **max-flow (vitality) betweenness** $c(u)=\\sum_{s,t}\\frac{f_{st}(G)-f_{st}(G\\setminus\\{u\\})}{f_{st}(G)}$ and give **one advantage** it has over simple shortest-path betweenness.",
+          "answer": "Here $f_{st}(G)$ is the **maximum $s$–$t$ flow** the network can carry, and $f_{st}(G\\setminus\\{u\\})$ is that max flow after **deleting vertex $u$**; the summand is the **relative loss of flow** caused by removing $u$, summed over all source–sink pairs $(s,t)$. It is a **vitality** measure: $u$ is central if the network loses a lot of throughput without it.\n\n**Advantage over shortest-path betweenness:** it accounts for the **entire flow capacity along all paths**, not just the shortest ones. A vertex may lie on **few or no geodesics** — hence look unimportant to shortest-path betweenness — yet carry a large share of the actual $s$–$t$ flow over slightly longer routes; max-flow betweenness correctly identifies it as critical. It thus reflects **real robustness / bottleneck importance** (how much capacity truly depends on $u$) rather than the idealised assumption that flow uses only shortest paths.",
+          "extend": "Uses total capacity of ALL paths → catches bottlenecks that carry no geodesic.",
+          "tags": ["MaxFlow","Vitality","Compare"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["ET21 P3.3"],
+          "q": "In max-flow betweenness, why is each summand **normalised by dividing by $f_{st}(G)$**?",
+          "answer": "Different source–sink pairs have **wildly different absolute flow capacities**: a pair with $f_{st}(G)=1000$ and a pair with $f_{st}(G)=2$ are not comparable in raw units. Dividing the drop $f_{st}(G)-f_{st}(G\\setminus\\{u\\})$ by $f_{st}(G)$ converts it into the **fraction of that pair's flow that $u$ carries**, a dimensionless number in $[0,1]$. This makes every pair contribute on the **same scale**, so a high-capacity pair does not dominate the sum merely because its numbers are large — each pair is weighted by the *relative* importance of $u$ to it, not by its absolute throughput.",
+          "extend": "Normalise so a fat pipe doesn't drown out thin ones — measure the *fraction* of flow lost.",
+          "tags": ["MaxFlow","Normalisation"]
+        },
+        {
+          "type": "mc",
+          "freq": 2,
+          "sources": ["Cent"],
+          "q": "A vertex $u$ lies on **no shortest path** between any pair, yet **all long-distance traffic must physically route through it** (a single backbone link). Which measure flags $u$ as central?",
+          "answer": "Shortest-path betweenness would score $u\\approx 0$ because no geodesics pass through it. Max-flow / vitality betweenness deletes $u$ and sees the max flow collapse, so $f_{st}(G)-f_{st}(G\\setminus\\{u\\})$ is large for many pairs — correctly flagging the backbone bottleneck. Degree and closeness are also blind to this capacity role.",
+          "options": [
+            {"text": "Max-flow (vitality) betweenness", "correct": true},
+            {"text": "Shortest-path betweenness", "correct": false},
+            {"text": "Degree centrality", "correct": false},
+            {"text": "Closeness centrality", "correct": false}
+          ],
+          "extend": "Bottleneck carrying non-geodesic flow ⇒ only vitality/max-flow catches it.",
+          "tags": ["MaxFlow","MC"]
+        }
+      ]
+    }
+  ]
+}

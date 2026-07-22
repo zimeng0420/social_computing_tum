@@ -1,0 +1,176 @@
+{
+  "id": "ch12",
+  "roman": "M1",
+  "title": "📝 Past Exam — Endterm SS2020 (full paper)",
+  "blurb": "★★★ Full reconstruction of the real Endterm of 10 Aug 2020 (code SS20): 6 problems × 10 credits. Practise the whole paper end-to-end — definitions, scenario design, SNA centrality, clustering/GMM, complex-network mixing, Kleinberg, and Nash equilibria.",
+  "knowledge_points": [
+    {
+      "id": "p1-mobile-social-context",
+      "title": "P1 — Mobile Context and Social Context",
+      "recap": "Tests whether you can define Social Context in your own words and apply mobile / short-term / long-term social context creatively to a social-game scenario.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P1.2"],
+          "q": "Provide a definition of **Social Context** in your own words! (4P)",
+          "answer": "**Social context** is the part of a user's overall context that captures the configuration of **social relations, roles, groups and social situations** surrounding the user at a given moment: *who* the user is currently with, the *nature* of the relations to those people (friend, family, colleague, stranger), which **social group / community** the user belongs to, and the *type of social situation* (private/public, formal/informal, cooperative/competitive). It is one dimension of context alongside location, time, physical and psychological context, and is used by systems to **adapt behaviour** to the user's social surroundings. One distinguishes **short-term social context** — the immediate co-present group and the ongoing interaction — from **long-term social context** — the stable social ties, community memberships and the user's position in the social network.",
+          "extend": "Social context = the 'who am I with and how am I related to them' slice of context.",
+          "tags": ["Context", "Definition", "Social Context"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P1.3"],
+          "q": "A company plans a **social game where infectious diseases are the main motive**: users infect other users, cure other users, and there are different pathogens and medications whose ingredients may be traded or looted. As a social-gaming / social-computing expert, suggest ideas for contexts and how they could be used in the game (criteria: creativity, user acceptance, realism, gain in game value / fun). Provide **one mobile-context idea**, **one short-term social-context idea**, and **one long-term social-context idea**, each with its use in the game. (6P)",
+          "answer": "**Mobile context (physical location / movement).** Use the phone's **GPS + Bluetooth proximity**: real-world physical closeness to another player spreads the virtual pathogen (being near an infected player raises your infection chance), and real-world places act as resource nodes — visiting a real pharmacy/hospital lets you *loot* medication ingredients, a real park lets you gather rare herbs. *Value:* mirrors real epidemic spread (realism), rewards real movement/exploration (fun), high acceptance because it reuses a familiar location game loop.\n\n**Short-term social context (the immediate co-present group / current situation).** Detect that several app users are **co-present and interacting right now** (a gathering). Within such a real cluster the pathogen spreads faster, but players can also **cooperate in real time to cure each other** by pooling complementary ingredients on the spot. *Value:* rewards live cooperation and turns real meet-ups into gameplay; realistic because real interaction really does drive contagion.\n\n**Long-term social context (stable social ties / friend network).** Your **persistent friends form a clan/guild**; immunity boosts, preferential **trading of rare ingredients**, and inheritance of pathogen strains flow along strong long-term ties, and a **reputation** as a healer or a super-spreader builds over time. *Value:* drives sustained engagement and trust-based trading, and realistically models that diseases (and cures) travel along established social networks.",
+          "extend": "Map the three context types onto three game loops: GPS → spread, live co-presence → co-op cure, friend graph → trade/reputation.",
+          "tags": ["Scenario Design", "Mobile Context", "Social Games"]
+        }
+      ]
+    },
+    {
+      "id": "p2-social-media-games",
+      "title": "P2 — Social Media, Social Games",
+      "recap": "Tests the definition of game mechanics, its adaptation to social games, and knowledge of the axes that characterise forms of communication in social media.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P2.1"],
+          "q": "Provide a definition of **Game Mechanics** in general computer games! (3P)",
+          "answer": "**Game mechanics** are the **constructs of rules, actions and feedback loops** designed for the player's interaction with the **game state**. They specify which actions the player is *allowed* to take, the *consequences* of those actions, the resources, goals, rewards and penalties, and the *dynamics* that these rules produce during play. In short, they are the rule-and-feedback machinery that turns player input into gameplay (e.g. scoring, levels, resources, turn order, collision, win/lose conditions).",
+          "extend": "Mechanics = rules + actions + feedback governing interaction with the game state.",
+          "tags": ["Game Mechanics", "Definition"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P2.2"],
+          "q": "How can that definition of **Game Mechanics** be adapted if only **Social Games** are considered? (3P)",
+          "answer": "For **social games** the game state and the interactions must **essentially involve the player's social context / social graph**: mechanics are rules and feedback loops for interacting with a game state that *includes the other players and the relations between them*. The characteristic actions are **social** — cooperating, competing, gifting/helping, visiting, reciprocity/social obligation, asynchronous multiplayer turns, viral invite mechanics, and social comparison (friend leaderboards, status). Feedback loops **exploit the social network** (content and effects spread along ties). So the general definition is kept, but 'game state' and 'allowed actions' are extended to be **defined over the player's social relations**.",
+          "extend": "Social-game mechanics = general mechanics whose state and actions run on the social graph.",
+          "tags": ["Social Games", "Game Mechanics"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P2.3"],
+          "q": "The lecture listed concrete and more abstract axes for characterizing **forms of communication** in social media (e.g. cardinality {1:1, 1:n, m:n}, audience specification, channel directedness, sender anonymity, threadedness, content type, transmission style, device, goals, commercialization, speech-act, context). **Name and describe two more axes that are NOT on the slides.** (4P)",
+          "answer": "**1. Synchronicity / temporal coupling: {synchronous, asynchronous}.** Do sender and receiver have to be co-present in *time* for the communication act? Synchronous forms (live chat, voice/video call) require simultaneous presence and support immediate turn-taking; asynchronous forms (email, comment, message left on a wall) decouple sending and receiving in time. This axis shapes expected response latency and interaction rhythm and is distinct from the stream/discrete transmission style.\n\n**2. Persistence / ephemerality of the message: {persistent, ephemeral}.** Does the communication act *remain available* after delivery or *vanish*? Persistent forms (forum posts, timelines, email archives) stay retrievable and searchable, enabling later reference and accountability; ephemeral forms (disappearing stories/snaps, self-destructing messages) exist only briefly, which changes privacy expectations and the social meaning of what is said.\n\n*(Other acceptable new axes: reciprocity/symmetry of the relation {symmetric mutual-friend, asymmetric follower}; message richness/bandwidth of the channel; moderation/gatekeeping; effort/cost of production; formality register.)*",
+          "extend": "Two safe extra axes: synchronous vs asynchronous, and persistent vs ephemeral.",
+          "tags": ["Communication Axes", "Social Media"]
+        }
+      ]
+    },
+    {
+      "id": "p3-sna-centrality",
+      "title": "P3 — SNA: Centrality",
+      "recap": "Tests the conceptual difference between minimax (eccentricity) and minisum (closeness) centrality and the motivation for two application-driven variants of shortest-path betweenness.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P3.1"],
+          "q": "Centrality can be defined via the **minimax** problem ('minimize maximal distance', e.g. **eccentricity**-based centrality) or via the **minisum** problem ('minimize sum of distances', e.g. **closeness** centrality). **Compare the two styles in terms of the aspects they model.** (4P)",
+          "answer": "**Minimax / eccentricity centrality** ranks a node by its **eccentricity** — its *maximum* distance to any other node — and the centre *minimizes the worst case*. It therefore models a **worst-case / fairness (equity) guarantee**: it makes sure that *nobody* is far from the centre. It is driven by the **periphery / extreme nodes** (emergency-service or facility placement where the farthest customer must still be reachable quickly), is **sensitive to a single far outlier**, and ignores how the bulk of nodes are distributed.\n\n**Minisum / closeness centrality** ranks a node by the **sum (or mean)** of its distances to all others, minimizing the *aggregate*. It models **average / typical reachability and efficiency**: minimizing total travel cost or average diffusion time. It reflects the **whole distance distribution**, is **robust to a single far node**, but may leave a few nodes very far away.\n\nSo: **minimax = worst-case fairness/equity**, **minisum = average-case efficiency**.",
+          "extend": "Eccentricity protects the worst-off node; closeness optimizes the average.",
+          "tags": ["Centrality", "Minimax vs Minisum"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P3.2"],
+          "q": "Shortest-path **betweenness** centrality is $c(v)=\\sum_{a\\neq v}\\sum_{b\\neq v}\\delta_{ab}(v)$ with $\\delta_{ab}(v)=\\sigma_{ab}(v)/\\sigma_{ab}$, where $\\sigma_{ab}(v)$ is the number of shortest $a$–$b$ paths through $v$ and $\\sigma_{ab}$ the total number of shortest $a$–$b$ paths. **Motivate the following two variants for social-network applications:** (1) instead of all shortest paths, use the set of the **$k$ shortest node-disjoint paths** with small $k$; (2) instead of shortest paths, use the set of **paths not longer than $(1+\\varepsilon)\\,d(a,b)$**. (6P)",
+          "answer": "**Variant 1 — $k$ shortest node-disjoint paths (small $k$).** In social networks, influence/information does **not** flow only along *the* single geodesic; a node's real brokerage matters only if there are **few independent alternatives** to it. Requiring the paths to be **node-disjoint** captures **redundancy / robustness**: if a broker sits on the *only* independent route it is a genuine **bottleneck**, whereas if many disjoint routes exist its removal barely matters. Disjointness also **avoids double-counting** highly overlapping paths that classical betweenness would over-weight. Keeping **$k$ small** reflects that real diffusion uses a handful of independent channels, not arbitrarily many, and keeps computation tractable. → measures a node's importance given realistic *independent* alternative channels.\n\n**Variant 2 — paths within $(1+\\varepsilon)\\,d(a,b)$.** Strict shortest paths are **too brittle** for social networks: information travels along **near-shortest** paths, because people do not compute exact geodesics and a path one hop longer is used almost as readily. A hard 'shortest-only' rule **discontinuously ignores** such near-optimal paths. Admitting every path within a **$(1+\\varepsilon)$ tolerance** gives a **smoother, more robust** betweenness that reflects the fuzziness of real routing and diffusion, so a node lying on many *slightly longer* paths correctly gets credit.",
+          "extend": "Disjoint-k = 'is this broker really irreplaceable?'; (1+ε) = 'information also uses almost-shortest paths.'",
+          "tags": ["Betweenness", "Centrality Variants"]
+        }
+      ]
+    },
+    {
+      "id": "p4-clustering-gmm",
+      "title": "P4 — Metric Clustering & Graph Clustering",
+      "recap": "Tests the intuition behind the modularity Q for graph clustering and the meaning/derivation of GMM responsibilities in the EM setting.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P4.1"],
+          "q": "**Girvan–Newman modularity** is $Q=\\sum_i\\left(e_{ii}-a_i^2\\right)$ where $e_{ij}=|E(C_i,C_j)|/|E|$ (fraction of all edges linking community $i$ and $j$) and $a_i=\\sum_j e_{ij}$. **Explain the idea behind the expression for $Q$, and the idea of the constituents $e_{ii}$ and $a_i^2$.** (5P)",
+          "answer": "**Idea of $Q$.** Modularity measures how much **more strongly connected** the communities are internally than one would expect **by chance**. It compares the *observed* fraction of edges inside communities with the fraction expected under a **random null model** that preserves the communities' edge-share, and sums the difference over all communities. A good partition has many edges *within* communities and few *between* → large $Q$; a partition no better than random gives $Q\\approx 0$.\n\n**$e_{ii}$ (observed).** $e_{ii}=|E(C_i,C_i)|/|E|$ is the **observed fraction of all edges that lie *within* community $i$** (both endpoints in $C_i$). Large $e_{ii}$ means community $i$ is internally dense.\n\n**$a_i$ and $a_i^2$ (expected).** $a_i=\\sum_j e_{ij}$ is the **fraction of edge-ends attached to community $i$** (its share of the total connectivity). If edges were rewired **at random** while keeping these shares, the probability that *both* ends of an edge fall in community $i$ is $a_i\\cdot a_i=a_i^2$ — the **expected** within-$i$ edge fraction. Hence each term $e_{ii}-a_i^2$ = **(observed − expected)** intra-community edges for community $i$, and $Q$ rewards partitions whose internal density exceeds chance.",
+          "extend": "Q = Σ (edges inside a community − edges you'd expect there by chance).",
+          "tags": ["Modularity", "Graph Clustering"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P4.2"],
+          "q": "GMM **responsibilities**: $\\gamma(z_{nk}):=p(z_k=1\\mid x_n)\\overset{(*1)}{=}\\dfrac{p(z_k=1)\\,p(x_n\\mid z_k=1)}{p(x_n)}\\overset{(*2)}{=}\\dfrac{p(z_k=1)\\,p(x_n\\mid z_k=1)}{\\sum_{j=1}^{K}p(z_j=1)\\,p(x_n\\mid z_j=1)}\\overset{(*3)}{=}\\dfrac{\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)}$. Answer: **(1, 2P)** explain the intuitive meaning of $\\gamma(z_{nk})$; **(2, 1P)** why are we allowed to do step $(*1)$; **(3, 2P)** in step $(*3)$, explain why $p(x_n\\mid z_k=1)=\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$. (5P)",
+          "answer": "**(1) Intuitive meaning.** $\\gamma(z_{nk})$ is the **posterior probability that datapoint $x_n$ was generated by (belongs to) mixture component $k$**, given the observed $x_n$. It is the **soft assignment** — the *responsibility* that Gaussian $k$ takes for explaining $x_n$. For fixed $n$ the responsibilities are non-negative and $\\sum_{k=1}^{K}\\gamma(z_{nk})=1$; unlike k-means' hard 0/1 assignment, a point can be shared fractionally among components.\n\n**(2) Why step $(*1)$ is allowed.** It is just **Bayes' theorem**: $p(z_k=1\\mid x_n)=\\dfrac{p(z_k=1)\\,p(x_n\\mid z_k=1)}{p(x_n)}$, which follows from the definition of conditional probability $p(A\\mid B)=p(A,B)/p(B)$ together with $p(A,B)=p(B\\mid A)\\,p(A)$. (The denominator $p(x_n)=\\sum_j p(z_j=1)p(x_n\\mid z_j=1)$ is the marginal, giving step $(*2)$.)\n\n**(3) Why $p(x_n\\mid z_k=1)=\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$.** This is the **generative definition of the GMM**: the latent indicator $z_k=1$ means 'the point was drawn from component $k$', and each component is *by construction* a **Gaussian** with mean $\\mu_k$ and covariance $\\Sigma_k$. So conditioning on $z_k=1$ says exactly 'the data comes from that Gaussian', hence its class-conditional density is $\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$. The mixing weight $\\pi_k=p(z_k=1)$ is the corresponding **prior**.",
+          "extend": "Responsibility = Bayes posterior of component k for point x_n; class-conditional = the component's own Gaussian.",
+          "tags": ["GMM", "EM", "Responsibilities"]
+        }
+      ]
+    },
+    {
+      "id": "p5-complex-networks-ssp",
+      "title": "P5 — Complex Networks & Social Signal Processing",
+      "recap": "Tests the degree-assortativity (mixing pattern) coefficient and its interpretation, and ideas for distinguishing real social interaction from random co-presence.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P5.1"],
+          "q": "**Mixing patterns:** do nodes attach to nodes of the *same* degree or a *different* degree? This is modelled by the Pearson correlation of the degrees $k_x,k_y$ of adjacent nodes: $\\rho(k_X,k_Y)=\\dfrac{\\mathrm{cov}(k_X,k_Y)}{\\sigma(k_X)\\sigma(k_Y)}=\\dfrac{\\sum_{i=1}^{N}(k_{x_i}-\\mu_{k_X})(k_{y_i}-\\mu_{k_Y})}{\\left(\\sum_{i=1}^{N}(k_{x_i}-\\mu_{k_X})^2\\right)^{1/2}\\left(\\sum_{i=1}^{N}(k_{y_i}-\\mu_{k_Y})^2\\right)^{1/2}}$, where $N$ = number of adjacent node pairs (= number of edges). **Give a comparative explanation** for $\\rho_{\\text{company directors}}=0.208$ vs $\\rho_{\\text{student friendships}}=-0.029$. (4P)",
+          "answer": "$\\rho$ is the **degree-assortativity coefficient**: it correlates the degrees of the two endpoints of each edge. $\\rho>0$ (**assortative**): high-degree nodes tend to link to *other* high-degree nodes; $\\rho<0$ (**disassortative**): high-degree link to low-degree; $\\rho\\approx0$: no degree preference.\n\n**Company directors, $\\rho=+0.208$ (clearly positive → assortative).** Directors who sit on **many boards** (high degree, the 'big linkers') tend to appear on boards *together with other well-connected directors* — a tightly interlocked **social/business elite**. Hubs associate with hubs, so endpoint degrees are positively correlated. This matches the typical picture that **affiliation / social networks are assortative**.\n\n**Student friendships, $\\rho=-0.029$ (essentially $0$, marginally disassortative).** There is **almost no degree correlation**: a popular (high-degree) student is about as likely to befriend an unpopular as another popular student — friendship formation is **not driven by degree matching**. So compared with the director network, the friendship network shows **no meaningful mixing by degree**, whereas the director network shows a real assortative (elite-clustering) tendency.",
+          "extend": "ρ>0 hubs bond with hubs (directors); ρ≈0 degree doesn't drive ties (student friendships).",
+          "tags": ["Assortativity", "Mixing Patterns", "Complex Networks"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P5.2"],
+          "q": "**Social Signal Processing:** the German Corona app warns you after Bluetooth proximity to an infected person. Epidemiologists note that situations with **real social interaction** carry much higher infection risk than **purely random co-presence** (e.g. sitting back-to-back in adjacent subway seats). As a social-computing expert in a brainstorming session, **what are your ideas for distinguishing real social interaction from random co-presence?** (6P)",
+          "answer": "Idea: fuse **multiple weak social/sensor signals** to score how 'interactional' a co-presence is, and weight the infection-risk estimate accordingly.\n\n- **Duration & repetition:** real interaction is **sustained** and often **recurs** with the *same* device over several days (colleagues, friends); random co-presence is short and one-off.\n- **Relative motion / trajectory correlation:** interacting people **move together** — correlated GPS/accelerometer traces, synchronized arriving, stopping and leaving. Passing strangers have uncorrelated trajectories.\n- **Relative orientation / spatial configuration:** **face-to-face (F-formation)** vs back-to-back; estimate mutual orientation from compass/IMU, and use **Bluetooth/UWB signal-strength stability and estimated distance** (closer, stable RSSI ⇒ interaction) rather than a raw proximity flag.\n- **Audio / conversational signals (privacy-preserving):** detect **turn-taking / co-located speech energy** without recording content — genuine conversation shows alternating speech.\n- **Non-verbal social signals:** motion **synchrony / mimicry**, co-laughter, gesture patterns from the accelerometer.\n- **Context cues:** shared **calendar event**, same app 'session', being **friends** in a social network, and the **place type** (home/office/bar vs subway) — bars and meetings imply interaction, transit implies co-presence.\n\n**Combine** these via sensor fusion into an *interaction likelihood*; only high-likelihood contacts raise the risk warning, cutting false alarms from mere co-presence.",
+          "extend": "Interaction ≈ long + recurring + moving-together + facing + talking + shared context — fuse them.",
+          "tags": ["Social Signal Processing", "Sensor Fusion", "Scenario"]
+        }
+      ]
+    },
+    {
+      "id": "p6-kleinberg-game-theory",
+      "title": "P6 — Kleinberg Model & Game Theory",
+      "recap": "Tests the role of the exponent α in Kleinberg's long-range contacts and the computation of a pure Nash equilibrium by iterated strict dominance and a mixed Nash equilibrium by the indifference condition.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P6.1"],
+          "q": "**Kleinberg model:** each grid node $i$ gets additional long-range edges whose endpoint $j$ is drawn with probability $P(j)\\sim r(i,j)^{-\\alpha}$, where $r(i,j)$ is the lattice distance. **Explain in your own words how the long-range contacts are influenced by the parameter $\\alpha$.** (Do NOT explain why $\\alpha=D$ is needed for efficient routing — only $\\alpha$'s technical influence on the long-range contacts.) (2P)",
+          "answer": "$\\alpha$ controls **how strongly the choice of a long-range contact is biased toward nearby vs. far-away nodes**, i.e. the *length-scale distribution* of the long-range links.\n\n- **$\\alpha=0$:** $r^{-0}=1$, so every node is equally likely — contacts are chosen **uniformly at random**, independent of distance. Because there are far more distant grid cells than nearby ones, the contacts are then **mostly long-range / spread across the whole grid**.\n- **Increasing $\\alpha$:** larger distances are penalised ever more strongly ($r^{-\\alpha}$ decays faster), so the distribution shifts toward **closer** nodes; long-range contacts become progressively **more local**.\n- **$\\alpha\\to\\infty$:** essentially only the **nearest** nodes are ever picked, and the 'long-range' edges collapse into the **local neighbourhood** — no genuine long-range structure remains.\n\nSo small $\\alpha$ ⇒ distance-blind, mostly far contacts; large $\\alpha$ ⇒ distance-sensitive, mostly nearby contacts.",
+          "extend": "α is the distance discount: 0 = uniform/far, ∞ = only-nearest.",
+          "tags": ["Kleinberg Model", "Small World", "Alpha"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P6.2"],
+          "q": "Determine the **pure Nash equilibrium** of the following game via **iterated strict dominance**, showing your reasoning (row player = Row payoff first, column player = second):\n\n|   | L | M | R |\n|---|---|---|---|\n| **U** | 3, 1 | 2, 7 | 8, 5 |\n| **M** | 2, 1 | 3, 9 | 9, 2 |\n| **D** | 4, 4 | 5, 3 | 5, 2 | (4P)",
+          "answer": "**Step 1 — column player: M strictly dominates R.** Compare the column player's payoffs (2nd entries) across rows: column M gives $(U,M,D)=(7,9,3)$, column R gives $(5,2,2)$. Since $7>5$, $9>2$, $3>2$ in **every** row, **M strictly dominates R** ⇒ delete **R**.\n\nRemaining:\n\n|   | L | M |\n|---|---|---|\n| U | 3,1 | 2,7 |\n| M | 2,1 | 3,9 |\n| D | 4,4 | 5,3 |\n\n**Step 2 — row player: D strictly dominates U and M.** Row payoffs (1st entries): U $=(3,2)$, M $=(2,3)$, D $=(4,5)$. Since $4>3,5>2$, **D strictly dominates U**; since $4>2,5>3$, **D strictly dominates M** ⇒ delete **U** and **M**.\n\nRemaining:\n\n|   | L | M |\n|---|---|---|\n| D | 4,4 | 5,3 |\n\n**Step 3 — column player picks the best reply to D:** L gives $4$, M gives $3$, so choose **L** (delete M).\n\n**Pure Nash equilibrium: $(D, L)$ with payoff $(4, 4)$.** Iterated strict dominance leaves a single cell, which is the unique NE.",
+          "extend": "Order: M≻R (col) → D≻U,M (row) → L≻M (col) ⇒ (D,L)=(4,4).",
+          "tags": ["Nash Equilibrium", "Iterated Dominance", "Game Theory"]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": ["SS20 P6.3"],
+          "q": "Determine the **mixed Nash equilibrium** of the following (symmetric) mask game via the **indifference condition**, showing your reasoning (payoffs: Row, Column):\n\n|   | Mask | No Mask |\n|---|---|---|\n| **Mask** | 8, 8 | 2, 4 |\n| **No Mask** | 4, 2 | 3, 3 | (4P)",
+          "answer": "Let the **Row** player play *Mask* with probability $p$ (and *No Mask* with $1-p$), and the **Column** player play *Mask* with probability $q$ (and *No Mask* with $1-q$).\n\n**Find $q$ from Row's indifference** (Row must be indifferent between its two pure strategies against Column's mix; use Row's payoffs = 1st entries):\n$$E_\\text{Row}[\\text{Mask}]=8q+2(1-q),\\qquad E_\\text{Row}[\\text{No Mask}]=4q+3(1-q).$$\nSet equal:\n$$8q+2(1-q)=4q+3(1-q)\\;\\Rightarrow\\;6q+2=q+3\\;\\Rightarrow\\;5q=1\\;\\Rightarrow\\;q=\\tfrac{1}{5}.$$\n\n**Find $p$ from Column's indifference** (Column's payoffs = 2nd entries; by symmetry of the game):\n$$8p+2(1-p)=4p+3(1-p)\\;\\Rightarrow\\;6p+2=p+3\\;\\Rightarrow\\;5p=1\\;\\Rightarrow\\;p=\\tfrac{1}{5}.$$\n\n**Mixed Nash equilibrium:** each player plays **Mask with probability $\\tfrac15$ and No Mask with probability $\\tfrac45$**, i.e. $\\left(\\tfrac15,\\tfrac45\\right)$ for both. The equilibrium expected payoff is $8\\cdot\\tfrac15+2\\cdot\\tfrac45=\\tfrac{16}{5}=3.2$ per player. *(Note: the game also has the two pure equilibria (Mask, Mask) and (No Mask, No Mask); the question asks only for the mixed one via indifference.)*",
+          "extend": "Set the opponent's mix so you're indifferent: 5·prob = 1 ⇒ Mask with prob 1/5 each.",
+          "tags": ["Nash Equilibrium", "Mixed Strategy", "Indifference Condition"]
+        }
+      ]
+    }
+  ]
+}
