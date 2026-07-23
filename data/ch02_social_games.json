@@ -12,44 +12,78 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P2.1"],
+          "sources": [
+            "SS20 P2.1"
+          ],
           "q": "Provide a **definition of Game Mechanics** in general computer games.",
           "answer": "**Game mechanics** are the **formalized, rule-based interactions** between the player and the game system: the set of **actions the player can perform** (the game's 'verbs' — e.g. move, collect, build, attack, trade), the **rules** that constrain them, and the **system responses / feedback and rewards** these actions trigger. They couple **player input to changes in game state** and structure how goals are pursued, thereby generating the gameplay experience. In short: mechanics = *what the player can do* + *the rules governing it* + *how the system reacts*.",
           "extend": "Mechanics = the game's 'verbs' + rules + feedback loop.",
-          "tags": ["Game Mechanics", "Definition", "Core"]
+          "tags": [
+            "Game Mechanics",
+            "Definition",
+            "Core"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Distinguish **game mechanics** from **game dynamics** and **game aesthetics** (MDA-style).",
           "answer": "In the **MDA** framing: **Mechanics** are the concrete rules and components the designer specifies (actions, rules, algorithms) — the base level. **Dynamics** are the run-time behaviour that *emerges* when players actually interact with those mechanics (e.g. bluffing, racing, cooperation). **Aesthetics** are the *emotional responses* evoked in the player (challenge, fellowship, discovery, competition). The designer controls mechanics directly but can only *shape* dynamics and aesthetics indirectly through them.",
           "extend": "Designer sets Mechanics → players produce Dynamics → felt as Aesthetics.",
-          "tags": ["MDA", "Game Mechanics", "Dynamics"]
+          "tags": [
+            "MDA",
+            "Game Mechanics",
+            "Dynamics"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Which of the following is **best classified as a game mechanic** (rather than a dynamic or an aesthetic)?",
           "answer": "**'Collecting resources by clicking a node'** is a mechanic: it is a concrete, rule-based action the system defines and responds to. 'A tense last-second race' is an emergent **dynamic**; 'feeling of mastery' and 'sense of fellowship' are **aesthetics** (emotional responses), not mechanics.",
           "options": [
-            {"text": "Collecting resources by clicking a node", "correct": true},
-            {"text": "A tense last-second race between two players", "correct": false},
-            {"text": "The feeling of mastery a player enjoys", "correct": false},
-            {"text": "A sense of fellowship among teammates", "correct": false}
+            {
+              "text": "Collecting resources by clicking a node",
+              "correct": true
+            },
+            {
+              "text": "A tense last-second race between two players",
+              "correct": false
+            },
+            {
+              "text": "The feeling of mastery a player enjoys",
+              "correct": false
+            },
+            {
+              "text": "A sense of fellowship among teammates",
+              "correct": false
+            }
           ],
           "extend": "Mechanic = concrete rule/action; dynamic = emergent behaviour; aesthetic = emotion.",
-          "tags": ["Game Mechanics", "MC"]
+          "tags": [
+            "Game Mechanics",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Give **two examples** of common game mechanics and, for each, name the **feedback** the system provides.",
           "answer": "**1. Points/score for completing an action** — feedback is an immediate numeric increment shown on screen (reinforces the action). **2. Health/damage in combat** — feedback is a health bar decreasing plus audio-visual cues, signalling the state change and consequence. Both illustrate the mechanic's core loop: *action → state change → visible feedback*.",
           "extend": "Every mechanic closes a loop: action → state change → feedback.",
-          "tags": ["Game Mechanics", "Examples"]
+          "tags": [
+            "Game Mechanics",
+            "Examples"
+          ]
         }
       ]
     },
@@ -61,53 +95,94 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P2.2"],
+          "sources": [
+            "RT20 P2.2"
+          ],
           "q": "Provide a **general characterization of Game Mechanics for Social Games**.",
           "answer": "In **social games**, game mechanics are **built around social interaction with other (usually networked) players** rather than only around the player-vs-system loop. Characteristically: (1) **actions are directed at or mediated by other people** — gifting, helping, visiting, cooperating, competing; (2) the **social graph becomes part of the game state**, so progress and rewards depend on the presence/activity of one's friends (viral, reciprocity- and asynchrony-driven loops); (3) mechanics leverage **social incentives** — reciprocity, status, obligation, cooperation — as core reward structures; and (4) interaction is often **asynchronous and lightweight**, letting mechanics work across friends who are rarely online at the same time. In short, the 'system' the player interacts with *includes other players and their relations*.",
           "extend": "Social game mechanics make other players + the social graph part of the core loop.",
-          "tags": ["Social Games", "Game Mechanics", "Core"]
+          "tags": [
+            "Social Games",
+            "Game Mechanics",
+            "Core"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P2.2"],
+          "sources": [
+            "SS20 P2.2"
+          ],
           "q": "How is the definition of **Game Mechanics adapted if only Social Games are considered**?",
           "answer": "The general definition (rule-based player actions + rules + system feedback) is **extended so that other players become an integral part of the system**. The adapted definition: game mechanics in social games are **formalized rule-based interactions in which the actions, rules and feedback are centred on social interaction with other players** — actions are directed at or through friends (help, gift, visit, compete), rewards exploit **social incentives** (reciprocity, status, obligation), and game state/progress depends on the **social graph** and often on **asynchronous** interaction between players. The player no longer interacts with the system alone but *with and through the social network*.",
           "extend": "Same definition, but 'the system' now includes the social graph and other players.",
-          "tags": ["Social Games", "Game Mechanics", "Definition"]
+          "tags": [
+            "Social Games",
+            "Game Mechanics",
+            "Definition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Which feature **most clearly turns a mechanic into a *social-game* mechanic**?",
           "answer": "A mechanic whose **outcome depends on other players' actions** (e.g. you can only expand your farm if friends send materials) makes social interaction *core*, which is the defining move for social games. Beautiful graphics, in-app purchases, and a leaderboard-free design are orthogonal — a leaderboard would if anything *add* a social element, and its absence does not make a game social.",
           "options": [
-            {"text": "Progress requires actions from the player's friends (e.g. gifts, help, visits)", "correct": true},
-            {"text": "High-quality 3D graphics and animation", "correct": false},
-            {"text": "The presence of in-app purchases", "correct": false},
-            {"text": "The deliberate absence of any leaderboard", "correct": false}
+            {
+              "text": "Progress requires actions from the player's friends (e.g. gifts, help, visits)",
+              "correct": true
+            },
+            {
+              "text": "High-quality 3D graphics and animation",
+              "correct": false
+            },
+            {
+              "text": "The presence of in-app purchases",
+              "correct": false
+            },
+            {
+              "text": "The deliberate absence of any leaderboard",
+              "correct": false
+            }
           ],
           "extend": "Social = other players' actions are inside your core loop.",
-          "tags": ["Social Games", "MC"]
+          "tags": [
+            "Social Games",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Why is **asynchronous interaction** so central to the mechanics of many social games? Give the design intuition.",
           "answer": "Friends in a social network are **rarely online at the same time**, so mechanics that required simultaneous play would fail. **Asynchronous mechanics** — leaving a gift, tending a friend's crops, taking a turn — let the social loop run despite mismatched schedules, **lowering the coordination cost** and keeping many loosely-connected friends engaged. This maximises the reachable player base and drives **viral/reciprocity loops** (a gift creates an obligation to reciprocate later).",
           "extend": "Async mechanics let the social loop survive friends never being online together.",
-          "tags": ["Social Games", "Asynchronous", "Design"]
+          "tags": [
+            "Social Games",
+            "Asynchronous",
+            "Design"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "You are a social-computing expert. Name **one benefit** and **one danger** of building a game's core loop on **reciprocity/obligation** mechanics.",
           "answer": "**Benefit:** reciprocity creates a **self-sustaining engagement and virality loop** — a received gift generates a felt obligation to return one, pulling both players back in and recruiting new friends at low cost. **Danger:** it can slide into **manipulative/dark-pattern territory** — exploiting social obligation and guilt (spammy 'help me' requests) harms user trust and can feel coercive, damaging the network's goodwill and long-term retention.",
           "extend": "Reciprocity = free virality, but risks weaponising social guilt.",
-          "tags": ["Social Games", "Reciprocity", "Ethics"]
+          "tags": [
+            "Social Games",
+            "Reciprocity",
+            "Ethics"
+          ]
         }
       ]
     },
@@ -119,53 +194,95 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "**Define gamification** in your own words and name its most common elements.",
           "answer": "**Gamification** is the **use of game-design elements and mechanics in non-game contexts** (e.g. learning, fitness, work, marketing) to **increase user motivation, engagement and desired behaviour**. Its canonical toolkit is **'PBL'**: **Points** (quantified feedback/reward for actions), **Badges** (visible markers of achievement/status), and **Leaderboards** (ranking that triggers social comparison and competition). Other elements include levels, progress bars, challenges/quests and rewards.",
           "extend": "Gamification = game elements outside games; canonical trio = Points, Badges, Leaderboards.",
-          "tags": ["Gamification", "PBL", "Definition"]
+          "tags": [
+            "Gamification",
+            "PBL",
+            "Definition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "What does the abbreviation **PBL** stand for in gamification?",
           "answer": "**PBL = Points, Badges, Leaderboards** — the three most widely used gamification elements. The other options mix in plausible-sounding but incorrect terms.",
           "options": [
-            {"text": "Points, Badges, Leaderboards", "correct": true},
-            {"text": "Play, Balance, Levels", "correct": false},
-            {"text": "Points, Bonuses, Levels", "correct": false},
-            {"text": "Progress, Badges, Loyalty", "correct": false}
+            {
+              "text": "Points, Badges, Leaderboards",
+              "correct": true
+            },
+            {
+              "text": "Play, Balance, Levels",
+              "correct": false
+            },
+            {
+              "text": "Points, Bonuses, Levels",
+              "correct": false
+            },
+            {
+              "text": "Progress, Badges, Loyalty",
+              "correct": false
+            }
           ],
           "extend": "PBL = Points, Badges, Leaderboards.",
-          "tags": ["Gamification", "PBL", "MC"]
+          "tags": [
+            "Gamification",
+            "PBL",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Give **one pro** and **one counter** argument for using gamification (PBL) to motivate users.",
           "answer": "**Pro:** PBL supplies **clear, immediate feedback and visible goals**, making progress legible and providing frequent reinforcement that can boost engagement and short-term participation. **Counter:** relying on **extrinsic rewards can crowd out intrinsic motivation** (the *overjustification effect*) — once points/badges are removed, or if the underlying task stays boring ('pointsification'), motivation may collapse and users may game the metrics rather than pursue the real goal.",
           "extend": "Pro: legible feedback & goals. Con: extrinsic rewards can crowd out intrinsic motivation.",
-          "tags": ["Gamification", "Pro/Con", "Motivation"]
+          "tags": [
+            "Gamification",
+            "Pro/Con",
+            "Motivation"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Why can **leaderboards** be **problematic** as a motivator? Give the intuition.",
           "answer": "Leaderboards motivate through **social comparison**, but this only works for players **near the top**. Users far down the ranking experience the comparison as **demotivating and discouraging** (no realistic path to the top), which can cause disengagement. Leaderboards can also **incentivise cheating/metric-gaming** and shift focus from the real activity to the rank. Mitigations: relative/segmented leaderboards (compare against similar peers or your past self) rather than one global ranking.",
           "extend": "Global leaderboards motivate the top few and demoralise the rest.",
-          "tags": ["Gamification", "Leaderboards", "Problematic"]
+          "tags": [
+            "Gamification",
+            "Leaderboards",
+            "Problematic"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "A manager wants to 'gamify' a data-entry tool by adding points for each record. As a social-computing expert, **criticize** this plan in one or two sentences.",
           "answer": "This is **'pointsification'**: bolting an extrinsic point counter onto an intrinsically tedious task does not create genuine game experience and risks **crowding out intrinsic motivation** while encouraging **quantity-over-quality gaming** of the metric (fast, sloppy entries to rack up points). Better: design meaningful goals, feedback tied to *quality*, mastery/progression, and autonomy — not just a score.",
           "extend": "Points on a boring task = pointsification, not gamification.",
-          "tags": ["Gamification", "Pitfalls", "Scenario"]
+          "tags": [
+            "Gamification",
+            "Pitfalls",
+            "Scenario"
+          ]
         }
       ]
     },
@@ -177,44 +294,81 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P1.3"],
+          "sources": [
+            "ET21 P1.3"
+          ],
           "q": "The conditions for **Flow** [Nakamura & Csikszentmihalyi 2002] include: *engaging challenges matched to one's skills*, *clear proximal goals*, and *immediate feedback*. For social games whose mechanics build heavily on **short-term social interaction**, which **additional conditions or variants** are plausible for flow? **Develop two hypotheses.**",
           "answer": "**Hypothesis 1 — Social feedback as the immediate feedback channel:** in short-term social mechanics, the crucial *immediate feedback* is not (only) system feedback but **fast responses from other players** (a reply, a returned gift, a reaction). *Flow requires low-latency social feedback loops* — if partners respond too slowly the feedback condition breaks and flow collapses. **Hypothesis 2 — Matched social skill / partner availability:** the 'challenge-matched-to-skill' balance must be extended to the **social dimension** — the interaction partner's skill, responsiveness and availability must match the player's, and there must be **enough active co-players** at that moment. *Flow additionally requires a matched, available social counterpart and shared/mutual proximal goals* (both players pursuing the same near-term objective), otherwise the interaction stalls. (Other defensible variants: a *sense of social presence/co-presence*, or *mutual clear goals* replacing purely individual proximal goals.)",
           "extend": "Extend each classic condition to the social channel: social feedback latency + matched, available partner.",
-          "tags": ["Flow", "Social Games", "Hypotheses", "Csikszentmihalyi"]
+          "tags": [
+            "Flow",
+            "Social Games",
+            "Hypotheses",
+            "Csikszentmihalyi"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "State the **three conditions for flow** according to Nakamura & Csikszentmihalyi (2002) and name three characteristics of the flow **experience** itself.",
           "answer": "**Conditions (proximal conditions for entering flow):** (1) **challenges matched to the player's skill level** (neither too hard nor too easy); (2) **clear proximal (near-term) goals**; (3) **immediate feedback** on progress. **Characteristics of the experience:** intense, focused **concentration**; **merging of action and awareness**; a **sense of control**; **loss of self-consciousness**; and **time distortion** (altered sense of time). The activity often becomes **autotelic** (intrinsically rewarding).",
           "extend": "Enter flow: skill=challenge, clear near goals, instant feedback. Feel: focus, control, no self, time warps.",
-          "tags": ["Flow", "Csikszentmihalyi", "Conditions"]
+          "tags": [
+            "Flow",
+            "Csikszentmihalyi",
+            "Conditions"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "According to flow theory, what happens when the **challenge greatly exceeds the player's skill**?",
           "answer": "When challenge >> skill the player leaves the flow channel into **anxiety** (frustration/overwhelm). The mirror case, skill >> challenge, produces **boredom**. Flow lives on the diagonal where challenge and skill rise together and stay balanced.",
           "options": [
-            {"text": "The player experiences anxiety (frustration/overwhelm)", "correct": true},
-            {"text": "The player experiences boredom", "correct": false},
-            {"text": "The player automatically enters deeper flow", "correct": false},
-            {"text": "Nothing changes; flow is independent of difficulty", "correct": false}
+            {
+              "text": "The player experiences anxiety (frustration/overwhelm)",
+              "correct": true
+            },
+            {
+              "text": "The player experiences boredom",
+              "correct": false
+            },
+            {
+              "text": "The player automatically enters deeper flow",
+              "correct": false
+            },
+            {
+              "text": "Nothing changes; flow is independent of difficulty",
+              "correct": false
+            }
           ],
           "extend": "Too hard → anxiety; too easy → boredom; balanced → flow.",
-          "tags": ["Flow", "MC", "Challenge-Skill"]
+          "tags": [
+            "Flow",
+            "MC",
+            "Challenge-Skill"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Why does keeping a player in **flow** make **intuitive sense** as a game-design goal? Relate it to game mechanics.",
           "answer": "Flow is an **intrinsically rewarding, deeply engaging** state, so a player in flow keeps playing without needing external prodding — exactly what a designer wants for retention. Mechanically it makes sense because game mechanics can **directly deliver the flow conditions**: **difficulty scaling / adaptive levels** keep challenge matched to growing skill, **quests/objectives** supply clear proximal goals, and **scores/effects/feedback loops** give immediate feedback. Thus flow is the psychological target that concrete mechanics are engineered to hit.",
           "extend": "Mechanics exist to manufacture flow: scaling difficulty, clear goals, instant feedback.",
-          "tags": ["Flow", "Design", "Game Mechanics"]
+          "tags": [
+            "Flow",
+            "Design",
+            "Game Mechanics"
+          ]
         }
       ]
     },
@@ -226,44 +380,80 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Describe **Bartle's four player types** and the two axes that generate them.",
           "answer": "Bartle classifies players on two axes: **acting vs. interacting** and **players vs. world**. The four types: **Achievers** (act on the world — pursue points, levels, mastery); **Explorers** (interact with the world — discover mechanics, map, secrets); **Socializers** (interact with players — relationships, chat, community); **Killers** (act on players — competition, domination, PvP). Good multiplayer design offers mechanics appealing to several of these at once.",
           "extend": "Achievers/Explorers/Socializers/Killers = (act|interact) × (world|players).",
-          "tags": ["Player Types", "Bartle", "Motivation"]
+          "tags": [
+            "Player Types",
+            "Bartle",
+            "Motivation"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Using **Self-Determination Theory (SDT)**, name the three needs that drive **intrinsic motivation** and map each to a game mechanic.",
           "answer": "SDT's three needs: **Competence** — satisfied by challenges matched to skill, feedback and mastery/progression mechanics; **Autonomy** — satisfied by meaningful choices, open goals and customisation; **Relatedness** — satisfied by social/cooperative mechanics, guilds, gifting and shared goals. Intrinsic motivation is strongest when a design supports all three, which is why purely extrinsic PBL rewards (undermining autonomy/competence) can backfire.",
           "extend": "SDT = Competence + Autonomy + Relatedness; design to feed all three.",
-          "tags": ["SDT", "Motivation", "Intrinsic"]
+          "tags": [
+            "SDT",
+            "Motivation",
+            "Intrinsic"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "In **Bartle's taxonomy**, a player who mainly seeks **relationships, chatting and community** is a…",
           "answer": "A player oriented to **interacting with other players** for relationships is a **Socializer**. **Achievers** chase points/status (acting on the world), **Explorers** probe the world's mechanics/secrets, and **Killers** act *on* other players competitively (PvP/domination).",
           "options": [
-            {"text": "Socializer", "correct": true},
-            {"text": "Achiever", "correct": false},
-            {"text": "Explorer", "correct": false},
-            {"text": "Killer", "correct": false}
+            {
+              "text": "Socializer",
+              "correct": true
+            },
+            {
+              "text": "Achiever",
+              "correct": false
+            },
+            {
+              "text": "Explorer",
+              "correct": false
+            },
+            {
+              "text": "Killer",
+              "correct": false
+            }
           ],
           "extend": "Relationships & community = Socializer.",
-          "tags": ["Bartle", "Player Types", "MC"]
+          "tags": [
+            "Bartle",
+            "Player Types",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Why is knowing your **player typology** useful when designing **social-game mechanics**? Give the intuition.",
           "answer": "Because a single mechanic rarely motivates everyone: **Socializers** are drawn by gifting/co-op, **Achievers** by leaderboards/levels, **Killers** by competitive PvP, **Explorers** by hidden content. Knowing the mix in your player base (and that social games skew toward socializers) lets you **offer complementary mechanics** so different profiles all find intrinsic reward, maximising engagement and the social loop instead of alienating segments with the wrong incentives.",
           "extend": "Match mechanics to the player mix — one reward doesn't fit all.",
-          "tags": ["Player Types", "Design", "Social Games"]
+          "tags": [
+            "Player Types",
+            "Design",
+            "Social Games"
+          ]
         }
       ]
     },
@@ -275,35 +465,208 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "List **four design principles** that make a social game's social loop succeed.",
           "answer": "(1) **Leverage the social graph** — build mechanics on the player's existing friend network (gifting, visiting, helping). (2) **Keep interactions lightweight and asynchronous** so friends can play despite mismatched schedules. (3) **Engineer virality and reciprocity** — actions that recruit friends and create return obligations grow the network cheaply. (4) **Deliver flow-friendly feedback and pacing** — clear proximal goals, immediate feedback, challenge matched to skill. (Also valid: appropriate rewards for multiple player types, and *ethical* retention that avoids manipulative dark patterns.)",
           "extend": "Graph + async + virality/reciprocity + flow-friendly feedback (done ethically).",
-          "tags": ["Social Games", "Design Principles"]
+          "tags": [
+            "Social Games",
+            "Design Principles"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "Which of the following is a **manipulative 'dark pattern'** rather than a legitimate social-game design principle?",
           "answer": "**Forcing players to spam friend requests to progress** exploits social obligation and clutters the network — a dark pattern that trades user trust for short-term growth. Asynchronous play, matching challenge to skill, and rewarding cooperation are all legitimate, user-respecting principles.",
           "options": [
-            {"text": "Requiring players to spam friend requests / 'help me' invites to advance", "correct": true},
-            {"text": "Allowing asynchronous play between friends", "correct": false},
-            {"text": "Matching challenge difficulty to player skill", "correct": false},
-            {"text": "Rewarding cooperative actions between friends", "correct": false}
+            {
+              "text": "Requiring players to spam friend requests / 'help me' invites to advance",
+              "correct": true
+            },
+            {
+              "text": "Allowing asynchronous play between friends",
+              "correct": false
+            },
+            {
+              "text": "Matching challenge difficulty to player skill",
+              "correct": false
+            },
+            {
+              "text": "Rewarding cooperative actions between friends",
+              "correct": false
+            }
           ],
           "extend": "Coerced friend-spam = dark pattern, not good design.",
-          "tags": ["Social Games", "Ethics", "MC"]
+          "tags": [
+            "Social Games",
+            "Ethics",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SG"],
+          "sources": [
+            "SG"
+          ],
           "q": "You are hired to design a social gardening game. Suggest **two mechanics** that make the *social interaction* both easy and intrinsically rewarding, and justify them.",
           "answer": "**1. Asynchronous 'water a friend's plant' with mutual benefit** — a lightweight, low-coordination action (satisfies async + graph-leverage) that helps the friend *and* rewards the helper (feeds **relatedness** and reciprocity, creating a return loop). **2. Shared/co-op seasonal goals with a visible group progress bar** — a mutual proximal goal that gives **immediate collective feedback** and pulls friends back to contribute (supports flow's clear-goal/feedback conditions and Socializer/Achiever motives). Both make helping frictionless while tying the reward to genuine cooperation rather than coercion.",
           "extend": "Async mutual-help + shared goal with group progress bar = easy, rewarding social loop.",
-          "tags": ["Social Games", "Design", "Scenario"]
+          "tags": [
+            "Social Games",
+            "Design",
+            "Scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "These nine questions are verbatim from the Social Games deck's own 'Questions' slide (p.44); the official fact sheet notes that roughly 30–40% of the exam is drawn from this pool or slight variations, so they are worth rehearsing exactly.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Name two scientific methodologies that ludologists may use! Name four scientific fields that make contributions to ludology!",
+          "answer": "**Methodologies** (from the 'researcher/ludologist' perspective): **empirical**, **design science (engineering)**, and **deductive (mathematical)** — naming any two suffices, e.g. empirical and deductive-mathematical methods. **Contributing fields** (the overlapping disciplines in the ludology diagram): **psychology/sociology/socio-psychology**, **informatics / computer science + engineering / mathematics**, **economy**, and **arts (incl. literature, narratology), art history and history**. Ludology itself is 'the discipline that studies game and play activities' [Frasca, 1999].",
+          "extend": "Remember Frasca's one-line definition of ludology in case the question adds 'define ludology'.",
+          "tags": [
+            "ludology",
+            "methodology",
+            "perspectives"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Name four characteristics of \"play\"!",
+          "answer": "Following Huizinga (1939), (higher) play is: (1) a **free activity**; (2) standing consciously **outside 'ordinary' life** as 'not serious', yet absorbing the player intensely; (3) connected with **no material interest**; (4) proceeding within its own **boundaries of time and space**; (5) according to **fixed rules**; and (6) it **promotes the formation of social groupings**. Caillois adds (7) the **make-believe of a second reality**. Any four of these are valid.",
+          "extend": "The social ones — formation of social groupings and community identity — are the ones that motivate this whole 'Social Games' chapter.",
+          "tags": [
+            "play",
+            "Huizinga",
+            "definitions"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Salen and Zimmerman state: \"Games are a subset of play. Play is an element of games.\" Briefly discuss the meaning and difficulties of that definition!",
+          "answer": "The two statements use the word **'play' in two different scopes**. In the first, 'play' is the *broad* category of all playful activity (being playful ⊃ ludic activities ⊃ game play); game play is just one specific kind of play, hence games are a **subset of play**. In the second, 'play' is the *narrow* free, experiential movement a player performs while following the rules — so play is a **component/element inside** a game. The difficulty is that the pair looks **circular/paradoxical** ($\\text{games} \\subseteq \\text{play}$ yet $\\text{play} \\subseteq \\text{games}$): it only resolves once you notice the term is overloaded, which makes the definition ambiguous and hard to use formally.",
+          "extend": "State the two different meanings of 'play' explicitly — that is what earns the marks.",
+          "tags": [
+            "Salen-Zimmerman",
+            "play-vs-game",
+            "definitions"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Salen and Zimmerman define: \"A game is a system in which players engage in an artificial conflict, defined by rules, that results in a quantifiable outcome.\" Discuss the limits of this definition!",
+          "answer": "The definition fits classic bounded games but has clear **borderline failures** (cf. Juul's game model): (a) **'artificial conflict'** excludes purely **cooperative** play and games whose interaction is collaboration rather than opposition; (b) **'quantifiable outcome'** excludes **open-ended simulations / sandbox games** (e.g. SimCity) and role-playing where there is no win/lose valorization; (c) **'defined by rules'** is strained by games with variable or emergent rules; and (d) **'system … artificial'** clashes with **digital/pervasive games** that are transmedial and **blend into ordinary life** rather than staying in a separate 'magic circle'. So the definition draws a sharp line where real cases are actually a fuzzy continuum of borderline games.",
+          "extend": "Anchor at least one limit to a concrete borderline case (open-ended simulation, pervasive game) — Juul's diagram is the visual to recall.",
+          "tags": [
+            "Salen-Zimmerman",
+            "game-definition",
+            "Juul",
+            "limits"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Give your own definition of \"Game Mechanics\"!",
+          "answer": "A workable definition (after Hunicke et al.'s MDA framework): **Game mechanics are the actions, behaviors and control mechanisms afforded to the player within a game context; together with the game's content (levels, assets, …) they support the overall gameplay dynamics.** Equivalently, mechanics are the rule-level building blocks that, when played, generate the run-time *dynamics* and ultimately the *aesthetic* (emotional) experience. One may add Costikyan's view that a genre is defined by a shared collection of such core mechanisms, so mechanics are the atomic, recombinable units of game design.",
+          "extend": "Tie it to the M in MDA (Mechanics → Dynamics → Aesthetics) to show you know where it sits.",
+          "tags": [
+            "game-mechanics",
+            "MDA",
+            "Hunicke"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Briefly characterize Casual Games as one of four types of games discussed!",
+          "answer": "Casual games are defined by Juul (2010) through three traits: **instant play** (easy to learn), **quick play** (little time needed to obtain pleasure), and **common play** (they address the vast majority of player types). They **overlap primarily with online and social games** (and mobile) and are amenable to **constant development via user feedback**. Juul's five design principles for them are **Fiction** (positive-valence fictions), **Usability** (friendly interfaces, little prior game knowledge assumed), **Interruptibility** (play in short bursts), **Difficulty & punishment** (can get hard but punishments for failing are lenient), and **Juiciness** (excessive positive feedback for every successful action).",
+          "extend": "Contrast implicitly with Hardcore games (intensive immersion, high-end 3D, MMORPGs) — that is the 'one of four types' framing.",
+          "tags": [
+            "casual-games",
+            "Juul",
+            "game-types"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Name and briefly characterize two classes of Casual Games!",
+          "answer": "From the deck's casual-game varieties, any two of: (1) **Browser games** — casual games run directly in a web browser, no install, low barrier to entry. (2) **Social networking games** — played on social networking platforms and using the player's social graph, e.g. *Farmville*. (3) **Mimetic games ('exergames')** — take game-play out of the virtual space into the player's real-world space, mostly via 'physical' UIs, e.g. *Wii Sports*, *Guitar Hero*, *Kinect* games.",
+          "extend": "Give a concrete example per class (Farmville; Wii Sports) — the examples are on the slide and score points.",
+          "tags": [
+            "casual-games",
+            "varieties",
+            "exergames"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "What are advantages when characterizing game genres in terms of elements of game mechanics compared to characterizing game genres in terms of ludological genre frameworks?",
+          "answer": "Ludological genre frameworks (Järvinen) are criticized as **not 'timeless', lacking formal criteria, too rigid** (tree/taxonomy-based, poor at mixed genres) and **extensional** (merely read off existing games). Defining a genre as a **shared collection of core game mechanics** (Costikyan) fixes these: genres become **sets of mechanics** with **explicit, formal criteria**; the scheme is **additive** (new mechanics can be added without disturbing older parts); **new genres arise easily** as new combinations/sets of mechanics; and it handles **mixed genres** naturally. In short, mechanics-based genres are more formal, compositional, extensible and future-proof than the descriptive ludological taxonomies.",
+          "extend": "Frame it as fixing the four critiques of ludological frameworks (not timeless / no formal criteria / too rigid / extensional).",
+          "tags": [
+            "game-genres",
+            "game-mechanics",
+            "Costikyan",
+            "Jarvinen"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Social Games p.44"
+          ],
+          "q": "Maslow's Need Hierarchy contains the levels Physiological, Safety, Belonging-Love, Self-Esteem, Self-Actualization. Which levels do Games and Social Media contribute to? Give a brief explanation!",
+          "answer": "Per Schell (2010) on Maslow, most achievements of **games** sit at the **Self-Esteem** level (mastery, advancement, measured performance and status through play) and the **Belonging-Love** level (this is precisely where **social games** act, through teamwork, socializing and community formation). **Social media** contribute to the same two: **Belonging-Love** via building and maintaining relationships and social connection, and **Self-Esteem** via recognition, likes/followers and status feedback. Neither typically operates at the lower Physiological/Safety levels nor reliably reaches Self-Actualization.",
+          "extend": "The key mapping to memorize: Self-Esteem + Belonging-Love, with social games/social media emphasizing the Belonging-Love tier.",
+          "tags": [
+            "Maslow",
+            "motivation",
+            "social-media"
+          ]
         }
       ]
     }

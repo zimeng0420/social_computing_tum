@@ -12,35 +12,65 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Define **homophily** in your own words and explain how it manifests in the *geography* of social ties.",
           "answer": "**Homophily** is the empirical tendency for individuals to form ties preferentially with others who are **similar to them** — in demographics, interests, occupation, and especially spatial **location**. Geographically it manifests as **distance-decay**: the probability that two people are friends *falls off as the distance between them grows*, so most of a person's ties are to nearby others and only a few reach far away. This makes real social networks predominantly **local** in structure, with a sparse minority of long-range links — the ingredients of a small-world network.",
           "extend": "Similar people link up; friendship probability shrinks with distance.",
-          "tags": ["Homophily", "Distance decay", "Geography"]
+          "tags": [
+            "Homophily",
+            "Distance decay",
+            "Geography"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Why does it make **intuitive sense** that the probability of a tie decreases with distance, yet real networks still have short paths between anyone?",
           "answer": "It makes sense because most social contact — meeting, repeated interaction, shared institutions (school, workplace, neighbourhood) — happens **locally**, so opportunities to form a tie are far denser at short range; hence tie probability decays with distance. Yet a **small fraction of long-range 'shortcut' links** (moving away, travel, family spread across regions) is enough to collapse the diameter of the network, producing **short paths** between almost anyone. Local density gives clustering; the few long-range ties give the small-world short paths.",
           "extend": "Local ties = clustering; rare long shortcuts = small world.",
-          "tags": ["Distance decay", "Small world", "Intuition"]
+          "tags": [
+            "Distance decay",
+            "Small world",
+            "Intuition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Which statement best captures the geographic structure of homophilous social networks?",
           "answer": "The correct picture is a **mostly local** network — friendship probability decays with distance — plus a **few long-range links** that keep the network navigable and small-world. Ties are neither uniformly random over space (that would destroy clustering) nor purely local (that would give huge diameters and no shortcuts).",
           "options": [
-            {"text": "Mostly short-range ties with a small number of long-range links, so tie probability decays with distance but a few shortcuts remain.", "correct": true},
-            {"text": "Ties are placed uniformly at random over geographic space, independent of distance.", "correct": false},
-            {"text": "Ties only ever connect immediate geographic neighbours, with no long-range links at all.", "correct": false},
-            {"text": "Tie probability increases with distance, because people seek out dissimilar distant contacts.", "correct": false}
+            {
+              "text": "Mostly short-range ties with a small number of long-range links, so tie probability decays with distance but a few shortcuts remain.",
+              "correct": true
+            },
+            {
+              "text": "Ties are placed uniformly at random over geographic space, independent of distance.",
+              "correct": false
+            },
+            {
+              "text": "Ties only ever connect immediate geographic neighbours, with no long-range links at all.",
+              "correct": false
+            },
+            {
+              "text": "Tie probability increases with distance, because people seek out dissimilar distant contacts.",
+              "correct": false
+            }
           ],
           "extend": "Local core + rare shortcuts = homophilous small world.",
-          "tags": ["Homophily", "Small world", "Structure"]
+          "tags": [
+            "Homophily",
+            "Small world",
+            "Structure"
+          ]
         }
       ]
     },
@@ -52,44 +82,82 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P6.1"],
+          "sources": [
+            "SS20 P6.1"
+          ],
           "q": "In the Kleinberg small-world model a node $i$ acquires long-range contacts $j$ with $P(j)\\propto r(i,j)^{-\\alpha}$. Explain **in your own words** the **technical influence** of the parameter $\\alpha$ on the long-range contacts. *(Do not explain why $\\alpha=D$ is optimal — only $\\alpha$'s technical effect on the distribution of long-range links.)*",
           "answer": "$\\alpha$ controls **how steeply the link probability falls off with grid distance**, i.e. how the long-range contacts are spread over distance:\n- **$\\alpha = 0$:** $r^{-\\alpha}=1$ for all $j$, so every node is equally likely regardless of distance — long-range contacts are drawn **uniformly at random** over the grid and tend to reach **far away** (there are simply many more distant nodes than near ones).\n- **Small $\\alpha$ (below $D$):** the penalty for distance is weak, so shortcuts are still typically **long / almost uniform**, reaching all over the grid.\n- **Large $\\alpha$ (above $D$):** distance is penalised heavily, so probability mass concentrates on **nearby** nodes; the 'long-range' contacts become effectively **short-range/local** and rarely reach far.\n- **Increasing $\\alpha$** therefore continuously **shifts the length distribution of shortcuts from long/global toward short/local**.\nIn short: $\\alpha$ is the exponent of the distance-decay — larger $\\alpha$ = stronger decay = more local contacts, smaller $\\alpha$ = weaker decay = more far-reaching, near-uniform contacts.",
           "extend": "$\\alpha$ = steepness of distance-decay: big $\\alpha$ ⇒ local links, small $\\alpha$ ⇒ far/uniform links.",
-          "tags": ["Kleinberg", "Alpha", "SS20", "Distance decay"]
+          "tags": [
+            "Kleinberg",
+            "Alpha",
+            "SS20",
+            "Distance decay"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Explain **each part** of the Kleinberg long-range link rule $P(j)\\propto r(i,j)^{-\\alpha}$ on an $n\\times n$ grid: what is $r(i,j)$, what does the normalisation do, and what role does the grid dimension $D$ play?",
           "answer": "$P(j)\\propto r(i,j)^{-\\alpha}$ gives the probability that node $i$'s long-range shortcut lands on node $j$.\n- **$r(i,j)$** is the **grid / lattice (Manhattan) distance** between $i$ and $j$ measured along the lattice, e.g. $r=|x_i-x_j|+|y_i-y_j|$ in 2D — *not* the number of hops in the final graph.\n- **$r(i,j)^{-\\alpha}$** is the unnormalised weight: distant nodes get exponentially less weight the larger $\\alpha$ is ($\\alpha\\ge 0$).\n- **Normalisation:** the true probability is $P(j)=\\dfrac{r(i,j)^{-\\alpha}}{\\sum_{k\\ne i} r(i,k)^{-\\alpha}}$, so the weights sum to 1 over all possible endpoints $k$.\n- **Dimension $D$:** the grid lives in $D$ dimensions ($D=2$ for a plane). The number of nodes at distance $r$ grows like $r^{D-1}$, so $D$ sets the geometry that competes with the $r^{-\\alpha}$ decay — this is exactly why the *balanced* value is $\\alpha=D$.",
           "extend": "Weight $r^{-\\alpha}$ over grid distance, normalised; count of nodes at distance $r$ scales as $r^{D-1}$.",
-          "tags": ["Kleinberg", "Formula", "Grid distance", "Dimension"]
+          "tags": [
+            "Kleinberg",
+            "Formula",
+            "Grid distance",
+            "Dimension"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Describe the two kinds of edges in Kleinberg's grid model and the role of the parameter $q$.",
           "answer": "Each node has: (1) **short-range (local) edges** to its immediate lattice neighbours (e.g. the 4 nearest cells in 2D), which give the network its **clustering / local structure**; and (2) **long-range edges** — each node is given $q$ additional 'shortcut' contacts, each drawn with $P(j)\\propto r(i,j)^{-\\alpha}$. The parameter **$q$** is simply the **number of long-range contacts per node**; even a small constant $q$ (often $q=1$) is enough to make the network small-world. Short edges keep it locally dense; the $q$ long edges provide the shortcuts that shorten paths.",
           "extend": "Local grid edges (clustering) + $q$ long-range shortcuts (small paths).",
-          "tags": ["Kleinberg", "Edges", "q"]
+          "tags": [
+            "Kleinberg",
+            "Edges",
+            "q"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "In Kleinberg's model with $P(j)\\propto r(i,j)^{-\\alpha}$, what happens to the long-range contacts as $\\alpha \\to 0$?",
           "answer": "At $\\alpha=0$ the weight $r^{-\\alpha}=1$ for every node, so the endpoint is chosen **uniformly at random** over the grid. Because far-away nodes vastly outnumber near ones, the chosen shortcuts are typically **long-range**. It is not that they become local — that is the large-$\\alpha$ regime — and the probability is never proportional to distance itself.",
           "options": [
-            {"text": "They are chosen essentially uniformly at random, so shortcuts tend to reach far across the grid.", "correct": true},
-            {"text": "They concentrate on the nearest neighbours, becoming effectively local.", "correct": false},
-            {"text": "The probability becomes proportional to $r(i,j)$, favouring the most distant nodes deterministically.", "correct": false},
-            {"text": "No long-range contacts are formed at all.", "correct": false}
+            {
+              "text": "They are chosen essentially uniformly at random, so shortcuts tend to reach far across the grid.",
+              "correct": true
+            },
+            {
+              "text": "They concentrate on the nearest neighbours, becoming effectively local.",
+              "correct": false
+            },
+            {
+              "text": "The probability becomes proportional to $r(i,j)$, favouring the most distant nodes deterministically.",
+              "correct": false
+            },
+            {
+              "text": "No long-range contacts are formed at all.",
+              "correct": false
+            }
           ],
           "extend": "$\\alpha=0$ ⇒ uniform pick ⇒ typically far shortcuts.",
-          "tags": ["Kleinberg", "Alpha", "Limit"]
+          "tags": [
+            "Kleinberg",
+            "Alpha",
+            "Limit"
+          ]
         }
       ]
     },
@@ -101,35 +169,66 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Explain the hierarchical group model's link rule $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$: what is $\\mathrm{lca}(i,j)$, and how does $\\beta$ behave analogously to Kleinberg's $\\alpha$?",
           "answer": "Individuals sit at the **leaves of a tree** of nested groups with branching factor $b$. For two leaves $i,j$, $\\mathrm{lca}(i,j)$ is a measure of their **lowest common ancestor** — the size/height of the *smallest subtree (group)* that contains both of them. Two people in the same small, specific group have a **shallow/small** LCA subtree and are 'close'; people who only share the root are 'far'. The link probability $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$ then makes ties to people in **smaller shared groups more likely**, decaying as the shared group grows. **$\\beta$ plays the same role as $\\alpha$** in the grid model: it is the decay exponent — large $\\beta$ concentrates ties within tightly-shared small groups (local), small $\\beta$ spreads ties across the whole hierarchy (global). By analogy with $\\alpha=D$, a balanced $\\beta$ (matched to the branching factor) yields a **navigable** hierarchy.",
           "extend": "Tree of groups; closeness = size of smallest shared group (LCA); $\\beta$ = decay knob like $\\alpha$.",
-          "tags": ["Hierarchical", "LCA", "Beta", "Formula"]
+          "tags": [
+            "Hierarchical",
+            "LCA",
+            "Beta",
+            "Formula"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Give **one** social-computing scenario better captured by the hierarchical/group model than by the geographic grid model, and explain why.",
           "answer": "**Professional / scientific collaboration** (or organisational structure) is captured better by the hierarchy: two researchers are 'close' if they share a **narrow subfield** even if they live on different continents, and 'far' if they only share 'science' at large. The relevant distance is *position in a taxonomy of topics/units*, not physical location, so the **LCA-based** distance $b^{-\\beta\\,\\mathrm{lca}}$ models tie probability far better than grid distance. More generally, any similarity that is **categorical and nested** (org charts, genre taxonomies, geographic administrative hierarchies) fits the tree model.",
           "extend": "Nested categories (subfields, org units) ⇒ tree/LCA, not the plane.",
-          "tags": ["Hierarchical", "Application", "Group model"]
+          "tags": [
+            "Hierarchical",
+            "Application",
+            "Group model"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "In the hierarchical model, two individuals are considered **most similar** when their lowest common ancestor corresponds to…",
           "answer": "The smaller and deeper the shared subtree (the LCA), the more specific the group both belong to, hence the greater their similarity and the higher the link probability under $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$. Sharing only the root means they merely belong to the whole population — minimal similarity.",
           "options": [
-            {"text": "the smallest / deepest shared subtree (a narrow, specific group).", "correct": true},
-            {"text": "the root of the entire tree (they share only the whole population).", "correct": false},
-            {"text": "two different subtrees with no common ancestor.", "correct": false},
-            {"text": "the largest possible subtree below the root.", "correct": false}
+            {
+              "text": "the smallest / deepest shared subtree (a narrow, specific group).",
+              "correct": true
+            },
+            {
+              "text": "the root of the entire tree (they share only the whole population).",
+              "correct": false
+            },
+            {
+              "text": "two different subtrees with no common ancestor.",
+              "correct": false
+            },
+            {
+              "text": "the largest possible subtree below the root.",
+              "correct": false
+            }
           ],
           "extend": "Deep/small LCA = specific shared group = most similar.",
-          "tags": ["Hierarchical", "LCA", "Similarity"]
+          "tags": [
+            "Hierarchical",
+            "LCA",
+            "Similarity"
+          ]
         }
       ]
     },
@@ -141,44 +240,81 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Describe the **greedy decentralized routing** algorithm and state why $\\alpha=D$ makes the network **navigable**.",
           "answer": "**Greedy routing:** a message must reach a target $t$. The current holder $u$ looks only at **its own** short- and long-range contacts and forwards the message to the contact **closest to $t$ in grid distance** $r(\\cdot,t)$. This is fully **decentralized** — each node uses only local knowledge of its neighbours and the target's coordinates, never a global view.\n**Why $\\alpha=D$:** the link rule $P(j)\\propto r^{-\\alpha}$ must be balanced against the fact that the number of nodes at distance $r$ grows like $r^{D-1}$. **Only at $\\alpha=D$** are a node's long-range contacts spread **roughly uniformly across all distance scales** (every 'order of magnitude' of distance is equally represented). This lets greedy routing **halve the remaining distance to the target at every scale**, giving expected delivery time $O(\\log^2 n)$. If $\\alpha<D$ the shortcuts are too long/global (they overshoot and cannot home in near the target); if $\\alpha>D$ they are too short/local (no useful long jumps) — both give **polynomial**, not polylogarithmic, delivery time.",
           "extend": "Forward to the contact nearest the target; $\\alpha=D$ ⇒ links at all scales ⇒ $O(\\log^2 n)$.",
-          "tags": ["Routing", "Navigability", "Alpha=D", "Greedy"]
+          "tags": [
+            "Routing",
+            "Navigability",
+            "Alpha=D",
+            "Greedy"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Contrast the two failure regimes: what goes wrong for greedy routing when $\\alpha < D$ and when $\\alpha > D$?",
           "answer": "**$\\alpha < D$ (too little decay):** long-range contacts are almost **uniformly random / very long**. A message can jump close to the target quickly *at large scale* but then has no links to home in **within the local neighbourhood**, so it wanders once it gets near — delivery time is polynomial in $n$.\n**$\\alpha > D$ (too much decay):** contacts are nearly all **short/local**, so there are effectively **no useful long shortcuts**; the message crawls across the grid step by step, again taking polynomial time.\nOnly the balanced $\\alpha=D$ provides shortcuts at *every* distance scale, enabling the $O(\\log^2 n)$ scale-halving behaviour.",
           "extend": "$\\alpha{<}D$: overshoots, can't finish; $\\alpha{>}D$: too local, no jumps.",
-          "tags": ["Routing", "Alpha", "Failure regimes"]
+          "tags": [
+            "Routing",
+            "Alpha",
+            "Failure regimes"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "What did **Liben-Nowell et al.** add with **rank-based friendship**, and why is it needed for real (non-uniform) populations?",
           "answer": "Real populations are **not uniformly spread** over the plane (cities are dense, countryside sparse), so raw geographic distance $r^{-D}$ mis-estimates how special a far contact is. Liben-Nowell et al. replaced distance by **rank**: define $\\mathrm{rank}_i(j)$ = the number of people who are **closer to $i$ than $j$ is**, and draw contacts with $P(j)\\propto \\mathrm{rank}_i(j)^{-1}$. Rank automatically **adapts to local population density** — it counts people, not metres — and recovers navigability for arbitrary distributions. Empirically (LiveJournal) real friendship probability indeed scales roughly as inverse rank, showing real social networks are close to the navigable Kleinberg regime.",
           "extend": "Use $P(j)\\propto \\mathrm{rank}_i(j)^{-1}$ (people closer than $j$) — density-adaptive navigability.",
-          "tags": ["Liben-Nowell", "Rank-based", "Navigability"]
+          "tags": [
+            "Liben-Nowell",
+            "Rank-based",
+            "Navigability"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "Greedy decentralized routing in the Kleinberg grid model achieves expected delivery time $O(\\log^2 n)$ precisely when…",
           "answer": "Navigability holds only at the balanced exponent $\\alpha=D$ (the grid dimension), where long-range links are spread uniformly across distance scales. Any other $\\alpha$ gives polynomial delivery time, and $\\alpha=0$ (uniform links) is one such failing case.",
           "options": [
-            {"text": "the clustering exponent equals the grid dimension, $\\alpha = D$.", "correct": true},
-            {"text": "the links are uniformly random, i.e. $\\alpha = 0$.", "correct": false},
-            {"text": "the decay is maximal, $\\alpha \\to \\infty$.", "correct": false},
-            {"text": "for any value of $\\alpha$, since a few shortcuts always suffice.", "correct": false}
+            {
+              "text": "the clustering exponent equals the grid dimension, $\\alpha = D$.",
+              "correct": true
+            },
+            {
+              "text": "the links are uniformly random, i.e. $\\alpha = 0$.",
+              "correct": false
+            },
+            {
+              "text": "the decay is maximal, $\\alpha \\to \\infty$.",
+              "correct": false
+            },
+            {
+              "text": "for any value of $\\alpha$, since a few shortcuts always suffice.",
+              "correct": false
+            }
           ],
           "extend": "Navigable iff $\\alpha=D$.",
-          "tags": ["Routing", "Alpha=D", "Complexity"]
+          "tags": [
+            "Routing",
+            "Alpha=D",
+            "Complexity"
+          ]
         }
       ]
     },
@@ -190,44 +326,152 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.1"],
+          "sources": [
+            "RT20 P6.1"
+          ],
           "q": "Instead of geographic or occupation-based routing, we do **decentralized routing over personal interests**, given for each individual $i$ as a set of hash-tags $H(i)$. Using ideas from the lecture, propose an expression for $P(j)$ (the probability that $i$'s long-range contact is $j$) and explain it.",
           "answer": "Keep Kleinberg's rule but replace geographic distance by a **distance on the hashtag sets**. First define a **similarity** between interest sets, e.g. the **Jaccard overlap**\n$$\\mathrm{sim}(i,j)=J\\big(H(i),H(j)\\big)=\\frac{|H(i)\\cap H(j)|}{|H(i)\\cup H(j)|}\\in[0,1],$$\nand turn it into a **distance**, e.g. $d(i,j)=1-\\mathrm{sim}(i,j)$ (or $d(i,j)=1/(|H(i)\\cap H(j)|+\\epsilon)$, an inverse-overlap). Then draw the long-range contact with the Kleinberg form\n$$P(j)\\;\\propto\\; d(i,j)^{-\\alpha}\\;=\\;\\big(1-J(H(i),H(j))\\big)^{-\\alpha},$$\nnormalised over all candidates $k\\ne i$: $P(j)=d(i,j)^{-\\alpha}/\\sum_{k\\ne i}d(i,k)^{-\\alpha}$.\n**Explanation:** people sharing **many hashtags** have small distance and thus a **high** chance of being linked, while dissimilar people are unlikely contacts — reproducing interest-homophily. The exponent $\\alpha$ tunes locality exactly as before (large $\\alpha$ ⇒ ties only to near-identical-interest people; small $\\alpha$ ⇒ broader interest reach), and by analogy with $\\alpha=D$ a balanced $\\alpha$ keeps the interest-network **navigable**. A **rank-based** variant $P(j)\\propto \\mathrm{rank}_i(j)^{-1}$ (rank by decreasing interest similarity) handles uneven interest densities.",
           "extend": "Jaccard on hashtag sets → distance $1-J$ → $P(j)\\propto(1-J)^{-\\alpha}$.",
-          "tags": ["Routing", "Interests", "Hashtags", "Jaccard", "RT20"]
+          "tags": [
+            "Routing",
+            "Interests",
+            "Hashtags",
+            "Jaccard",
+            "RT20"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P6.1"],
+          "sources": [
+            "ET21 P6.1"
+          ],
           "q": "Now do **decentralized routing over 'personal character'**, given for each individual $i$ as **free continuous English text** $T(i)$. Propose an expression for $P(j)$ and explain.",
           "answer": "Again reuse Kleinberg's rule, but derive the distance from the **text**. **Embed** each description into a vector: $\\mathbf{v}_i=\\mathrm{embed}(T(i))\\in\\mathbb{R}^d$ using a text/semantic embedding (e.g. TF-IDF, word/sentence embeddings, or an LLM encoder). Define a **semantic distance**, e.g. cosine-based\n$$d(i,j)=1-\\cos\\!\\big(\\mathbf{v}_i,\\mathbf{v}_j\\big)=1-\\frac{\\mathbf{v}_i\\cdot\\mathbf{v}_j}{\\lVert\\mathbf{v}_i\\rVert\\,\\lVert\\mathbf{v}_j\\rVert},$$\nor Euclidean distance $\\lVert\\mathbf{v}_i-\\mathbf{v}_j\\rVert$. Then\n$$P(j)\\;\\propto\\; d(i,j)^{-\\alpha},\\qquad P(j)=\\frac{d(i,j)^{-\\alpha}}{\\sum_{k\\ne i} d(i,k)^{-\\alpha}}.$$\n**Explanation:** the embedding maps free text into a metric space where **semantically similar personalities lie close together**; the $d^{-\\alpha}$ decay then makes ties to like-minded people likely and to dissimilar people rare, exactly mirroring the geographic model with 'grid distance' replaced by 'semantic distance'. $\\alpha$ tunes locality/navigability as before, and a **rank-based** form $P(j)\\propto\\mathrm{rank}_i(j)^{-1}$ (rank by semantic closeness) copes with clustered text distributions.",
           "extend": "Embed text → cosine/Euclidean distance → $P(j)\\propto d^{-\\alpha}$.",
-          "tags": ["Routing", "Free text", "Embedding", "Semantic distance", "ET21"]
+          "tags": [
+            "Routing",
+            "Free text",
+            "Embedding",
+            "Semantic distance",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "What is the **general recipe** for turning any notion of individual similarity into a Kleinberg-style routing model? State the two ingredients and the one property the distance should have.",
           "answer": "**Recipe:** (1) define a **distance** $d(i,j)$ in the relevant feature space (grid distance, $1-$Jaccard on hashtags, $1-$cosine on text embeddings, or LCA in a taxonomy); (2) plug it into the **Kleinberg link rule** $P(j)\\propto d(i,j)^{-\\alpha}$, normalised over candidates — optionally using the **rank-based** variant $P(j)\\propto \\mathrm{rank}_i(j)^{-1}$ to adapt to uneven densities. The key **property**: $d$ should behave like a metric that reflects similarity — **small for similar people, growing for dissimilar ones** (ideally with a notion of 'scale' analogous to dimension $D$), so that some exponent $\\alpha$ makes the resulting network **navigable** by greedy routing.",
           "extend": "Any similarity → distance $d$ → $P(j)\\propto d^{-\\alpha}$ (or inverse rank).",
-          "tags": ["Routing", "General recipe", "Distance"]
+          "tags": [
+            "Routing",
+            "General recipe",
+            "Distance"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SRTS"],
+          "sources": [
+            "SRTS"
+          ],
           "q": "To route over interests given as hashtag sets $H(i)$, which quantity is the most appropriate basis for the distance in $P(j)\\propto d(i,j)^{-\\alpha}$?",
           "answer": "A set-overlap measure such as the **Jaccard index** $|H(i)\\cap H(j)|/|H(i)\\cup H(j)|$ (converted to a distance, e.g. $1-J$) captures shared interests directly and is the natural choice for sets. Raw geographic coordinates are irrelevant here, the count of hashtags a person has ignores *overlap*, and alphabetical ordering carries no similarity information.",
           "options": [
-            {"text": "The Jaccard overlap of the two hashtag sets, converted to a distance (e.g. $1-J$).", "correct": true},
-            {"text": "The geographic distance between the two individuals.", "correct": false},
-            {"text": "The total number of hashtags each individual has, ignoring which ones overlap.", "correct": false},
-            {"text": "The alphabetical ordering of the hashtags.", "correct": false}
+            {
+              "text": "The Jaccard overlap of the two hashtag sets, converted to a distance (e.g. $1-J$).",
+              "correct": true
+            },
+            {
+              "text": "The geographic distance between the two individuals.",
+              "correct": false
+            },
+            {
+              "text": "The total number of hashtags each individual has, ignoring which ones overlap.",
+              "correct": false
+            },
+            {
+              "text": "The alphabetical ordering of the hashtags.",
+              "correct": false
+            }
           ],
           "extend": "Sets ⇒ Jaccard overlap ⇒ distance $1-J$.",
-          "tags": ["Interests", "Jaccard", "Distance"]
+          "tags": [
+            "Interests",
+            "Jaccard",
+            "Distance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "These are the recurring slide-pool questions for the 'Social Relations in Time and Space' deck (Kleinberg model, decentralized greedy routing). Per the fact sheet, roughly 30–40% of the exam is drawn verbatim from this pool, so learn the parameter definitions, the α-efficiency bound, and the Liben-Nowell resolution cold.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Relations in Time & Space p.22"
+          ],
+          "q": "Describe the function of the parameters q1, q2 and α in the Kleinberg model! (1 sentence per parameter)",
+          "answer": "Nodes sit on an $n \\times n$ grid with Manhattan distance $r(i,j) = |x_i - x_j| + |y_i - y_j|$.\n\n- **$q_1$** — the local-contact radius: each node is connected to all nodes within $r(i,j) \\le q_1$ (its regular short-range/lattice contacts).\n- **$q_2$** — the number of additional *long-range* edges each node receives beyond its local contacts.\n- **$\\alpha$** — the clustering exponent governing how those long-range edges are distributed with distance, with edge probability $P(j) \\sim r(i,j)^{-\\alpha}$ (larger $\\alpha$ biases long-range links toward nearer nodes).",
+          "extend": "Mnemonic: q1 = how far local ties reach, q2 = how many long shortcuts, α = how the shortcuts are spread over distance.",
+          "tags": [
+            "Kleinberg model",
+            "parameters",
+            "grid"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Relations in Time & Space p.22"
+          ],
+          "q": "Define \"local knowledge\" in the context of a \"greedy network routing algorithm with only local knowledge\" (e.g. in the Kleinberg model).",
+          "answer": "**Local (decentralized) knowledge** means each node, when forwarding the message, knows only:\n\n- its own adjacent nodes (its local and long-range contacts),\n- the grid's principle (lattice) structure,\n- the position of the **target** node on the grid, and\n- the positions and long-range contacts of the nodes already on the message path so far.\n\nA node does **not** know the full network or shortest paths to any other node; a search algorithm that uses only this information is called *decentralized*. Greedy routing then means: forward to the neighbour whose grid position is closest to the target.",
+          "tags": [
+            "local knowledge",
+            "decentralized routing",
+            "greedy"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Relations in Time & Space p.22"
+          ],
+          "q": "For a 2-dimensional Kleinberg model, the expected delivery steps satisfy [0≤α<2: s ≳ c₁ n^{(2−α)/3}; α=2: s ≲ c₂(log n)²; α>2: s ≳ c₃ n^{(α−2)/(α−1)}]. For which value of α is efficient delivery possible? Give a semi-formal explanation! (1–2 sentences)",
+          "answer": "Efficient (poly-logarithmic) delivery is possible **only for $\\alpha = 2$** (in general $\\alpha = D$ for a grid of dimension $D$; here $D = 2$). At $\\alpha = 2$ the expected number of greedy delivery steps is bounded by $s \\lesssim c_2\\,(\\log n)^2$, whereas for $0 \\le \\alpha < 2$ it grows polynomially as $s \\gtrsim c_1\\, n^{(2-\\alpha)/3}$ and for $\\alpha > 2$ as $s \\gtrsim c_3\\, n^{(\\alpha-2)/(\\alpha-1)}$.\n\n**Why $\\alpha = D$ is the sweet spot:** partition the other nodes around the current node $u$ into distance shells $A_0, A_1, \\dots, A_{\\log n}$, where $A_i$ contains nodes at distance between $2^i$ and $2^{i+1}$. Only $\\alpha = D$ makes the $q_2$ long-range contacts *evenly distributed across all scales* $A_i$, so at every step the message can roughly halve its remaining distance to the target. If $\\alpha < D$ the links are biased toward large distances (too scattered — you overshoot and cannot home in), and if $\\alpha > D$ they are biased toward small distances (too local — too many steps needed).",
+          "extend": "The $\\alpha = 0$ case is the Watts–Strogatz uniform-shortcut model: short paths exist but greedy local routing cannot find them efficiently.",
+          "tags": [
+            "alpha",
+            "efficiency",
+            "delivery bound",
+            "alpha=D"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Relations in Time & Space p.22"
+          ],
+          "q": "For a 2D Kleinberg model, α=2 is required for efficient greedy delivery with only local knowledge. Liben-Nowell (2005) found on a real social network that α ≈ 1 and efficient delivery is nevertheless possible. What is a possible explanation? (1 short sentence)",
+          "answer": "The geographic **population density is not uniform** (unlike the idealized Kleinberg grid), and under a **rank-based friendship** model — where the probability of a long-range contact $v$ from $u$ scales as $p_u(v) \\sim 1/\\mathrm{rank}_u(v)$ (rank = number of people at least as close to $u$ as $v$) — efficient greedy local routing is recovered even though the measured distance exponent is $\\alpha \\approx 1$.",
+          "extend": "Under uniform density, rank-based friendship reduces to $\\mathrm{rank}_u(v) \\sim \\Theta(d(u,v)^k)$, i.e. $\\alpha = k = D$, so Kleinberg's original claim is just the uniform-density special case. On the LiveJournal data the rank-based fit gives $P(r) = \\Theta(1/r) + \\varepsilon$, the navigable form.",
+          "tags": [
+            "Liben-Nowell",
+            "rank-based friendship",
+            "non-uniform density",
+            "LiveJournal"
+          ]
         }
       ]
     }

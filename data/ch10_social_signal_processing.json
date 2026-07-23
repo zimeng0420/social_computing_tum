@@ -12,44 +12,77 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Define **Social Signal Processing** in your own words, and say what makes a signal an 'honest' signal.",
           "answer": "**SSP** is the field that uses sensors and machine analysis to **automatically detect and interpret human nonverbal social behaviour** — turning raw behavioural cues (voice prosody, proximity, posture, gaze) into estimates of social states such as dominance, rapport, engagement or relationship type. It focuses on the **nonverbal channel** ('how' something is done) rather than the linguistic content ('what' is said). **Honest signals** (Pentland) are nonverbal cues that are **biologically costly or hard to consciously fake** and therefore reliably predict social outcomes — the four canonical ones are **activity, influence, mimicry, consistency**. Because they leak involuntarily, a machine can read them to predict e.g. negotiation success or who is attracted to whom.",
           "extend": "SSP = machines reading body language; honest signals = the tells you can't fake.",
-          "tags": ["SSP","Honest signals","Definition"]
+          "tags": [
+            "SSP",
+            "Honest signals",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Explain the difference between a **social cue** and a **social signal**. Give an example.",
           "answer": "A **social cue** is a **single, directly observable behavioural unit** — a low-level primitive such as a smile, a 0.5 s pause, a rise in pitch, or a shift of body orientation. A **social signal** is the **inferred social meaning** that emerges from a **temporal pattern of many cues** taken together — e.g. **dominance**, **agreement**, **rapport** or **interest**. Example: repeated interruptions + louder voice + expansive posture (several cues) jointly signal **dominance** (the signal). SSP's job is exactly this bottom-up mapping: **cues → signal**.",
           "extend": "Cue = one observable atom; signal = the social meaning read off a pattern of cues.",
-          "tags": ["Cue vs signal","Definition"]
+          "tags": [
+            "Cue vs signal",
+            "Definition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Which of the following is **NOT** one of Pentland's four 'honest signals'?",
           "answer": "The four honest signals are **activity, influence, mimicry, consistency**. **Sentiment (word polarity)** is a linguistic / content feature, not a nonverbal honest signal — SSP deliberately targets the nonverbal channel, so word-level sentiment is the odd one out.",
           "options": [
-            {"text": "Sentiment (polarity of the words spoken)", "correct": true},
-            {"text": "Activity (energy / involvement)", "correct": false},
-            {"text": "Influence (how one person's rhythm drives another's)", "correct": false},
-            {"text": "Mimicry (unconscious copying of behaviour)", "correct": false}
+            {
+              "text": "Sentiment (polarity of the words spoken)",
+              "correct": true
+            },
+            {
+              "text": "Activity (energy / involvement)",
+              "correct": false
+            },
+            {
+              "text": "Influence (how one person's rhythm drives another's)",
+              "correct": false
+            },
+            {
+              "text": "Mimicry (unconscious copying of behaviour)",
+              "correct": false
+            }
           ],
           "extend": "Honest signals = Activity, Influence, Mimicry, Consistency — all nonverbal.",
-          "tags": ["Honest signals","MC"]
+          "tags": [
+            "Honest signals",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Why does SSP focus on the **nonverbal** channel rather than on the spoken words?",
           "answer": "Because nonverbal behaviour is **largely involuntary and hard to fake** (honest signals), it **leaks** true social states — dominance, attraction, stress, agreement — even when the words are guarded or polite. It is also **language-independent** and captures the **relational / affective** layer that the literal words often hide. Words carry propositional content; the nonverbal channel carries the **social and emotional meta-information** that governs how the interaction actually unfolds, which is exactly what SSP wants to measure.",
           "extend": "Words can lie; body language leaks the truth.",
-          "tags": ["Nonverbal","Motivation"]
+          "tags": [
+            "Nonverbal",
+            "Motivation"
+          ]
         }
       ]
     },
@@ -61,44 +94,79 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.3"],
+          "sources": [
+            "RT20 P5.3"
+          ],
           "q": "You are an SSP expert. A company wants a **machine-learning mobile app** that classifies the **sentiment** ($\\in\\{$positive, negative, neutral$\\}$) of a **co-present one-to-one conversation**. **(1)** Which **sensors and SSP methods** would you use, and why? **(2)** How would you obtain the **ground truth** to train it?",
           "answer": "**(1) Sensors & methods.** A phone already carries the right sensors, so I exploit them and add wearables if allowed:\n- **Microphone (audio) — primary.** Extract **prosodic honest signals**, not the words: pitch (F0) mean/variability, energy/loudness, speaking rate, pauses, and **turn-taking dynamics** (interruptions, back-channels, floor-holding). Positive affect tends to show higher pitch variation and smoother turn-exchange; negative affect shows flatter or tenser prosody and more overlaps/silences. Optionally run speech-to-text and add **linguistic sentiment** as a second stream.\n- **Front camera (vision).** **Facial-expression** analysis (smiles, frowns, brow), head pose and **mutual gaze** — strong cues of valence.\n- **Accelerometer / wearable.** Body **activity and movement synchrony / mimicry** between the two partners — high mimicry correlates with rapport and positive affect.\nI **fuse** these modalities (feature- or decision-level) into a classifier (e.g. SVM / HMM / neural net) because each modality alone is noisy and they capture complementary honest signals (**activity, mimicry, influence**).\n**(2) Ground truth.** Sentiment is subjective, so it must be **labelled by humans**: (a) **self-report** by the two participants right after each segment (e.g. **experience sampling** / momentary prompts, or a post-hoc questionnaire rating positive/negative/neutral); and/or (b) **third-party human annotators** who watch/listen to the recordings and **code** each conversation, using **several annotators** and reporting **inter-annotator agreement** (e.g. Cohen's/Fleiss' $\\kappa$) to check reliability. Self-report gives the 'true' internal state but is biased/sparse; external coding scales better but only sees the observable behaviour — ideally combine both. This labelling step is the **hardest and most expensive** part of the pipeline.",
           "extend": "Mic (prosody + turns) first, then face + motion, fuse them; ground truth = self-report + human coding with κ.",
-          "tags": ["Scenario","Sensors","Ground truth","RT20"]
+          "tags": [
+            "Scenario",
+            "Sensors",
+            "Ground truth",
+            "RT20"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "For each honest signal — **activity, influence, mimicry, consistency** — name a **sensor/feature** that can measure it.",
           "answer": "- **Activity:** microphone **speaking energy / fraction of time talking**, or **accelerometer** body-motion energy — how involved / energetic the person is.\n- **Influence:** from **turn-taking timing** in audio — the extent to which one person's speaking rhythm **predicts/drives** the other's (who sets the conversational pace).\n- **Mimicry:** **synchrony of movement** (accelerometer) or of prosody/gesture between partners — unconscious copying, read from cross-correlation of the two motion/voice streams.\n- **Consistency:** **variance/steadiness** of a person's own signalling over time (e.g. stability of prosody or activity) — a steady, confident signaller vs an erratic one.",
           "extend": "Activity=energy, Influence=who drives the rhythm, Mimicry=cross-synchrony, Consistency=low self-variance.",
-          "tags": ["Honest signals","Features"]
+          "tags": [
+            "Honest signals",
+            "Features"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "**Sociometric badges** (Bluetooth/RFID/IR) are mainly used in SSP to measure which of the following?",
           "answer": "Badges sense **physical proximity and face-to-face encounters** — who is near/facing whom and for how long. They do **not** transcribe words, do fine facial analysis, or read internal emotion directly; those need microphones/cameras. Their value is a cheap, privacy-preserving **proximity/encounter graph**.",
           "options": [
-            {"text": "Who is physically near / facing whom, and for how long", "correct": true},
-            {"text": "The exact words each person is speaking", "correct": false},
-            {"text": "Fine-grained facial micro-expressions", "correct": false},
-            {"text": "The internal emotional valence of each person", "correct": false}
+            {
+              "text": "Who is physically near / facing whom, and for how long",
+              "correct": true
+            },
+            {
+              "text": "The exact words each person is speaking",
+              "correct": false
+            },
+            {
+              "text": "Fine-grained facial micro-expressions",
+              "correct": false
+            },
+            {
+              "text": "The internal emotional valence of each person",
+              "correct": false
+            }
           ],
           "extend": "Badges = proximity/encounter graph, not content.",
-          "tags": ["Proximity","Badges","MC"]
+          "tags": [
+            "Proximity",
+            "Badges",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Why does SSP usually **fuse several modalities** instead of relying on a single sensor?",
           "answer": "Because **each modality is noisy, incomplete and can fail** (bad lighting kills vision, cross-talk kills audio, badges give only coarse proximity), and because **different honest signals live in different channels** — prosody/turn-taking in audio, gaze/expression in vision, motion synchrony in accelerometers, encounters in proximity. **Multimodal fusion** (feature- or decision-level) makes the inference **more robust and complete**: modalities cover each other's blind spots and provide complementary evidence for the same social signal.",
           "extend": "One sensor = blind spots; fuse them for robustness + full signal coverage.",
-          "tags": ["Fusion","Multimodal"]
+          "tags": [
+            "Fusion",
+            "Multimodal"
+          ]
         }
       ]
     },
@@ -110,44 +178,77 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "What is an **F-formation**, and which two spatial quantities most directly detect one from sensor data?",
           "answer": "An **F-formation** is the spatial-orientational pattern people set up so that everyone has **equal, direct and exclusive access to a common interaction space** (the **o-space**) — the classic case being two people facing each other, or a circular huddle. It is the geometric signature of a **focused encounter**. The two most telling measurable quantities are the **interpersonal distance** $\\delta d(t)$ (members stay within a close, roughly constant range) and the **relative body orientation** $\\delta\\theta(t)$ (members are **mutually oriented**, $\\delta\\theta\\approx 0$, i.e. facing into the shared o-space). Sustained small $\\delta d$ **and** mutual orientation together ⇒ an F-formation.",
           "extend": "F-formation = shared o-space; detect it via close δd + facing δθ≈0.",
-          "tags": ["F-formation","Geometry"]
+          "tags": [
+            "F-formation",
+            "Geometry"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Explain the three interaction-geometry parameters $\\delta d(t)$, $\\delta\\theta(t)$ and $\\overline{\\delta d}(t)$, and why $\\overline{\\delta d}(t)$ is needed.",
           "answer": "- $\\delta d(t)$ — **interpersonal distance** between the two people at time $t$; small values indicate closeness/intimacy or a tight F-formation.\n- $\\delta\\theta(t)$ — **relative (upper-)body orientation**; the angular difference between how the two are facing. $\\delta\\theta(t)\\approx 0$ means they **face each other** (mutual orientation), the hallmark of real interaction.\n- $\\overline{\\delta d}(t)$ — **local crowdedness**, e.g. the **mean distance to the surrounding people**; it describes how **packed** the local area is.\n$\\overline{\\delta d}(t)$ is needed as a **control / normaliser**: in a dense crowd people are forced close together, so a small $\\delta d$ no longer proves intimacy. Only by interpreting $\\delta d$ **relative to** the local crowdedness $\\overline{\\delta d}$ can we tell 'close because they want to be' from 'close because the room is packed'.",
           "extend": "δd = how close, δθ = how much facing, mean-δd = how crowded (the control variable).",
-          "tags": ["Geometry","Parameters"]
+          "tags": [
+            "Geometry",
+            "Parameters"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Two people show a small interpersonal distance $\\delta d(t)$ but a relative orientation $\\delta\\theta(t)\\approx 180^\\circ$ that is stable over time. Best interpretation?",
           "answer": "Small distance but **back-to-back** orientation ($\\delta\\theta\\approx180^\\circ$) means they are close yet **not mutually oriented** — no shared o-space. This is the classic **co-presence without interaction** (e.g. strangers on adjacent back-to-back seats), not an F-formation. Facing ($\\delta\\theta\\approx0$) with small $\\delta d$ would indicate real interaction.",
           "options": [
-            {"text": "Mere co-presence, not a real interaction (no shared o-space)", "correct": true},
-            {"text": "A close-friend / partner F-formation", "correct": false},
-            {"text": "A dominance relationship", "correct": false},
-            {"text": "High mimicry / synchrony", "correct": false}
+            {
+              "text": "Mere co-presence, not a real interaction (no shared o-space)",
+              "correct": true
+            },
+            {
+              "text": "A close-friend / partner F-formation",
+              "correct": false
+            },
+            {
+              "text": "A dominance relationship",
+              "correct": false
+            },
+            {
+              "text": "High mimicry / synchrony",
+              "correct": false
+            }
           ],
           "extend": "Close + back-to-back (δθ≈180°) = co-present strangers, not an interaction.",
-          "tags": ["Geometry","Co-presence","MC"]
+          "tags": [
+            "Geometry",
+            "Co-presence",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Why can **interaction geometry** distinguish a genuinely interacting group from people who merely happen to be co-present?",
           "answer": "Because a **focused encounter imposes a stable, mutually oriented spatial structure** (an F-formation) that random co-presence does not. Interactors hold a **close, roughly constant** $\\delta d$ **and face each other** ($\\delta\\theta\\approx 0$) over a **sustained** period, maintaining a shared o-space; co-present non-interactors have arbitrary, drifting orientation and distance driven only by the environment. Reading $\\delta d$ and $\\delta\\theta$ **over time** (and controlling for crowdedness) therefore reveals the geometric fingerprint of real interaction.",
           "extend": "Interaction leaves a stable facing-close geometric fingerprint; co-presence doesn't.",
-          "tags": ["Geometry","Interaction"]
+          "tags": [
+            "Geometry",
+            "Interaction"
+          ]
         }
       ]
     },
@@ -159,35 +260,65 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P5.2"],
+          "sources": [
+            "SS20 P5.2"
+          ],
           "q": "The German Corona-Warn app warns you when Bluetooth shows you were **in proximity** to an infected person. But **real social interaction** carries a higher infection risk than **random co-presence** (e.g. two strangers sitting **back-to-back** on the subway). **Brainstorm ideas** to distinguish situations with **real interaction** from **purely random co-presence**.",
           "answer": "Bluetooth RSSI only estimates **distance**, so it cannot tell facing conversation from back-to-back seating. Add signals that are present in real interaction but absent in co-presence:\n\n- **Relative body orientation / F-formation.** Use phone **magnetometer/IMU (compass + accelerometer)** to estimate whether the two devices **face each other** ($\\delta\\theta\\approx0$) vs back-to-back ($\\delta\\theta\\approx180^\\circ$). Facing ⇒ likely interaction.\n- **Audio turn-taking (privacy-preserving).** Detect **conversation** from the microphone using only **speech activity / turn-taking features** (alternating voiced segments, back-channels) — never the words. Two people taking turns talking ⇒ real interaction; silence between neighbours ⇒ co-presence.\n- **Sustained vs fleeting proximity.** Weight by **duration and stability** of closeness: a stable close contact for many minutes is far more interaction-like than someone passing by or a transient lift ride.\n- **Behavioural synchrony / mimicry.** Correlate the two **accelerometer** streams — interacting people show **movement synchrony** (nodding, gesturing, laughing together); strangers do not.\n- **Control for crowdedness / context.** Use the **number of nearby devices** and location type: on a packed train, small distance is forced (co-presence), so require the extra interaction cues before flagging.\n- **Combine** these into a risk score: proximity **AND** facing **AND** sustained duration **AND** conversation/synchrony ⇒ high-risk real interaction; proximity alone ⇒ low-risk co-presence.\n\nCaveat: richer sensing (mic, orientation) raises **privacy** concerns, so features should be computed **on-device** and never transmit raw audio.",
           "extend": "Proximity ≠ interaction: add facing (IMU/compass), turn-taking audio, duration, motion synchrony; control for crowdedness; keep it on-device.",
-          "tags": ["Scenario","Corona app","Co-presence","SS20"]
+          "tags": [
+            "Scenario",
+            "Corona app",
+            "Co-presence",
+            "SS20"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Which single added cue most cheaply upgrades a **proximity-only** contact detector so it can separate a face-to-face chat from back-to-back subway seating?",
           "answer": "**Relative body orientation** (from the phone's compass/IMU) directly distinguishes **facing** ($\\delta\\theta\\approx0$, interaction) from **back-to-back** ($\\delta\\theta\\approx180^\\circ$, co-presence) — exactly the confound proximity alone cannot resolve. Louder Bluetooth just re-measures distance; GPS is too coarse indoors; battery level is irrelevant.",
           "options": [
-            {"text": "Relative body orientation from the compass / IMU", "correct": true},
-            {"text": "A stronger Bluetooth transmit power", "correct": false},
-            {"text": "GPS location accuracy", "correct": false},
-            {"text": "Battery-level readings of both phones", "correct": false}
+            {
+              "text": "Relative body orientation from the compass / IMU",
+              "correct": true
+            },
+            {
+              "text": "A stronger Bluetooth transmit power",
+              "correct": false
+            },
+            {
+              "text": "GPS location accuracy",
+              "correct": false
+            },
+            {
+              "text": "Battery-level readings of both phones",
+              "correct": false
+            }
           ],
           "extend": "Add orientation — facing vs back-to-back is the missing bit proximity can't see.",
-          "tags": ["Co-presence","Orientation","MC"]
+          "tags": [
+            "Co-presence",
+            "Orientation",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Give **one** strong indicator of genuine interaction beyond proximity, and **one** reason proximity alone is insufficient.",
           "answer": "**Indicator:** **conversational turn-taking** — alternating speech with back-channels detected from the microphone is very hard to produce without an actual interaction (equally valid: mutual facing / F-formation, or movement synchrony). **Why proximity fails:** proximity (Bluetooth RSSI) measures only **distance**, which is heavily **confounded by random co-presence** — strangers in a lift, a queue or back-to-back seats are close **without any interaction** — so distance alone cannot separate the two, especially in crowds where closeness is forced.",
           "extend": "Turn-taking/facing = interaction; distance alone is confounded by lifts, queues, crowds.",
-          "tags": ["Co-presence","Interaction"]
+          "tags": [
+            "Co-presence",
+            "Interaction"
+          ]
         }
       ]
     },
@@ -199,35 +330,63 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "List the main ways to obtain **ground truth** for an SSP task and explain why ground truth is so **difficult** to get.",
           "answer": "**Methods:** (1) **Self-report** — the person states their own state (relationship, sentiment, engagement); (2) **Questionnaires / surveys** administered before/after; (3) **Human annotation / coding** — trained annotators label the recordings, using **several coders** and reporting **inter-annotator agreement** ($\\kappa$); (4) **Experience sampling** — repeated in-the-moment prompts so labels track the actual timeline. **Why it's hard:** the target social states are **subjective and internal**, so there is often no objective 'true' label; **self-report is biased** (social desirability, poor recall) and **sparse/intrusive**; **external coders see only observable behaviour**, not the real internal state, and frequently **disagree** (low $\\kappa$); and collecting labelled real interaction is **labour-intensive, privacy-sensitive and expensive**. Ground-truth quality caps the whole system's accuracy.",
           "extend": "Self-report, surveys, human coding (with κ), experience sampling — all subjective, sparse, low-agreement.",
-          "tags": ["Ground truth","Annotation"]
+          "tags": [
+            "Ground truth",
+            "Annotation"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Why is **inter-annotator agreement** (e.g. Cohen's $\\kappa$) reported when humans code SSP ground truth?",
           "answer": "Social labels are subjective, so different coders can disagree. Reporting $\\kappa$ **quantifies how reliable / reproducible the labels are beyond chance agreement** — low $\\kappa$ warns that the 'ground truth' is itself shaky, which bounds any model trained on it. It is not about model accuracy, sensor calibration, or data volume.",
           "options": [
-            {"text": "To quantify how reliable/reproducible the human labels are (agreement beyond chance)", "correct": true},
-            {"text": "To measure the classifier's prediction accuracy", "correct": false},
-            {"text": "To calibrate the microphone and camera", "correct": false},
-            {"text": "To count how many samples were collected", "correct": false}
+            {
+              "text": "To quantify how reliable/reproducible the human labels are (agreement beyond chance)",
+              "correct": true
+            },
+            {
+              "text": "To measure the classifier's prediction accuracy",
+              "correct": false
+            },
+            {
+              "text": "To calibrate the microphone and camera",
+              "correct": false
+            },
+            {
+              "text": "To count how many samples were collected",
+              "correct": false
+            }
           ],
           "extend": "κ = are the human labels trustworthy? Low κ ⇒ shaky ground truth.",
-          "tags": ["Ground truth","Agreement","MC"]
+          "tags": [
+            "Ground truth",
+            "Agreement",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Contrast **self-report** and **third-party human coding** as ground-truth sources — one advantage of each.",
           "answer": "**Self-report** has the advantage of accessing the person's **true internal state** (only I know how I really felt / who this person is to me), which external observers cannot see — but it is **biased and sparse**. **Third-party coding** has the advantage of **scalability and consistency** (trained coders can label large amounts of data uniformly, with agreement measurable via $\\kappa$) — but it only captures **observable behaviour**, not the hidden internal state. They are complementary, so combining both is often best.",
           "extend": "Self-report = true inner state but biased; coders = scalable/consistent but only see behaviour.",
-          "tags": ["Ground truth","Self-report"]
+          "tags": [
+            "Ground truth",
+            "Self-report"
+          ]
         }
       ]
     },
@@ -239,44 +398,289 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P5.2"],
+          "sources": [
+            "ET21 P5.2"
+          ],
           "q": "At the **Vienna Opera Ball** you must derive an **unweighted social network** whose edges have types **'acquaintanceOrFriend'** and **'closeFriendOrPartner'**. A computer-vision colleague gives you, for each interacting pair, the interaction-geometry parameters: interpersonal distance $\\delta d(t)$, relative upper-body orientation $\\delta\\theta(t)$, and local crowdedness $\\overline{\\delta d}(t)$. Classify each pair's relation **WITHOUT machine learning** (no training data). How?",
           "answer": "With **no training data** I cannot learn a classifier, so I use a **rule/threshold-based scheme grounded in proxemics** (Hall's distance zones). First, the CV colleague's parameters already tell me **which pairs interact at all** (an edge exists if they hold a sustained F-formation: small $\\delta d$ **and** mutual orientation $\\delta\\theta\\approx0$ over time) — those become the **edges** of the unweighted graph.\n\nTo assign the **edge type**, exploit that **closer relationships stand closer and face each other more**:\n1. **Control for crowdedness.** Normalise each pair's distance by the **local crowdedness**, e.g. use $\\delta d(t)-\\overline{\\delta d}(t)$ or $\\delta d(t)/\\overline{\\delta d}(t)$, so that being close merely because the ballroom is packed is not mistaken for intimacy. Also aggregate over time (means over $t$).\n2. **Apply proxemics thresholds on the normalised distance.** A pair whose typical distance falls in the **intimate zone** (clearly below what crowding forces) **and** who hold **sustained mutual orientation** ($\\delta\\theta\\approx0$ for a long, stable period) is labelled **'closeFriendOrPartner'**. A pair interacting at a larger, **personal/social distance** with **less sustained** facing is labelled **'acquaintanceOrFriend'**.\n3. Output the **unweighted** graph: an edge for every interacting pair, tagged with the class chosen by these fixed thresholds.\n\nSo the rule is: **smaller crowd-corrected $\\delta d$ + more sustained mutual orientation ⇒ closeFriendOrPartner; otherwise acquaintanceOrFriend** — pure proxemics rules, no learning required.",
           "extend": "No data ⇒ proxemics thresholds: crowd-correct δd, then intimate-distance + sustained facing = closeFriend/partner, else acquaintance/friend.",
-          "tags": ["Scenario","Proxemics","Rule-based","ET21"]
+          "tags": [
+            "Scenario",
+            "Proxemics",
+            "Rule-based",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Why is it essential to **control for local crowdedness** $\\overline{\\delta d}(t)$ before reading intimacy from interpersonal distance?",
           "answer": "Because **crowding forces people close together regardless of their relationship**. In a packed ballroom even strangers stand at intimate distance, so a raw small $\\delta d$ no longer implies closeness. By **normalising** $\\delta d$ against the local crowdedness $\\overline{\\delta d}$ (e.g. $\\delta d-\\overline{\\delta d}$), we ask whether a pair is closer **than the environment forces them to be** — only that residual closeness is a genuine sign of intimacy. Without this control, dense areas would produce many false 'close friend/partner' labels.",
           "extend": "In a crowd everyone is close; normalise δd by crowdedness to find real intimacy.",
-          "tags": ["Proxemics","Crowdedness"]
+          "tags": [
+            "Proxemics",
+            "Crowdedness"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "With **no training data**, which approach lets you classify relationship type from interaction geometry?",
           "answer": "No labels ⇒ **supervised ML is impossible**, so you use **fixed, proxemics-based rules / thresholds** on the geometry parameters (crowd-corrected distance + sustained mutual orientation). Training an SVM or neural net needs labelled data; unsupervised clustering could group pairs but cannot **name** the classes without external knowledge — the rule-based proxemics scheme directly assigns the required labels.",
           "options": [
-            {"text": "Rule/threshold-based classification grounded in proxemics", "correct": true},
-            {"text": "Train a supervised SVM on the geometry features", "correct": false},
-            {"text": "Train a deep neural network end-to-end", "correct": false},
-            {"text": "Fit a supervised logistic regression on labelled pairs", "correct": false}
+            {
+              "text": "Rule/threshold-based classification grounded in proxemics",
+              "correct": true
+            },
+            {
+              "text": "Train a supervised SVM on the geometry features",
+              "correct": false
+            },
+            {
+              "text": "Train a deep neural network end-to-end",
+              "correct": false
+            },
+            {
+              "text": "Fit a supervised logistic regression on labelled pairs",
+              "correct": false
+            }
           ],
           "extend": "No labels ⇒ hand-set proxemics thresholds, not supervised learning.",
-          "tags": ["Rule-based","Proxemics","MC"]
+          "tags": [
+            "Rule-based",
+            "Proxemics",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["SSP"],
+          "sources": [
+            "SSP"
+          ],
           "q": "Which measurable differences distinguish a **'closeFriendOrPartner'** pair from an **'acquaintanceOrFriend'** pair in interaction geometry?",
           "answer": "A **closeFriendOrPartner** pair shows a **smaller, crowd-corrected interpersonal distance** (down in the **intimate** proxemic zone) and **more sustained mutual orientation** — they face each other ($\\delta\\theta\\approx0$) stably and for longer, often with higher movement synchrony. An **acquaintanceOrFriend** pair interacts at a **larger personal/social distance** with **less sustained** facing. All comparisons are made **after normalising for local crowdedness** so the distinction reflects relationship, not room density.",
           "extend": "Partners: intimate crowd-corrected δd + long stable facing; acquaintances: larger distance, briefer facing.",
-          "tags": ["Proxemics","Relationship"]
+          "tags": [
+            "Proxemics",
+            "Relationship"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "These are the verbatim 'Possible Exam Questions' listed on the closing slides (59–60) of the Social Signal Processing deck. Per the fact sheet, roughly 30–40% of the exam is drawn directly from this slide pool, so treating each one as a likely exam item is the highest-yield way to revise.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Define \"Social Intelligence\" for IT systems! (1 sentence) Which parts of your definition apply to Multi-Agent Systems and which to Social Signal Processing?",
+          "answer": "**Social intelligence (IT systems):** the ability to *express and recognize* social signals / social behaviors from other **human and IT-agent** individuals in order to \"function\" in a society with them, in view of (pareto-)optimizing one's **own** and the **other agent's / fellow human's** utility function (survival, reproduction, …) via cooperation.\n\n- The part concerning **expressing/recognizing signals toward and optimizing the utility of *other IT-agent* individuals** maps to **Multi-Agent Systems / Distributed AI**.\n- The part concerning **recognizing signals from and optimizing the utility of *fellow human* individuals** maps to **Social Signal Processing (for useful services)**.",
+          "extend": "Contrast with the human-only definition: for humans the definition speaks only of *human* individuals; the IT-system version simply extends \"human\" to \"human and IT-agent\".",
+          "tags": [
+            "social intelligence",
+            "definition",
+            "multi-agent systems",
+            "SSP"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Characterize Reality Mining! (1 sentence) What is the relation between Reality Mining and Social Signal Processing? (1 sentence)",
+          "answer": "**Reality Mining** (field defined by Alex Pentland, MIT) is the analysis of *all available traces of human behavior* (social and non-social) to derive **models** for that behavior — yielding scientific knowledge and applications (e.g. prediction) — with special focus on \"non-virtual\", \"direct\", \"physical\" behaviors recordable via **mobile sensors** (calling patterns, location, acceleration, …).\n\n**Relation:** Reality Mining *may use* SSP techniques (SSP is one of the toolsets it draws on), but Reality Mining is broader and also covers non-social behavior.",
+          "extend": "Large networks from long-term social relations and communication *content* analysis are not excluded but are not the main focus of Reality Mining.",
+          "tags": [
+            "reality mining",
+            "Pentland",
+            "mobile sensors",
+            "SSP"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Name 3 examples for social signals / social behavior and name 3 examples for behavioral cues.",
+          "answer": "**Social signals / social behavior** (expressing attitude toward elements of a social setting):\n\n1. Mirroring (if mutual attraction)\n2. Aggressive turn-taking behavior\n3. Expression of disapproval (e.g. via disapproving looks) — or expression of sympathy / empathy\n\n**Behavioral cues:**\n\n1. Facial expressions\n2. Body posture / interaction geometry\n3. Gestures — (also: expressives such as laughter; emotions reflected in speech prosody)",
+          "tags": [
+            "social signals",
+            "behavioral cues",
+            "examples"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Define behavioral cue! (1 sentence) What is the relation between social signals and behavioral cues? (1 sentence)",
+          "answer": "**(Non-verbal) behavioral cue:** \"composed of\" / manifested via a (series of / parallel / overlapping / single …) **time-series of perceivable or measurable, non-verbal physiological activity** (neglecting the content of communication).\n\n**Relation:** a **(non-verbal) social signal** (conscious or unconscious) is \"composed of\" / manifested via one or more **behavioral cues** — i.e. multiple behavioral cues combine to produce a social signal.",
+          "extend": "The hierarchy is: behavioral cues → social signals → social behavior. Temporally, cues and signals last microseconds to seconds, whereas social behavior lasts minutes to hours or longer.",
+          "tags": [
+            "behavioral cue",
+            "definition",
+            "social signals",
+            "hierarchy"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "What is prosody? (1 sentence)",
+          "answer": "**Prosody** is the *voice quality* aspect of vocal behavior — e.g. **pitch, tempo, and energy** (also rhythm, intonation, stress) — which conveys social-signal information such as emotions (anger/fear → energy peaks), dominance or extroversion (via pitch), and structure/emphasis (via pitch accents and energy changes).",
+          "extend": "In feature terms: pitch = first fundamental frequency (1st maximum in the Fourier transform of e.g. 30 ms frames); tempo = vowels/sec; energy $E=\\sum_i s(t_i)^2$.",
+          "tags": [
+            "prosody",
+            "vocal behavior",
+            "voice quality"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "For SSP: What is the advantage of unconscious social signals vs. conscious social signals? (1 sentence)",
+          "answer": "**Unconscious** signals (e.g. unconscious gestures/posture, adaptators such as hair-twisting or folding arms) are **\"honest\" signals**: because they are not deliberately controlled, they allow one to deduce the \"actual\" / \"true\" internal state or social attitude of a person, whereas consciously produced signals can be faked or managed.",
+          "extend": "Posture is considered among the *most reliable* cues about actual social attitude for exactly this reason.",
+          "tags": [
+            "unconscious signals",
+            "honest signals",
+            "posture",
+            "SSP"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Facial expressions: What are Action Units (AUs)? (1 sentence)",
+          "answer": "Within the **Facial Action Coding System (FACS)**, **Action Units (AUs)** are the *smallest discernable movements of a distinct muscle in a face* that may take part in facial expressions and facial actions and that may be **algorithmically detected**, e.g. for detecting and classifying facial expressions and actions.",
+          "extend": "FACS distinguishes 9 AUs in the upper face, 18 in the lower face, 11 for head position, and 14 additional descriptors. An AU is detected as the smallest discernable temporal sequence of geometry/appearance features (modeled e.g. via Dynamic Bayesian Networks).",
+          "tags": [
+            "action units",
+            "FACS",
+            "facial expressions"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Name the 6 basic emotions (after Ekman)!",
+          "answer": "The 6 basic emotions (Ekman) are:\n\n1. **Fear**\n2. **Sadness**\n3. **Happiness**\n4. **Anger**\n5. **Disgust**\n6. **Surprise**",
+          "extend": "The deck presents these as a basic emotion *encoding system* (a system to describe the basic message), alongside Plutchik's Wheel of Emotion.",
+          "tags": [
+            "Ekman",
+            "basic emotions",
+            "emotion encoding"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.59"
+          ],
+          "q": "Vocal Behavior: What are Linguistic Vocalizations and Non-Linguistic Vocalizations? (each: 1 sentence + 1 example) What is Backchanneling? (1 sentence)",
+          "answer": "**Linguistic vocalizations (segregates):** \"non-words\" — vocal sounds that function within the speech stream. *Example:* \"ah\", \"äh\", \"umh\" (e.g. a prolonged \"ääähm\" signaling embarrassment / feeling uncomfortable).\n\n**Non-linguistic vocalizations:** other, non-word verbal sounds used as social signals. *Example:* laughter, crying or groaning (used to express boredom, sexual interest, anxiety, etc.).\n\n**Backchanneling:** brief vocalizations produced by the listener (e.g. linguistic vocalizations) to signal **attention, agreement, wonder, etc.** to the speaker without taking the turn.",
+          "tags": [
+            "linguistic vocalizations",
+            "non-linguistic vocalizations",
+            "backchanneling",
+            "vocal behavior"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Social Signal Processing p.60"
+          ],
+          "q": "Vocal behavior: Name and explain in 1 short sentence each three classes of silence!",
+          "answer": "1. **Hesitation silence** — silence arising e.g. while explaining difficult concepts (buying thinking time).\n2. **Psycholinguistic silence** — silence caused by (language) en-/de-coding difficulties (processing/formulating language).\n3. **Interactive silence** — silence used socially, e.g. to express respect or doubt, to ignore persons, or to attract attention to other forms of communication (e.g. gazes).",
+          "tags": [
+            "silence",
+            "vocal behavior",
+            "hesitation",
+            "psycholinguistic",
+            "interactive"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Social Signal Processing p.60"
+          ],
+          "q": "Name and explain in 1 sentence each 3 steps / sub-problems of Speaker Diarization!",
+          "answer": "Speaker diarization / segmentation answers **\"who talks when?\"** on multi-party audio, typically in 3 steps:\n\n1. **Segmentation into speech / non-speech** — generate features (digital signal preprocessing, MEL-cepstrum coefficients, zero-crossing rates, energy, …) and use trained binary classifier(s) to separate speech from non-speech.\n2. **Detection of speaker transitions** — split the speech into short segments (e.g. 2–3 s) and decide with statistical methods whether two segments belong to the same speaker (e.g. model each with a Gaussian and use symmetric KL-divergence) or whether an interval contains one or two speakers (e.g. likelihood-ratio tests).\n3. **Clustering of speaker segments** (+ classification of speaker) — group segments of the same speaker, e.g. via hierarchical bottom-up clustering: merge segments with the most similar models (Gaussians) and cut the dendrogram at maximum total likelihood.",
+          "extend": "Many real systems merge or split these steps or use other ML techniques (e.g. DBN approaches) — the deck calls it \"difficult business\".",
+          "tags": [
+            "speaker diarization",
+            "audio",
+            "segmentation",
+            "clustering"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Social Signal Processing p.60"
+          ],
+          "q": "Coarsely define optical flow and derive the optical flow equation!",
+          "answer": "**Optical flow** is the *motion pattern of picture elements (e.g. pixels)*, represented by a vector field of velocity $V(x,y,t)$ of the image intensity.\n\n**Derivation.** Assume **brightness constancy**: a moving image point keeps its intensity, so after a small step $(dx,dy,dt)$\n\n$$I(x+dx,\\;y+dy,\\;t+dt) = I(x,y,t).$$\n\nTaylor-expand the left-hand side around $(x,y,t)$:\n\n$$I(x+dx, y+dy, t+dt) = I(x,y,t) + \\frac{\\partial I}{\\partial x}\\,dx + \\frac{\\partial I}{\\partial y}\\,dy + \\frac{\\partial I}{\\partial t}\\,dt + O(d^2).$$\n\nSubtracting $I(x,y,t)$ and neglecting the higher-order term $O(d^2)$ gives\n\n$$\\frac{\\partial I}{\\partial x}\\,dx + \\frac{\\partial I}{\\partial y}\\,dy + \\frac{\\partial I}{\\partial t}\\,dt = 0.$$\n\nDividing by $dt$ and setting the velocity components $V_x = \\dfrac{dx}{dt}$, $V_y = \\dfrac{dy}{dt}$ yields the **optical flow equation**\n\n$$\\frac{\\partial I}{\\partial x}V_x + \\frac{\\partial I}{\\partial y}V_y + \\frac{\\partial I}{\\partial t} = 0.$$",
+          "extend": "This single scalar equation has two unknowns $(V_x,V_y)$ — the aperture problem — so numeric methods with additional constraints are used to compute solutions. In SSP it underlies basic integrative AU-detection methods on detected faces.",
+          "tags": [
+            "optical flow",
+            "derivation",
+            "KaTeX",
+            "computer vision",
+            "face"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Social Signal Processing p.60"
+          ],
+          "q": "What is the role of context in Social Signal Processing?",
+          "answer": "Context is essential because the **same behavioral cue can have a different meaning in a different outer context** — so interpreting cues correctly (mapping behavioral streams to social signals and behaviors) requires **context understanding**. Two aspects the deck highlights:\n\n- **Temporal dynamics** of behavioral cues / social signals (e.g. relative person–person timing, person–environment timing).\n- **Multi-modal combination / fusion** of social signals (e.g. combining audio with interaction geometry).",
+          "extend": "In the general SSP processing chain, \"Context Understanding\" feeds into \"Social Signals Understanding\" precisely so that cues are disambiguated by their context.",
+          "tags": [
+            "context",
+            "SSP",
+            "temporal dynamics",
+            "multi-modal fusion"
+          ]
         }
       ]
     }

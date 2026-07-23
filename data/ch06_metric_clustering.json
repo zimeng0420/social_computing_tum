@@ -12,35 +12,63 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "State the k-means objective function and describe the two alternating steps of the algorithm.",
           "answer": "k-means minimises the **within-cluster sum of squared distances**\n$$J = \\sum_{n=1}^{N}\\sum_{k=1}^{K} r_{nk}\\,\\lVert x_n - \\mu_k \\rVert^2,$$\nwhere $r_{nk}\\in\\{0,1\\}$ is the crisp assignment ($r_{nk}=1$ iff point $n$ is in cluster $k$) and $\\mu_k$ is the mean of cluster $k$.\n**Step 1 (assignment):** fix the means, assign each point to the nearest mean, i.e. set $r_{nk}=1$ for $k=\\arg\\min_j \\lVert x_n-\\mu_j\\rVert^2$.\n**Step 2 (update):** fix the assignments, recompute each mean as the average of its points, $\\mu_k = \\frac{\\sum_n r_{nk} x_n}{\\sum_n r_{nk}}$.\nRepeat until assignments stop changing; $J$ decreases (or stays equal) at every step, so it converges to a **local** optimum.",
           "extend": "Assign-to-nearest, then average — coordinate descent on $J$.",
-          "tags": ["k-means", "Objective", "Hard assignment"]
+          "tags": [
+            "k-means",
+            "Objective",
+            "Hard assignment"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Name three important limitations of k-means and why each matters for social-computing data.",
           "answer": "1) **Hard assignment loses uncertainty** — a user on the boundary between two communities is forced into one, throwing away the information that they half-belong to both. 2) **Assumes spherical, equal-variance clusters** (it only uses Euclidean distance to a mean), so elongated or differently-sized communities are split badly. 3) **Converges only to a local optimum** and is sensitive to initialisation and to $K$, which must be fixed in advance. (Also: sensitive to outliers, since squared distance is unbounded.) GMMs address (1) and (2) by giving soft, covariance-shaped clusters.",
           "extend": "Spherical, hard, local-optimum — three weaknesses GMM softens.",
-          "tags": ["k-means", "Limitations"]
+          "tags": [
+            "k-means",
+            "Limitations"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Which statement about the standard k-means algorithm is correct?",
           "answer": "k-means performs coordinate descent on $J$: each assignment and update step can only decrease or leave the objective unchanged, guaranteeing convergence — but only to a **local** optimum, not necessarily the global one. It uses crisp assignments, so a point never belongs to two clusters, and $K$ is an input, not something k-means discovers.",
           "options": [
-            {"text": "It monotonically decreases the within-cluster sum of squares and converges to a local optimum.", "correct": true},
-            {"text": "It is guaranteed to find the global minimum of the objective for any initialisation.", "correct": false},
-            {"text": "It assigns each point a probability of membership in every cluster.", "correct": false},
-            {"text": "It automatically determines the optimal number of clusters $K$.", "correct": false}
+            {
+              "text": "It monotonically decreases the within-cluster sum of squares and converges to a local optimum.",
+              "correct": true
+            },
+            {
+              "text": "It is guaranteed to find the global minimum of the objective for any initialisation.",
+              "correct": false
+            },
+            {
+              "text": "It assigns each point a probability of membership in every cluster.",
+              "correct": false
+            },
+            {
+              "text": "It automatically determines the optimal number of clusters $K$.",
+              "correct": false
+            }
           ],
           "extend": "Monotone decrease ⇒ convergence, but only local.",
-          "tags": ["k-means", "Convergence"]
+          "tags": [
+            "k-means",
+            "Convergence"
+          ]
         }
       ]
     },
@@ -52,35 +80,65 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P4.2"],
+          "sources": [
+            "RT20 P4.2"
+          ],
           "q": "Give **one** social-computing application where a **crisp** cluster assignment ($r_{nk}\\in\\{0,1\\}$) is appropriate, and **one** where a **fuzzy / probabilistic** assignment ($r_{nk}\\in[0,1]$) is appropriate. Justify each briefly.",
           "answer": "**Crisp is appropriate:** routing/moderation decisions that need a single definite label — e.g. assigning each incoming support ticket or post to exactly one topic queue, or a hard spam/not-spam gate. The downstream action can only send the item to one place, so a $\\{0,1\\}$ decision is required.\n**Fuzzy is appropriate:** modelling **overlapping community membership** or graded interests — e.g. a user who is genuinely part of both the 'gaming' and 'music' communities, or content-recommendation where a user's taste is a mixture. Here $r_{nk}\\in[0,1]$ captures that people belong to several groups at once, and the degrees are directly useful (blending recommendations, ranking).\n**Key point:** crisp when a single output action needs one label; fuzzy when membership is inherently graded/uncertain and the degrees carry information.",
           "extend": "One-label action ⇒ crisp; overlapping/graded membership ⇒ fuzzy.",
-          "tags": ["Crisp", "Fuzzy", "Application", "RT20"]
+          "tags": [
+            "Crisp",
+            "Fuzzy",
+            "Application",
+            "RT20"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Contrast crisp and fuzzy assignment formally. What constraint do both share, and what changes?",
           "answer": "Both satisfy the **partition-of-unity** constraint $\\sum_{k=1}^{K} r_{nk}=1$ and $r_{nk}\\ge 0$: each point's memberships sum to one. What changes is the **allowed range**: crisp restricts $r_{nk}\\in\\{0,1\\}$ (exactly one cluster gets weight 1, all others 0), whereas fuzzy/probabilistic relaxes this to $r_{nk}\\in[0,1]$ (weight can be split across clusters). In a GMM the responsibilities $\\gamma(z_{nk})$ are exactly such fuzzy assignments, interpreted as posterior membership probabilities.",
           "extend": "Same sum-to-1; crisp is the $\\{0,1\\}$ corner, fuzzy the whole simplex.",
-          "tags": ["Crisp", "Fuzzy", "Constraint"]
+          "tags": [
+            "Crisp",
+            "Fuzzy",
+            "Constraint"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "A recommender must model that a user simultaneously belongs to several taste communities in different degrees. Which assignment scheme fits, and why?",
           "answer": "Fuzzy/probabilistic assignment allows $r_{nk}\\in[0,1]$ with $\\sum_k r_{nk}=1$, so a single user carries partial membership in several communities at once — exactly what 'belongs in different degrees' means. Crisp would force one community and discard the graded information the recommender needs.",
           "options": [
-            {"text": "Fuzzy/probabilistic ($r_{nk}\\in[0,1]$), because graded partial membership across several communities can be represented.", "correct": true},
-            {"text": "Crisp ($r_{nk}\\in\\{0,1\\}$), because every user must have one unique label.", "correct": false},
-            {"text": "Either scheme, since both represent partial membership identically.", "correct": false},
-            {"text": "Neither; clustering cannot express community membership.", "correct": false}
+            {
+              "text": "Fuzzy/probabilistic ($r_{nk}\\in[0,1]$), because graded partial membership across several communities can be represented.",
+              "correct": true
+            },
+            {
+              "text": "Crisp ($r_{nk}\\in\\{0,1\\}$), because every user must have one unique label.",
+              "correct": false
+            },
+            {
+              "text": "Either scheme, since both represent partial membership identically.",
+              "correct": false
+            },
+            {
+              "text": "Neither; clustering cannot express community membership.",
+              "correct": false
+            }
           ],
           "extend": "Graded overlap ⇒ fuzzy.",
-          "tags": ["Fuzzy", "Recommender"]
+          "tags": [
+            "Fuzzy",
+            "Recommender"
+          ]
         }
       ]
     },
@@ -92,35 +150,64 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Write the GMM density and explain the meaning of every symbol, including the latent variable.",
           "answer": "$$p(x)=\\sum_{k=1}^{K} \\pi_k\\,\\mathcal{N}(x\\mid\\mu_k,\\Sigma_k).$$\n- $K$: number of mixture components (clusters).\n- $\\pi_k$: **mixing coefficient**, the prior probability of component $k$; $\\pi_k\\ge 0$ and $\\sum_k\\pi_k=1$.\n- $\\mathcal{N}(x\\mid\\mu_k,\\Sigma_k)$: the $k$-th Gaussian with mean $\\mu_k$ (cluster centre) and covariance $\\Sigma_k$ (cluster shape/orientation).\n- **Latent variable** $z=(z_1,\\dots,z_K)$: a one-hot indicator with $z_k\\in\\{0,1\\}$, $\\sum_k z_k=1$, saying which component generated the point. Here $p(z_k=1)=\\pi_k$, and given $z_k=1$ the point is drawn from $\\mathcal{N}(x\\mid\\mu_k,\\Sigma_k)$. Marginalising over $z$ recovers $p(x)$ above.",
           "extend": "Pick a component with prob $\\pi_k$, then draw from its Gaussian.",
-          "tags": ["GMM", "Density", "Latent variable"]
+          "tags": [
+            "GMM",
+            "Density",
+            "Latent variable"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Why is a GMM more expressive than k-means? Give two concrete reasons.",
           "answer": "1) **Soft assignment:** GMM outputs posterior membership probabilities (responsibilities $\\gamma(z_{nk})\\in[0,1]$) instead of a hard $\\{0,1\\}$ label, capturing boundary uncertainty. 2) **Covariance-shaped clusters:** each component has its own $\\Sigma_k$, so GMM fits elongated, rotated, differently-sized clusters, whereas k-means only measures Euclidean distance to a mean and therefore implicitly assumes equal-size spherical clusters. In fact, k-means is the limiting case of a GMM with equal weights and $\\Sigma_k=\\varepsilon I,\\ \\varepsilon\\to 0$.",
           "extend": "GMM = k-means + soft weights + per-cluster covariance.",
-          "tags": ["GMM", "k-means", "Expressiveness"]
+          "tags": [
+            "GMM",
+            "k-means",
+            "Expressiveness"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "What must hold for the mixing coefficients $\\pi_k$ in a Gaussian Mixture Model?",
           "answer": "The $\\pi_k$ are prior probabilities of the components, so they must be non-negative and sum to one: $\\pi_k\\ge 0,\\ \\sum_k\\pi_k=1$. They are generally not equal, and they are not required to match the covariances in any way.",
           "options": [
-            {"text": "$\\pi_k \\ge 0$ for all $k$ and $\\sum_{k}\\pi_k = 1$.", "correct": true},
-            {"text": "$\\pi_k = 1/K$ for every component.", "correct": false},
-            {"text": "$\\sum_k \\pi_k = K$.", "correct": false},
-            {"text": "$\\pi_k = \\det(\\Sigma_k)$.", "correct": false}
+            {
+              "text": "$\\pi_k \\ge 0$ for all $k$ and $\\sum_{k}\\pi_k = 1$.",
+              "correct": true
+            },
+            {
+              "text": "$\\pi_k = 1/K$ for every component.",
+              "correct": false
+            },
+            {
+              "text": "$\\sum_k \\pi_k = K$.",
+              "correct": false
+            },
+            {
+              "text": "$\\pi_k = \\det(\\Sigma_k)$.",
+              "correct": false
+            }
           ],
           "extend": "Mixing weights are a prior ⇒ non-negative, sum to 1.",
-          "tags": ["GMM", "Mixing coefficients"]
+          "tags": [
+            "GMM",
+            "Mixing coefficients"
+          ]
         }
       ]
     },
@@ -132,44 +219,82 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P4.3", "SS20 P4.2"],
+          "sources": [
+            "RT20 P4.3",
+            "SS20 P4.2"
+          ],
           "q": "For the GMM responsibility $\\gamma(z_{nk})=p(z_k=1\\mid x_n)$: (1) what values can the latent $z_{nk}$ take? (2) Why are we allowed to do the normalisation (Bayes) step? (3) How could we measure the true values $z_{nk}$? (4) Explain why $p(x_n\\mid z_k=1)=\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$.",
           "answer": "**(1) Values of $z_{nk}$:** $z_{nk}\\in\\{0,1\\}$, and the vector $z_n$ is one-hot ($\\sum_k z_{nk}=1$): each point is generated by exactly one component, $z_{nk}=1$ meaning 'point $n$ came from component $k$'.\n**(2) Why the normalisation is allowed:** it is just **Bayes' rule**. $p(z_k=1\\mid x_n)=\\frac{p(x_n\\mid z_k=1)\\,p(z_k=1)}{p(x_n)}$ with prior $p(z_k=1)=\\pi_k$ and evidence $p(x_n)=\\sum_j \\pi_j\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)$. The denominator is the sum over the mutually exclusive, exhaustive values of $z$ (law of total probability), so dividing by it is legitimate and makes $\\sum_k\\gamma(z_{nk})=1$.\n**(3) Measuring the true $z_{nk}$:** the $z_{nk}$ are **latent / hidden** — never directly observed. We could only know them if the generating component were labelled, i.e. if we had ground-truth cluster labels for the points; otherwise we can only infer them probabilistically as $\\gamma(z_{nk})$.\n**(4) Why $p(x_n\\mid z_k=1)=\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$:** by the generative definition of the GMM, once we condition on 'the point came from component $k$' ($z_k=1$), the data is drawn from that component's Gaussian — that is precisely how the model is constructed, so the class-conditional density is the $k$-th Gaussian.",
           "extend": "Bayes: posterior ∝ prior $\\pi_k$ × Gaussian likelihood; $z$ is hidden.",
-          "tags": ["Responsibilities", "Bayes", "Latent variable", "RT20", "SS20"]
+          "tags": [
+            "Responsibilities",
+            "Bayes",
+            "Latent variable",
+            "RT20",
+            "SS20"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P4.2"],
+          "sources": [
+            "SS20 P4.2"
+          ],
           "q": "Explain the **intuitive meaning** of the responsibility $\\gamma(z_{nk})$.",
           "answer": "$\\gamma(z_{nk})$ is the **posterior probability that component $k$ is responsible for having generated point $x_n$** — how much cluster $k$ 'claims' or 'owns' that point after seeing where it lies. It is the point's **soft (fuzzy) membership** in cluster $k$: values near 1 mean the point almost certainly belongs to $k$, values near 0 mean it almost certainly does not, and intermediate values mean the point sits between clusters and is shared. For each point the responsibilities over all clusters sum to 1, so they split one unit of 'membership' among the components in proportion to prior weight × how well that component's Gaussian explains the point.",
           "extend": "How strongly cluster $k$ 'owns' point $n$ — soft membership summing to 1.",
-          "tags": ["Responsibilities", "Intuition", "SS20"]
+          "tags": [
+            "Responsibilities",
+            "Intuition",
+            "SS20"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Derive $\\gamma(z_{nk})$ from Bayes' rule, defining the prior, likelihood and evidence.",
           "answer": "Start from the joint model $p(x_n,z_k=1)=p(z_k=1)\\,p(x_n\\mid z_k=1)$. The **prior** is $p(z_k=1)=\\pi_k$ and the **class-conditional likelihood** is $p(x_n\\mid z_k=1)=\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$. The **evidence** (marginal) is $p(x_n)=\\sum_{j=1}^{K}\\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)$ by the law of total probability over the one-hot latent $z$. Bayes' rule then gives\n$$\\gamma(z_{nk})=p(z_k=1\\mid x_n)=\\frac{\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)}.$$\nThe denominator normalises the responsibilities so that $\\sum_k\\gamma(z_{nk})=1$ and $\\gamma(z_{nk})\\in[0,1]$.",
           "extend": "posterior = (π · Gaussian) / Σ(π · Gaussian).",
-          "tags": ["Responsibilities", "Derivation", "Bayes"]
+          "tags": [
+            "Responsibilities",
+            "Derivation",
+            "Bayes"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Which quantity does the denominator $\\sum_j \\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)$ in the responsibility formula represent?",
           "answer": "The denominator is the **evidence** $p(x_n)$ — the marginal likelihood of the data point, obtained by summing the joint probability over all values of the latent variable (law of total probability). Dividing by it turns the numerator (a joint probability) into a proper posterior that sums to 1 over $k$.",
           "options": [
-            {"text": "The marginal likelihood (evidence) $p(x_n)$, i.e. the GMM density evaluated at $x_n$.", "correct": true},
-            {"text": "The prior probability of component $k$.", "correct": false},
-            {"text": "The determinant of the covariance $\\Sigma_k$.", "correct": false},
-            {"text": "The Euclidean distance from $x_n$ to the nearest mean.", "correct": false}
+            {
+              "text": "The marginal likelihood (evidence) $p(x_n)$, i.e. the GMM density evaluated at $x_n$.",
+              "correct": true
+            },
+            {
+              "text": "The prior probability of component $k$.",
+              "correct": false
+            },
+            {
+              "text": "The determinant of the covariance $\\Sigma_k$.",
+              "correct": false
+            },
+            {
+              "text": "The Euclidean distance from $x_n$ to the nearest mean.",
+              "correct": false
+            }
           ],
           "extend": "Denominator = $p(x_n)$ = the mixture density itself.",
-          "tags": ["Responsibilities", "Evidence"]
+          "tags": [
+            "Responsibilities",
+            "Evidence"
+          ]
         }
       ]
     },
@@ -181,44 +306,80 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P4.3"],
+          "sources": [
+            "ET21 P4.3"
+          ],
           "q": "Interpret the GMM ML solutions $\\mu_k^*$ and $\\Sigma_k^*$ **intuitively**, and explain why they make intuitive sense compared with the single-Gaussian case.",
           "answer": "The GMM estimates are **responsibility-weighted** versions of the single-Gaussian estimates. Writing $N_k=\\sum_n \\gamma(z_{nk})$ (the effective number of points assigned to cluster $k$):\n$$\\mu_k^*=\\frac{1}{N_k}\\sum_n \\gamma(z_{nk})\\,x_n,\\qquad \\Sigma_k^*=\\frac{1}{N_k}\\sum_n \\gamma(z_{nk})\\,(x_n-\\mu_k^*)(x_n-\\mu_k^*)^\\top .$$\n**Intuition:** for a *single* Gaussian, $\\mu^*$ is just the average of the points and $\\Sigma^*$ their empirical covariance — every point counts equally (weight 1). For the GMM, each point contributes to cluster $k$ **only in proportion to how much that cluster is responsible for it**, $\\gamma(z_{nk})$. So $\\mu_k^*$ is the *soft-weighted* centre of the points the cluster owns, and $\\Sigma_k^*$ their *soft-weighted* spread. This is exactly the single-Gaussian MLE applied to a fractional data set where point $n$ appears with weight $\\gamma(z_{nk})$ — the natural generalisation from 'all points' to 'the points this cluster explains'. Similarly $\\pi_k^*=N_k/N$, the average responsibility, i.e. the effective fraction of data owned by cluster $k$.",
           "extend": "Same mean/covariance formulas, but each point weighted by $\\gamma(z_{nk})$.",
-          "tags": ["MLE", "Responsibility-weighted", "Intuition", "ET21"]
+          "tags": [
+            "MLE",
+            "Responsibility-weighted",
+            "Intuition",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P4.4"],
+          "sources": [
+            "ET21 P4.4"
+          ],
           "q": "Someone claims that fitting a GMM is simply computing the closed-form solutions $\\{\\pi_k^*,\\mu_k^*,\\Sigma_k^*\\}$ directly, just like for a single Gaussian. What is the **mathematical problem** with this claim?",
           "answer": "There is a **circular dependency**, so no direct closed form exists. The ML equations for $\\mu_k^*,\\Sigma_k^*,\\pi_k^*$ all depend on the responsibilities $\\gamma(z_{nk})$ (each point is weighted by how much cluster $k$ owns it). But the responsibilities\n$$\\gamma(z_{nk})=\\frac{\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)}$$\nthemselves depend on the very parameters $\\pi_k,\\mu_k,\\Sigma_k$ we are trying to compute. So the parameters need the responsibilities and the responsibilities need the parameters — setting the derivative of the log-likelihood to zero does **not** isolate the parameters (the latent $z$ couples the components and the log-of-a-sum cannot be split), unlike the single Gaussian where $\\mu^*,\\Sigma^*$ come out directly. Hence there is no one-shot closed-form solution; it must be solved iteratively.",
           "extend": "Params need responsibilities; responsibilities need params ⇒ no closed form.",
-          "tags": ["Circular dependency", "MLE", "ET21"]
+          "tags": [
+            "Circular dependency",
+            "MLE",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Give the closed-form MLE for a **single** Gaussian and contrast it with the GMM update for $\\mu_k$.",
           "answer": "**Single Gaussian:** $\\mu^*=\\frac{1}{N}\\sum_{n=1}^{N} x_n$ and $\\Sigma^*=\\frac{1}{N}\\sum_{n=1}^{N}(x_n-\\mu^*)(x_n-\\mu^*)^\\top$ — pure empirical mean and covariance, obtained in one step by setting $\\nabla_{\\mu,\\Sigma}\\log p=0$.\n**GMM:** $\\mu_k^*=\\frac{1}{N_k}\\sum_n \\gamma(z_{nk})\\,x_n$ with $N_k=\\sum_n\\gamma(z_{nk})$. It has the *same form* but each point is weighted by the responsibility $\\gamma(z_{nk})$. The difference matters because $\\gamma(z_{nk})$ depends on $\\mu_k,\\Sigma_k,\\pi_k$, so $\\mu_k^*$ cannot be evaluated in one shot — the single-Gaussian case has weight 1 for every point and therefore no such dependency.",
           "extend": "Weight 1 for all (single) vs weight $\\gamma$ (GMM).",
-          "tags": ["MLE", "Single Gaussian", "GMM"]
+          "tags": [
+            "MLE",
+            "Single Gaussian",
+            "GMM"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Why can the GMM maximum-likelihood parameters not be written as a single closed-form expression like for one Gaussian?",
           "answer": "Because the parameter updates depend on the responsibilities and the responsibilities depend on the parameters — a circular/mutual dependency. Equivalently, the log-likelihood contains a log of a sum over components (the latent variable couples them), which cannot be separated to isolate each parameter in one step.",
           "options": [
-            {"text": "The parameter estimates and the responsibilities depend on each other, so there is no direct closed form.", "correct": true},
-            {"text": "The Gaussian density is not differentiable, so no MLE exists.", "correct": false},
-            {"text": "The mixing coefficients are unknown constants that cannot be estimated at all.", "correct": false},
-            {"text": "A GMM has fewer parameters than a single Gaussian, making the system underdetermined.", "correct": false}
+            {
+              "text": "The parameter estimates and the responsibilities depend on each other, so there is no direct closed form.",
+              "correct": true
+            },
+            {
+              "text": "The Gaussian density is not differentiable, so no MLE exists.",
+              "correct": false
+            },
+            {
+              "text": "The mixing coefficients are unknown constants that cannot be estimated at all.",
+              "correct": false
+            },
+            {
+              "text": "A GMM has fewer parameters than a single Gaussian, making the system underdetermined.",
+              "correct": false
+            }
           ],
           "extend": "log-of-sum + mutual dependence ⇒ iterate, don't solve.",
-          "tags": ["Circular dependency", "MLE"]
+          "tags": [
+            "Circular dependency",
+            "MLE"
+          ]
         }
       ]
     },
@@ -230,44 +391,347 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P4.5"],
+          "sources": [
+            "ET21 P4.5"
+          ],
           "q": "What is the **algorithmic solution** to the circular-dependency problem when fitting a GMM? Describe it.",
           "answer": "The solution is the **Expectation–Maximisation (EM) algorithm**, which solves the circular dependency by **iterating** rather than solving in one shot. Initialise $\\pi_k,\\mu_k,\\Sigma_k$, then repeat:\n- **E-step (Expectation):** hold the parameters fixed and compute the responsibilities $\\gamma(z_{nk})=\\dfrac{\\pi_k\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)}$.\n- **M-step (Maximisation):** hold the responsibilities fixed and update the parameters with the weighted ML formulas, $N_k=\\sum_n\\gamma(z_{nk})$, $\\mu_k=\\frac{1}{N_k}\\sum_n\\gamma(z_{nk})x_n$, $\\Sigma_k=\\frac{1}{N_k}\\sum_n\\gamma(z_{nk})(x_n-\\mu_k)(x_n-\\mu_k)^\\top$, $\\pi_k=N_k/N$.\nEach fixes one side of the dependency so the other can be computed. Iterate until the log-likelihood converges; it **increases monotonically** and reaches a local optimum.",
           "extend": "E: responsibilities from params. M: params from responsibilities. Repeat.",
-          "tags": ["EM", "E-step", "M-step", "ET21"]
+          "tags": [
+            "EM",
+            "E-step",
+            "M-step",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Why does EM converge, and what is the key guarantee about the log-likelihood at each iteration?",
           "answer": "EM guarantees that each E-step + M-step iteration **never decreases the data log-likelihood** $\\log p(X\\mid\\theta)$ — it increases monotonically (or stays constant at a stationary point). Since the log-likelihood is bounded above, a monotonically non-decreasing bounded sequence must converge. EM therefore converges to a **local** maximum (or saddle) of the likelihood — not necessarily the global one, which is why initialisation matters and multiple restarts are used in practice.",
           "extend": "Monotone likelihood increase + bounded ⇒ convergence (local).",
-          "tags": ["EM", "Convergence", "Log-likelihood"]
+          "tags": [
+            "EM",
+            "Convergence",
+            "Log-likelihood"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "Compare the two steps of EM for a GMM with the two steps of k-means. In what sense is k-means a special case?",
           "answer": "The structure is the same alternation. **E-step ↔ k-means assignment:** both decide how much each point belongs to each cluster — EM computes soft responsibilities $\\gamma(z_{nk})\\in[0,1]$, k-means makes a hard $\\{0,1\\}$ nearest-mean assignment. **M-step ↔ k-means update:** both recompute cluster parameters — EM updates $\\mu_k,\\Sigma_k,\\pi_k$ as responsibility-weighted statistics, k-means just recomputes each mean. k-means is the **limiting special case** of EM for a GMM with equal mixing weights and isotropic covariances $\\Sigma_k=\\varepsilon I$ as $\\varepsilon\\to 0$: the soft responsibilities harden to 0/1 (each point fully claimed by its nearest mean) and the M-step reduces to averaging.",
           "extend": "EM = soft k-means; k-means = EM with $\\Sigma_k=\\varepsilon I,\\ \\varepsilon\\to0$.",
-          "tags": ["EM", "k-means", "Special case"]
+          "tags": [
+            "EM",
+            "k-means",
+            "Special case"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["MClust"],
+          "sources": [
+            "MClust"
+          ],
           "q": "In which EM step are the responsibilities $\\gamma(z_{nk})$ computed, and what is held fixed?",
           "answer": "Responsibilities are computed in the **E-step**, with the current parameters $\\pi_k,\\mu_k,\\Sigma_k$ held fixed. The subsequent M-step does the opposite: it holds the responsibilities fixed and updates the parameters. Alternating which side is fixed is exactly what breaks the circular dependency.",
           "options": [
-            {"text": "In the E-step, holding the parameters $\\pi_k,\\mu_k,\\Sigma_k$ fixed.", "correct": true},
-            {"text": "In the M-step, holding the responsibilities fixed.", "correct": false},
-            {"text": "In the E-step, holding the responsibilities fixed.", "correct": false},
-            {"text": "In a single combined step that updates parameters and responsibilities simultaneously.", "correct": false}
+            {
+              "text": "In the E-step, holding the parameters $\\pi_k,\\mu_k,\\Sigma_k$ fixed.",
+              "correct": true
+            },
+            {
+              "text": "In the M-step, holding the responsibilities fixed.",
+              "correct": false
+            },
+            {
+              "text": "In the E-step, holding the responsibilities fixed.",
+              "correct": false
+            },
+            {
+              "text": "In a single combined step that updates parameters and responsibilities simultaneously.",
+              "correct": false
+            }
           ],
           "extend": "E-step = responsibilities (params fixed); M-step = params (responsibilities fixed).",
-          "tags": ["EM", "E-step"]
+          "tags": [
+            "EM",
+            "E-step"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "These are the deck's own “Possible Exam Questions” slides (Metric Clustering p.41, 42, 43, 64), reproduced verbatim. Per the fact sheet, roughly 30–40% of the exam is drawn directly from this pool, so these are the highest-yield items to master.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.41"
+          ],
+          "q": "State and explain two advantages of DBSCAN (compared to K-Means)! (1 sentence each)",
+          "answer": "1. **No need to know $K$ in advance** – DBSCAN discovers the number of clusters automatically from the density structure via its two parameters $(\\text{minPt}, \\varepsilon)$, whereas K-Means requires $K$ to be fixed beforehand.\n2. **Arbitrarily shaped clusters + notion of noise** – DBSCAN grows clusters by density-reachability, so it can recover non-spherical clusters and explicitly labels low-density points as noise, while K-Means favors spherical clusters and forces every point into a cluster.",
+          "extend": "Any two of the deck's three listed advantages count: (i) no need to know $K$, (ii) arbitrarily shaped clusters, (iii) notion of noise. Trade-off: instead of guessing $K$ you must guess $\\text{minPt}$ and $\\varepsilon$.",
+          "tags": [
+            "DBSCAN",
+            "K-Means",
+            "density-based"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.41"
+          ],
+          "q": "Fuzzy C-Means: What is the range of values of the entries of the membership matrix r_nk compared to K-Means?",
+          "answer": "In **Fuzzy C-Means** the entries are continuous (soft) memberships: $r_{nk}\\in[0,1]$, with $\\sum_{k=1}^{K} r_{nk}=1$ for every pattern $x_n$. In **K-Means** the membership is crisp (hard): $r_{nk}\\in\\{0,1\\}$, i.e. exactly one entry per pattern equals $1$ and all others are $0$.",
+          "extend": "The partition matrix is therefore $r\\in[0,1]^{K\\times N}$ for Fuzzy C-Means vs. $r\\in\\{0,1\\}^{K\\times N}$ for K-Means.",
+          "tags": [
+            "Fuzzy C-Means",
+            "membership matrix",
+            "K-Means"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.41"
+          ],
+          "q": "Fuzziness parameter m in the objective function: Informally, what happens in the limits m→1 and m→∞? (no full derivation necessary)",
+          "answer": "The objective is $J_{GSQE}=\\sum_{n=1}^{N}\\sum_{k=1}^{K}(r_{nk})^{m}\\,\\lVert x_n-\\mu_k\\rVert^{2}$.\n- **$m\\to 1$ (crisp limit):** memberships harden to the **nearest-neighbor rule**, i.e. we recover K-Means – each pattern is assigned fully ($r_{nk}=1$) to its closest prototype and $0$ to all others.\n- **$m\\to\\infty$ (maximally fuzzy limit):** memberships become uniform, $r_{nk}\\to \\dfrac{1}{K}$, so every pattern belongs equally to all $K$ clusters and the prototypes collapse toward the global mean.",
+          "extend": "$m$ tunes the degree of fuzziness between these two extremes. Formally $r_{nk}=\\big(\\sum_{k'}(\\lVert x_n-\\mu_k\\rVert/\\lVert x_n-\\mu_{k'}\\rVert)^{\\frac{2}{m-1}}\\big)^{-1}$; the exponent $\\tfrac{2}{m-1}$ drives both limits.",
+          "tags": [
+            "Fuzzy C-Means",
+            "fuzziness parameter",
+            "limits"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Metric Clustering p.41"
+          ],
+          "q": "Explain the pragmatics behind the additional conditions [Σ_k r_nk = 1 and Σ_n r_nk > 0]!",
+          "answer": "- **$\\sum_{k=1}^{K} r_{nk}=1$ (per pattern):** each pattern $x_n$ must distribute its total membership of $1$ across the clusters – a *partition-of-unity* / probability-like normalization. This prevents the trivial degenerate solution $r_{nk}=0$ everywhere and makes memberships comparable across points.\n- **$\\sum_{n=1}^{N} r_{nk}>0$ (per cluster):** every cluster $C_k$ must receive some positive membership mass, i.e. **no empty clusters** are allowed – otherwise a prototype $\\mu_k$ would be undefined (division by zero in $\\mu_k=\\sum_n r_{nk}^m x_n/\\sum_n r_{nk}$).",
+          "extend": "Together they keep the optimization well-posed: the first stops the all-zero collapse, the second stops clusters from vanishing.",
+          "tags": [
+            "Fuzzy C-Means",
+            "constraints",
+            "membership matrix"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.41"
+          ],
+          "q": "What are advantages of Gaussian Mixture Models compared to Fuzzy C-Means? Informally explain the nature and geometrical interpretation of the GMM quantities μ_k and Σ_k!",
+          "answer": "**Advantages:** Fuzzy C-Means (like K-Means) favors **spherical** clusters. A GMM $p(x)=\\sum_{k=1}^{K}\\pi_k\\,\\mathcal{N}(x\\mid\\mu_k,\\Sigma_k)$ is a **probabilistic / generative** model whose components can be **elliptical with arbitrary size and orientation**, so it captures elongated and correlated clusters and yields soft memberships with a proper probabilistic meaning (posterior responsibilities).\n\n**Geometric interpretation:**\n- $\\mu_k$ is the **mean / center of gravity** of Gaussian component $k$ – where the cluster is located.\n- $\\Sigma_k$ is the **covariance matrix** – it fixes the **shape, size and orientation** of the elliptical cluster: its eigenvectors give the principal axes' directions and its eigenvalues give the spread along those axes.",
+          "extend": "Setting all $\\Sigma_k=\\varepsilon I$ and letting $\\varepsilon\\to 0$ reduces the GMM back to K-Means – that is exactly why K-Means favors spherical clusters.",
+          "tags": [
+            "GMM",
+            "Fuzzy C-Means",
+            "covariance",
+            "mean"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "What is the paradigm of the \"Maximum Likelihood\" concept?",
+          "answer": "Given a parametric distribution $p(x\\mid\\Theta)$ and observed data $X=\\{x_1,\\dots,x_N\\}$, Maximum Likelihood chooses the parameters $\\Theta$ that **best explain the observed data**, i.e. that make the data most probable:\n$$\\Theta_{ML}=\\arg\\max_{\\Theta}\\; p(X\\mid\\Theta),$$\nfound (for smooth models) by solving the stationarity condition $\\nabla_{\\Theta}\\,p(X\\mid\\Theta)\\overset{!}{=}0$.",
+          "extend": "$p(X\\mid\\Theta)$ is the *likelihood*: same functional form as the density but read as a function of $\\Theta$ with the data held fixed.",
+          "tags": [
+            "Maximum Likelihood",
+            "estimation",
+            "machine learning"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "What does \"iid\" mean? What are the consequences here? Can you point them out in an expression on these slides?",
+          "answer": "**iid = identically independently drawn**: all data points come from the *same* distribution (identically distributed) and are *statistically independent* of each other.\n\n**Consequence:** the joint likelihood **factorizes** into a product over the individual points:\n$$p(X\\mid\\Theta)=\\prod_{i} p(x_i\\mid\\Theta).$$\nThis product form ($\\prod_i$) is exactly where iid shows up on the slides; taking $\\ln$ turns it into a sum $\\ln p(X\\mid\\Theta)=\\sum_i \\ln p(x_i\\mid\\Theta)$.",
+          "extend": "Independence gives the product; identical distribution lets the *same* $p(\\,\\cdot\\mid\\Theta)$ appear in every factor.",
+          "tags": [
+            "iid",
+            "likelihood",
+            "independence"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "Why do we take the logarithm of the likelihood? How do we choose the base of the logarithm? Why?",
+          "answer": "**Why the log:** $\\ln$ is strictly monotone, so it leaves the maximizer unchanged ($\\arg\\max$ is preserved), while turning the product $\\prod_i p(x_i\\mid\\Theta)$ into a sum $\\sum_i \\ln p(x_i\\mid\\Theta)$. Sums are far easier to differentiate and are **numerically stable** (products of many small densities would underflow).\n\n**Base:** we use the **natural logarithm (base $e$)**. Reason: the models are of exponential family – e.g. Gaussians $\\propto \\exp\\{\\cdot\\}$ – and $\\ln(e^{\\{\\cdot\\}})$ cancels the exponential cleanly, giving simple quadratic expressions to differentiate.",
+          "extend": "Any base works for the $\\arg\\max$ (bases differ only by a constant factor), but base $e$ is the convenient choice because it annihilates the $\\exp$ in Gaussian densities.",
+          "tags": [
+            "log-likelihood",
+            "logarithm",
+            "numerical stability"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "Case ONE Gaussian: Are the resulting equations directly solvable?",
+          "answer": "**Yes.** For a single multivariate Gaussian $p(x\\mid\\Theta)=\\mathcal{N}(x\\mid\\mu,\\Sigma)$ the ML equations $\\frac{\\partial}{\\partial\\mu}\\ln p=0$ and $\\frac{\\partial}{\\partial\\Sigma}\\ln p=0$ have a **closed-form solution**:\n$$\\mu_{ML}=\\frac{1}{N}\\sum_{n=1}^{N}x_n,\\qquad \\Sigma_{ML}=\\frac{1}{N}\\sum_{n=1}^{N}(x_n-\\mu_{ML})(x_n-\\mu_{ML})^{\\mathsf T}.$$\nThe estimates are simply the sample mean and sample covariance – no iterative scheme is needed.",
+          "extend": "This is the reason EM is unnecessary for one Gaussian; the difficulty (summation inside $\\ln$) only appears once latent variables / a mixture are introduced.",
+          "tags": [
+            "Maximum Likelihood",
+            "Gaussian",
+            "closed form"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "What is a 1-of-K representation?",
+          "answer": "A $K$-dimensional **binary indicator vector** $z=(z_1,\\dots,z_K)$ with exactly one entry equal to $1$ and the rest $0$:\n$$z_k\\in\\{0,1\\},\\qquad \\sum_{k=1}^{K} z_k=1.$$\nEach $z$ therefore picks out one of the $K$ mutually exclusive states/components; in a GMM $z_k=1$ means “this point was generated by component $k$”, with $p(z_k=1)=\\pi_k$ and $p(z)=\\prod_{k=1}^{K}\\pi_k^{z_k}$.",
+          "extend": "Also called *one-hot* encoding. It makes the latent cluster label a proper random variable.",
+          "tags": [
+            "1-of-K",
+            "one-hot",
+            "latent variable"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "What is the meaning of the latent variables Z = {z_nk}?",
+          "answer": "$Z=\\{z_{nk}\\}$ are the **unobserved cluster-assignment indicators**: for each data point $x_n$ there is a 1-of-K vector $z_n$, and $z_{nk}=1$ means that $x_n$ was generated by **Gaussian component $k$**. They encode *which* mixture component is responsible for each observation – information we do not observe directly, hence “latent”.",
+          "extend": "Because the marginal is written as $p(x)=\\sum_z p(x,z)$, every observed $x_n$ has a corresponding hidden $z_n$. Knowing $Z$ would turn the problem into a set of independent single-Gaussian fits.",
+          "tags": [
+            "latent variables",
+            "GMM",
+            "cluster assignment"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Metric Clustering p.42"
+          ],
+          "q": "Can you explain the formula for the responsibilities from an intuitive point of view?",
+          "answer": "The responsibility is the **posterior probability that component $k$ generated point $x_n$**, obtained by Bayes' rule as the expectation of the latent indicator:\n$$\\gamma(z_{nk})=\\mathbb{E}[z_{nk}]=\\frac{\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)}{\\sum_{j=1}^{K}\\pi_j\\,\\mathcal{N}(x_n\\mid\\mu_j,\\Sigma_j)}.$$\n**Intuition:** the numerator $\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)$ is the *weighted evidence* that cluster $k$ produced $x_n$ – its prior weight $\\pi_k$ times how well its Gaussian fits the point. The denominator sums this evidence over **all** clusters, normalizing so that $\\sum_k \\gamma(z_{nk})=1$. Thus $\\gamma(z_{nk})$ is the **share of “credit”** cluster $k$ takes for explaining $x_n$: high if $x_n$ lies close to $\\mu_k$ (relative to $\\Sigma_k$) and $\\pi_k$ is large, low otherwise. It is exactly the soft membership of $x_n$ in cluster $k$.",
+          "extend": "**Known recurring exam item.** With $\\Sigma_k=\\varepsilon I$ and $\\varepsilon\\to 0$ the responsibilities harden to the K-Means nearest-prototype assignment: $\\gamma(z_{nk})=\\dfrac{\\pi_k\\exp\\{-\\lVert x_n-\\mu_k\\rVert^2/2\\varepsilon\\}}{\\sum_j \\pi_j\\exp\\{-\\lVert x_n-\\mu_j\\rVert^2/2\\varepsilon\\}}\\to$ hard 0/1.",
+          "tags": [
+            "responsibilities",
+            "GMM",
+            "posterior",
+            "Bayes"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Metric Clustering p.43"
+          ],
+          "q": "Why don't we have the full joint probability distribution p(X,Z|θ)?",
+          "answer": "Because the latent variables $Z$ are **not observed** – we see only the data $X$ (the cluster labels of the points are hidden). The complete-data likelihood $p(X,Z\\mid\\theta)=\\prod_{n}\\prod_{k}\\big[\\pi_k\\,\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)\\big]^{z_{nk}}$ would be easy to maximize (it is of exponential family, functional form known), but it requires the unknown $z_{nk}$. All we can actually compute is the posterior $p(Z\\mid X,\\theta)$ (the responsibilities), and the marginal likelihood $\\ln p(X\\mid\\theta)=\\ln\\big\\{\\sum_Z p(X,Z\\mid\\theta)\\big\\}$ has a **summation inside the logarithm**, which blocks a direct closed-form solution.",
+          "extend": "This is precisely the gap EM bridges: it replaces the unknown $Z$ by its expectation under $p(Z\\mid X,\\theta_{old})$.",
+          "tags": [
+            "EM",
+            "latent variables",
+            "complete data"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.43"
+          ],
+          "q": "In general EM: Why do we take the expectation of ln p(X,Z|θ) under p(Z|X,θ_old)? Can you explain the formula for Q(θ,θ_old) intuitively?",
+          "answer": "We cannot evaluate the complete-data log-likelihood $\\ln p(X,Z\\mid\\theta)$ because $Z$ is unknown. So we **average it over our current belief about $Z$**, namely the posterior $p(Z\\mid X,\\theta_{old})$ computed from the previous parameter estimate:\n$$\\mathcal{Q}(\\theta,\\theta_{old})=\\sum_{Z} p(Z\\mid X,\\theta_{old})\\,\\ln p(X,Z\\mid\\theta)=\\mathbb{E}_{Z\\sim p(Z\\mid X,\\theta_{old})}\\big[\\ln p(X,Z\\mid\\theta)\\big].$$\n**Intuition:** $\\mathcal{Q}$ is the *expected complete-data log-likelihood* – it fills in the missing labels *softly* with the responsibilities. Because $\\ln p(X,Z\\mid\\theta)$ is linear in the $z_{nk}$, linearity of expectation just replaces each $z_{nk}$ by $\\gamma(z_{nk})$:\n$$\\mathcal{Q}(\\theta,\\theta_{old})=\\sum_{n=1}^{N}\\sum_{k=1}^{K}\\gamma(z_{nk})\\,\\{\\ln\\pi_k+\\ln\\mathcal{N}(x_n\\mid\\mu_k,\\Sigma_k)\\}.$$\nThe **E-step** computes the $\\gamma(z_{nk})$ (with $\\theta_{old}$); the **M-step** maximizes $\\mathcal{Q}$ over $\\theta$: $\\theta_{new}=\\arg\\max_\\theta \\mathcal{Q}(\\theta,\\theta_{old})$. Now the $\\ln$ acts on each Gaussian directly (no summation trapped inside), so the maximization is tractable.",
+          "extend": "EM alternates E and M until convergence, each iteration provably not decreasing $\\ln p(X\\mid\\theta)$. The $\\gamma(z_{nk})$ are held fixed (computed with $\\theta_{old}$) during the M-step.",
+          "tags": [
+            "EM",
+            "Q-function",
+            "expectation",
+            "responsibilities"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.64"
+          ],
+          "q": "Explain briefly the three characterizations for clustering approaches: exclusive vs. non-exclusive; crisp vs. fuzzy; hierarchical vs. non-hierarchical.",
+          "answer": "- **Exclusive vs. non-exclusive:** whether each pattern belongs to **exactly one** cluster (exclusive/partitional) or may belong to **several** clusters at once (non-exclusive/overlapping).\n- **Crisp vs. fuzzy:** whether membership is **hard** ($r_{nk}\\in\\{0,1\\}$, full-or-nothing, e.g. K-Means) or **graded** ($r_{nk}\\in[0,1]$, degrees of membership, e.g. Fuzzy C-Means / GMM responsibilities).\n- **Hierarchical vs. non-hierarchical:** whether the method builds a **nested tree of clusters** (a dendrogram, e.g. single/complete linkage SAHN) that must be cut at some level, or produces a single **flat partition** at one level (e.g. K-Means).",
+          "extend": "These axes are independent: e.g. Fuzzy C-Means is non-exclusive + fuzzy + non-hierarchical; single-linkage is exclusive + crisp + hierarchical.",
+          "tags": [
+            "clustering taxonomy",
+            "crisp vs fuzzy",
+            "hierarchical"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Metric Clustering p.64"
+          ],
+          "q": "The local cost functions for Single Linkage (→min) and Complete Linkage (→max) are c_local(C_i,C_j) = max/min{d(u,v)}. State the analogous local cost functions if nodes correspond to pattern vectors x_u, x_v in ℝⁿ!",
+          "answer": "In $\\mathbb{R}^n$ the graph distance $d(u,v)$ is replaced by the **Euclidean distance** $\\lVert x_u-x_v\\rVert$ between the pattern vectors. Hence:\n$$\\text{Single Linkage: } c_{local}(C_i,C_j)=\\min_{\\{(u,v)\\mid x_u\\in C_i,\\;x_v\\in C_j\\}} \\lVert x_u-x_v\\rVert,$$\n$$\\text{Complete Linkage: } c_{local}(C_i,C_j)=\\max_{\\{(u,v)\\mid x_u\\in C_i,\\;x_v\\in C_j\\}} \\lVert x_u-x_v\\rVert.$$\nSingle linkage merges by the **closest** pair of points across the two clusters, complete linkage by the **farthest** pair.",
+          "extend": "Same structure as the graph version – only $d(u,v)$ (shortest-path length) becomes the metric $\\lVert x_u-x_v\\rVert$. Single-link tends to chain, complete-link tends to make compact clusters.",
+          "tags": [
+            "single linkage",
+            "complete linkage",
+            "hierarchical",
+            "Euclidean"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Metric Clustering p.64"
+          ],
+          "q": "K-means clustering: (a) Define an objective function (cluster quality index) for K-means! (b) What is the resulting simple expression for the prototypes μ_k?",
+          "answer": "**(a) Objective function** – the sum-of-squared-error (intra-cluster coherence as mean square error):\n$$J_{SQE}=\\sum_{k=1}^{K}\\;\\sum_{\\{n\\mid x_n\\in C_k\\}} \\lVert x_n-\\mu_k\\rVert^{2}.$$\n\n**(b) Prototypes** – setting $\\dfrac{dJ_{SQE}}{d\\mu_k}\\overset{!}{=}0$ gives the **barycenter** (“center of gravity”) of each cluster:\n$$\\mu_k=\\frac{1}{|C_k|}\\sum_{\\{n\\mid x_n\\in C_k\\}} x_n.$$\nEach prototype is simply the mean of the patterns currently assigned to its cluster.",
+          "extend": "K-Means alternates: (1) assign each $x_n$ to the nearest prototype ($\\mathcal{C}(x_n)=\\arg\\min_k\\lVert x_n-\\mu_k\\rVert$), (2) recompute prototypes as barycenters – until convergence.",
+          "tags": [
+            "K-Means",
+            "objective function",
+            "prototype",
+            "barycenter"
+          ]
         }
       ]
     }

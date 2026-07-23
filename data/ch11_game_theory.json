@@ -12,35 +12,62 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Define a **normal-form game** in your own words and name its three components.",
           "answer": "A **normal-form game** is a model of a strategic situation specified by three ingredients: (1) a finite set of **players** $\\{1,\\dots,n\\}$; (2) for each player $i$ a set of **pure strategies** $S_i$ (the actions available to them); and (3) a **payoff (utility) function** $u_i:\\;S_1\\times\\dots\\times S_n\\to\\mathbb{R}$ that assigns player $i$ a number for every combination (strategy profile) of all players. Players are assumed **rational** (maximise their own payoff) and to choose **simultaneously**. For two players it is displayed as a **payoff matrix** whose cell $(s_1,s_2)$ holds the pair $(u_1,u_2)$.",
           "extend": "Players + Strategies + Payoffs = the whole game.",
-          "tags": ["Normal-form","Definition"]
+          "tags": [
+            "Normal-form",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "In a two-player payoff matrix a cell reads $(5,2)$. Explain exactly what each number means and who controls the choice.",
           "answer": "By convention the **first** entry is the **row player's** payoff ($u_1=5$) and the **second** entry is the **column player's** payoff ($u_2=2$). The row player controls which **row** is played, the column player which **column**; together they select one cell, and that cell's pair gives each player's utility. Neither number is a shared/total payoff — each player only cares about their own coordinate.",
           "extend": "First = row player, second = column player. Always.",
-          "tags": ["Payoff matrix","Notation"]
+          "tags": [
+            "Payoff matrix",
+            "Notation"
+          ]
         },
         {
           "type": "mc",
           "freq": 1,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Which of the following is **not** part of the specification of a normal-form game?",
           "answer": "A **normal-form game** abstracts away timing and information — all players are treated as moving simultaneously, so an explicit ordering of moves is not part of the specification (that belongs to the *extensive form*). Players, strategy sets, and payoff functions are all required components.",
           "options": [
-            {"text": "An explicit order in which players move over time", "correct": true},
-            {"text": "The set of players", "correct": false},
-            {"text": "A strategy set for each player", "correct": false},
-            {"text": "A payoff function for each player", "correct": false}
+            {
+              "text": "An explicit order in which players move over time",
+              "correct": true
+            },
+            {
+              "text": "The set of players",
+              "correct": false
+            },
+            {
+              "text": "A strategy set for each player",
+              "correct": false
+            },
+            {
+              "text": "A payoff function for each player",
+              "correct": false
+            }
           ],
           "extend": "Move order → extensive form, not normal form.",
-          "tags": ["Normal-form","MC"]
+          "tags": [
+            "Normal-form",
+            "MC"
+          ]
         }
       ]
     },
@@ -52,53 +79,92 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.2"],
+          "sources": [
+            "RT20 P6.2"
+          ],
           "q": "Determine the **pure Nash equilibrium** via iterated elimination of strictly dominated strategies. Rows are player 1 ($U,M,D$), columns player 2 ($L,M,R$):\n\n| | L | M | R |\n|---|---|---|---|\n| **U** | (5,2) | (3,3) | (5,0) |\n| **M** | (9,5) | (5,1) | (10,7) |\n| **D** | (10,2) | (2,1) | (3,11) |\n\nShow the elimination reasoning.",
           "answer": "First entry = player 1 (row) payoff, second = player 2 (column) payoff.\n\n**Step 1 — eliminate a dominated row.** Compare player 1's row payoffs: $M=(9,5,10)$ vs $U=(5,3,5)$. Since $9>5,\\ 5>3,\\ 10>5$, row $M$ **strictly dominates** $U$. Delete $U$.\n\n**Step 2 — eliminate dominated columns.** With rows $M,D$ remaining, read player 2's payoffs (2nd number) per column: $L=(5,2),\\ M=(1,1),\\ R=(7,11)$ (entries for rows $M,D$). Column $R$ gives $7>5$ and $11>2$, so $R$ **strictly dominates** $L$; and $7>1,\\ 11>1$, so $R$ **strictly dominates** $M$. Delete columns $L$ and $M$.\n\n**Step 3 — eliminate the last dominated row.** Only column $R$ is left: player 1 gets $M\\to 10$ vs $D\\to 3$, so $M$ strictly dominates $D$. Delete $D$.\n\n**Result:** the unique surviving cell is $(M,R)$ with payoff $\\mathbf{(10,7)}$ — the pure Nash equilibrium. (Check: at $(M,R)$ player 1 cannot beat $10$ by switching row, player 2 cannot beat $7$ by switching column.)",
           "extend": "Kill U by M, kill L & M cols by R, kill D by M ⇒ (M,R)=(10,7).",
-          "tags": ["IESDS","Pure Nash","Exam"]
+          "tags": [
+            "IESDS",
+            "Pure Nash",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P6.2"],
+          "sources": [
+            "SS20 P6.2"
+          ],
           "q": "Find the pure Nash equilibrium by iterated strict dominance. Rows $U,M,D$ (player 1), columns $L,M,R$ (player 2):\n\n| | L | M | R |\n|---|---|---|---|\n| **U** | (3,1) | (2,7) | (8,5) |\n| **M** | (2,1) | (3,9) | (9,2) |\n| **D** | (4,4) | (5,3) | (5,2) |\n\nShow your reasoning.",
           "answer": "**Step 1 — a dominated column (player 2's payoff = 2nd number).** Columns read $L=(1,1,4),\\ M=(7,9,3),\\ R=(5,2,2)$ (entries for rows $U,M,D$). Compare $M$ vs $R$: $7>5,\\ 9>2,\\ 3>2$, so column $M$ **strictly dominates** $R$. Delete $R$.\n\n**Step 2 — dominated rows (player 1's payoff = 1st number) with cols $L,M$ left.** Rows read $U=(3,2),\\ M=(2,3),\\ D=(4,5)$. Row $D$ beats $U$ ($4>3,\\ 5>2$) and beats $M$ ($4>2,\\ 5>3$), so $D$ **strictly dominates** both. Delete $U$ and $M$.\n\n**Step 3 — the last column.** Only row $D$ remains: player 2 compares $L\\to 4$ vs $M\\to 3$, so $L$ dominates $M$. Delete $M$.\n\n**Result:** surviving cell $(D,L)=\\mathbf{(4,4)}$ is the pure Nash equilibrium. (Check: in column $L$, $4$ is player 1's best; in row $D$, $4$ is player 2's best.)",
           "extend": "Col M kills R, row D kills U & M, then L ⇒ (D,L)=(4,4).",
-          "tags": ["IESDS","Pure Nash","Exam"]
+          "tags": [
+            "IESDS",
+            "Pure Nash",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Compare **strictly** and **weakly** dominated strategies. Why does IESDS use *strict* dominance rather than weak?",
           "answer": "Strategy $B$ is **strictly dominated** by $A$ if $u_i(A,s_{-i}) > u_i(B,s_{-i})$ for **every** opponent profile $s_{-i}$ (strictly better everywhere). It is **weakly dominated** if $u_i(A,s_{-i}) \\ge u_i(B,s_{-i})$ everywhere **and** strictly greater for at least one $s_{-i}$ (never worse, sometimes better). IESDS uses **strict** dominance because a strictly dominated strategy is *never* a best response, so deleting it removes no equilibria and the final survivor set is **order-independent**. Eliminating **weakly** dominated strategies can delete a genuine Nash equilibrium and gives an **order-dependent** result, so it must be used with care.",
           "extend": "Strict = better everywhere (safe to delete); weak = never worse (order matters).",
-          "tags": ["Dominance","Compare"]
+          "tags": [
+            "Dominance",
+            "Compare"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Short worked example: apply IESDS to this $2\\times 2$ game (rows $T,B$ for player 1, columns $L,R$ for player 2):\n\n| | L | R |\n|---|---|---|\n| **T** | (2,1) | (0,0) |\n| **B** | (3,2) | (1,1) |",
           "answer": "**Step 1 (rows, player 1's 1st number):** $B=(3,1)$ vs $T=(2,0)$. Since $3>2$ and $1>0$, row $B$ **strictly dominates** $T$. Delete $T$.\n\n**Step 2 (columns, player 2's 2nd number, row $B$ only):** $L\\to 2$ vs $R\\to 1$. Since $2>1$, column $L$ dominates $R$. Delete $R$.\n\n**Result:** $(B,L)=\\mathbf{(3,2)}$ is the unique pure Nash equilibrium. This game is *dominance solvable*.",
           "extend": "Two clean deletions ⇒ (B,L)=(3,2).",
-          "tags": ["IESDS","Worked example"]
+          "tags": [
+            "IESDS",
+            "Worked example"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Which statement about iterated elimination of **strictly** dominated strategies is correct?",
           "answer": "With *strict* dominance the order of deletions never changes the final set of surviving strategies — this order-independence is exactly why strict (not weak) dominance is the safe operation. It never deletes a Nash equilibrium, and it need not leave a single cell (many games are not dominance solvable).",
           "options": [
-            {"text": "The set of surviving strategies is independent of the order in which strictly dominated strategies are removed.", "correct": true},
-            {"text": "It can eliminate a strategy that is part of a Nash equilibrium.", "correct": false},
-            {"text": "It always terminates in exactly one surviving cell.", "correct": false},
-            {"text": "It gives the same guarantees when applied to weakly dominated strategies.", "correct": false}
+            {
+              "text": "The set of surviving strategies is independent of the order in which strictly dominated strategies are removed.",
+              "correct": true
+            },
+            {
+              "text": "It can eliminate a strategy that is part of a Nash equilibrium.",
+              "correct": false
+            },
+            {
+              "text": "It always terminates in exactly one surviving cell.",
+              "correct": false
+            },
+            {
+              "text": "It gives the same guarantees when applied to weakly dominated strategies.",
+              "correct": false
+            }
           ],
           "extend": "Strict IESDS: order-independent, keeps every NE.",
-          "tags": ["IESDS","MC"]
+          "tags": [
+            "IESDS",
+            "MC"
+          ]
         }
       ]
     },
@@ -110,44 +176,76 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Define a **pure-strategy Nash equilibrium** in your own words, and state the **best-response** characterisation.",
           "answer": "A strategy profile $s^\\ast=(s_1^\\ast,\\dots,s_n^\\ast)$ is a **pure Nash equilibrium** if for every player $i$ and every alternative strategy $s_i$,\n$$u_i(s_i^\\ast,s_{-i}^\\ast)\\;\\ge\\;u_i(s_i,s_{-i}^\\ast),$$\ni.e. **no player can gain by unilaterally deviating** while the others keep their strategies fixed. Equivalently, each $s_i^\\ast$ is a **best response** to $s_{-i}^\\ast$: it lies in $\\arg\\max_{s_i} u_i(s_i,s_{-i}^\\ast)$. It is a mutually consistent, self-enforcing outcome — no regret given what everyone else does.",
           "extend": "NE = everyone best-responds; nobody profits from a solo deviation.",
-          "tags": ["Nash equilibrium","Definition"]
+          "tags": [
+            "Nash equilibrium",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Does every finite normal-form game have a **pure**-strategy Nash equilibrium? Justify with a counter-example.",
           "answer": "**No.** Nash's theorem guarantees a **mixed**-strategy equilibrium in every finite game, but *pure* NE may fail to exist. Counter-example — **Matching Pennies** (payoff to row player $+1$ if the coins match, $-1$ otherwise; zero-sum):\n\n| | H | T |\n|---|---|---|\n| **H** | (1,-1) | (-1,1) |\n| **T** | (-1,1) | (1,-1) |\n\nIn every cell one player wants to deviate (the loser always switches), so there is **no pure NE**. The only equilibrium is the mixed one where both randomise $\\tfrac12/\\tfrac12$.",
           "extend": "Nash guarantees a *mixed* NE; pure NE can be absent (Matching Pennies).",
-          "tags": ["Nash equilibrium","Existence"]
+          "tags": [
+            "Nash equilibrium",
+            "Existence"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "In the game below (rows player 1, columns player 2), which cell is a pure Nash equilibrium?\n\n| | L | R |\n|---|---|---|\n| **T** | (2,2) | (0,3) |\n| **B** | (3,0) | (1,1) |",
           "answer": "Check $(B,R)=(1,1)$: player 1 switching to $T$ gives $0<1$; player 2 switching to $L$ gives $0<1$ — no profitable deviation, so it **is** a NE. At $(T,L)=(2,2)$ player 1 deviates to $B$ for $3>2$, so it is not an equilibrium (this is a Prisoner's-Dilemma-style game where the jointly good cell is unstable).",
           "options": [
-            {"text": "(B,R) = (1,1)", "correct": true},
-            {"text": "(T,L) = (2,2)", "correct": false},
-            {"text": "(T,R) = (0,3)", "correct": false},
-            {"text": "(B,L) = (3,0)", "correct": false}
+            {
+              "text": "(B,R) = (1,1)",
+              "correct": true
+            },
+            {
+              "text": "(T,L) = (2,2)",
+              "correct": false
+            },
+            {
+              "text": "(T,R) = (0,3)",
+              "correct": false
+            },
+            {
+              "text": "(B,L) = (3,0)",
+              "correct": false
+            }
           ],
           "extend": "Only (B,R) survives the unilateral-deviation test.",
-          "tags": ["Nash equilibrium","MC"]
+          "tags": [
+            "Nash equilibrium",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Explain the practical link between **IESDS** and finding a pure Nash equilibrium.",
           "answer": "IESDS deletes strategies that are *never* best responses, so it can only shrink the game **without removing any Nash equilibrium**. If IESDS terminates with a **single surviving cell**, that cell is the **unique pure NE** (the game is *dominance solvable*) — this is exactly why the exam's dominance problems ask for the NE. If several cells survive, IESDS has narrowed the search space and you then verify each remaining candidate directly with the no-profitable-deviation test.",
           "extend": "IESDS → one cell = the pure NE; IESDS never kills a NE.",
-          "tags": ["IESDS","Nash equilibrium"]
+          "tags": [
+            "IESDS",
+            "Nash equilibrium"
+          ]
         }
       ]
     },
@@ -159,44 +257,78 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.3"],
+          "sources": [
+            "RT20 P6.3"
+          ],
           "q": "For the game below (rows $U,M,D$ = player 1, columns $L,M,R$ = player 2), **write down the system of equations** for a fully mixed Nash equilibrium using the indifference condition. **Do not solve it.**\n\n| | L | M | R |\n|---|---|---|---|\n| **U** | (8,8) | (2,4) | (1,1) |\n| **M** | (4,2) | (3,3) | (7,7) |\n| **D** | (1,1) | (2,2) | (9,0) |",
           "answer": "Let player 1 mix over rows with $(p_U,p_M,p_D)$ and player 2 over columns with $(q_L,q_M,q_R)$.\n\n**Player 1 is made indifferent by player 2's mix** (use player 1's payoff = 1st number). The expected payoff of each row:\n$$E_U = 8q_L + 2q_M + 1q_R$$\n$$E_M = 4q_L + 3q_M + 7q_R$$\n$$E_D = 1q_L + 2q_M + 9q_R$$\nImpose $E_U = E_M = E_D$ and $q_L+q_M+q_R = 1$.\n\n**Player 2 is made indifferent by player 1's mix** (player 2's payoff = 2nd number). The expected payoff of each column:\n$$E_L = 8p_U + 2p_M + 1p_D$$\n$$E_M = 4p_U + 3p_M + 2p_D$$\n$$E_R = 1p_U + 7p_M + 0p_D$$\nImpose $E_L = E_M = E_R$ and $p_U+p_M+p_D = 1$.\n\nThat is the full system: 6 unknowns and 6 independent equations (two indifference equations plus one normalisation per player). **Setup only — the exam does not require solving it.** Note the crossover: *player 1's* probabilities appear in *player 2's* equations and vice-versa, because each player mixes to make the **other** indifferent.",
           "extend": "Each player's mix ⇒ opponent indifferent. Set expected payoffs equal, add ∑p=∑q=1.",
-          "tags": ["Mixed Nash","Indifference","Exam"]
+          "tags": [
+            "Mixed Nash",
+            "Indifference",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P6.3"],
+          "sources": [
+            "SS20 P6.3"
+          ],
           "q": "Compute the mixed Nash equilibrium of the $2\\times2$ **Mask game** via the indifference condition. Rows = player 1 (Mask, NoMask), columns = player 2 (Mask, NoMask):\n\n| | Mask | NoMask |\n|---|---|---|\n| **Mask** | (8,8) | (2,4) |\n| **NoMask** | (4,2) | (3,3) |\n\nSet up and solve the indifference equations.",
           "answer": "Let player 1 play **Mask** with probability $p$ (NoMask with $1-p$) and player 2 play **Mask** with probability $q$ (NoMask with $1-q$).\n\n**Make player 2 indifferent** (player 2's payoff = 2nd number, depends on $p$):\n$$E_2[\\text{Mask}] = 8p + 2(1-p) = 6p+2$$\n$$E_2[\\text{NoMask}] = 4p + 3(1-p) = p+3$$\nSet equal: $6p+2 = p+3 \\Rightarrow 5p = 1 \\Rightarrow \\boxed{p = \\tfrac15}$.\n\n**Make player 1 indifferent** (player 1's payoff = 1st number, depends on $q$):\n$$E_1[\\text{Mask}] = 8q + 2(1-q) = 6q+2$$\n$$E_1[\\text{NoMask}] = 4q + 3(1-q) = q+3$$\nSet equal: $6q+2 = q+3 \\Rightarrow 5q = 1 \\Rightarrow \\boxed{q = \\tfrac15}$.\n\n**Mixed NE:** each player plays **Mask with probability $\\tfrac15$** and NoMask with probability $\\tfrac45$. (Check at $p=\\tfrac15$: $E_2[\\text{Mask}]=6\\cdot\\tfrac15+2=\\tfrac{16}{5}=E_2[\\text{NoMask}]=\\tfrac15+3$ ✓.) The game also has two pure NE, $(\\text{Mask},\\text{Mask})=(8,8)$ and $(\\text{NoMask},\\text{NoMask})=(3,3)$; the mixed one is the third equilibrium.",
           "extend": "Symmetric ⇒ p=q=1/5 Mask. Opponent's payoff numbers drive your probability.",
-          "tags": ["Mixed Nash","Indifference","Exam"]
+          "tags": [
+            "Mixed Nash",
+            "Indifference",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Explain the **intuition** behind the indifference condition: why must you use the *opponent's* payoffs to solve for *your own* mixing probabilities?",
           "answer": "In a mixed equilibrium a player is willing to randomise **only if** every pure strategy in their support yields the **same expected payoff** — if one were strictly better they would play it with probability 1, not mix. So a player's *own* willingness to mix pins down a constraint on the *opponent's* probabilities (the ones that appear in that player's expected-payoff formulas). Consequently, to find **player 1's** mixing weights you write **player 2's** indifference (player 2's payoffs), and vice-versa. The equilibrium mix is not chosen to maximise your payoff directly — it is chosen precisely to keep the *other* player indifferent so that neither has an incentive to change.",
           "extend": "You mix to make the OTHER player indifferent — that's why their payoffs appear.",
-          "tags": ["Mixed Nash","Intuition"]
+          "tags": [
+            "Mixed Nash",
+            "Intuition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "In a mixed-strategy Nash equilibrium, a player randomises over several pure strategies. What must be true of those strategies?",
           "answer": "A rational player only spreads probability over pure strategies that are **equally good in expectation** against the opponent's mix — if one gave a strictly higher expected payoff, the player would shift all weight onto it, contradicting mixing. This equal-expected-payoff requirement is the **indifference condition**.",
           "options": [
-            {"text": "They all give the same expected payoff against the opponent's equilibrium mix.", "correct": true},
-            {"text": "They all strictly dominate the player's other strategies.", "correct": false},
-            {"text": "They give the player the highest possible payoff in every cell.", "correct": false},
-            {"text": "They make the player, not the opponent, indifferent by construction.", "correct": false}
+            {
+              "text": "They all give the same expected payoff against the opponent's equilibrium mix.",
+              "correct": true
+            },
+            {
+              "text": "They all strictly dominate the player's other strategies.",
+              "correct": false
+            },
+            {
+              "text": "They give the player the highest possible payoff in every cell.",
+              "correct": false
+            },
+            {
+              "text": "They make the player, not the opponent, indifferent by construction.",
+              "correct": false
+            }
           ],
           "extend": "Support of a mix = strategies tied in expected payoff.",
-          "tags": ["Mixed Nash","MC"]
+          "tags": [
+            "Mixed Nash",
+            "MC"
+          ]
         }
       ]
     },
@@ -208,35 +340,63 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P6.2"],
+          "sources": [
+            "ET21 P6.2"
+          ],
           "q": "**Cournot competition.** Company 1 has cost $c_1(q_1)=5q_1^2$ and profit $u_1=q_1\\,p(q)-c_1$; Company 2 has cost $c_2(q_2)=10q_2^2$ and profit $u_2=q_2\\,p(q)-c_2$. The price is $p(q)=3-q$ with $q=q_1+q_2$. Compute the Nash equilibrium using best-response first-order conditions; show the steps.",
           "answer": "**Write the profits** with $p(q)=3-q_1-q_2$:\n$$u_1 = q_1(3-q_1-q_2) - 5q_1^2 = 3q_1 - 6q_1^2 - q_1q_2$$\n$$u_2 = q_2(3-q_1-q_2) - 10q_2^2 = 3q_2 - 11q_2^2 - q_1q_2$$\n\n**First-order conditions** (each firm maximises over its *own* output):\n$$\\frac{\\partial u_1}{\\partial q_1} = 3 - 12q_1 - q_2 = 0 \\;\\Rightarrow\\; q_1 = \\frac{3-q_2}{12}\\quad(\\text{best response of firm 1})$$\n$$\\frac{\\partial u_2}{\\partial q_2} = 3 - 22q_2 - q_1 = 0 \\;\\Rightarrow\\; q_2 = \\frac{3-q_1}{22}\\quad(\\text{best response of firm 2})$$\n(Second-order conditions $\\partial^2u_1/\\partial q_1^2=-12<0$ and $\\partial^2u_2/\\partial q_2^2=-22<0$ confirm maxima.)\n\n**Solve simultaneously.** Substitute $q_2=\\tfrac{3-q_1}{22}$ into firm 1's best response:\n$$q_1 = \\frac{3-\\frac{3-q_1}{22}}{12} = \\frac{\\frac{66-(3-q_1)}{22}}{12} = \\frac{63+q_1}{264}$$\n$$264q_1 = 63 + q_1 \\;\\Rightarrow\\; 263q_1 = 63 \\;\\Rightarrow\\; \\boxed{q_1^\\ast = \\tfrac{63}{263}\\approx 0.240}$$\nThen $q_2^\\ast = \\dfrac{3-\\frac{63}{263}}{22} = \\dfrac{\\frac{726}{263}}{22} = \\boxed{\\tfrac{33}{263}\\approx 0.125}$.\n\n**Nash equilibrium:** $(q_1^\\ast,q_2^\\ast)=\\left(\\tfrac{63}{263},\\tfrac{33}{263}\\right)$. Firm 1 produces more because its marginal cost ($10q_1$) is lower than firm 2's ($20q_2$). (Total $q=\\tfrac{96}{263}$, price $p=3-\\tfrac{96}{263}=\\tfrac{693}{263}\\approx 2.64$.)",
           "extend": "FOC → best responses q₁=(3−q₂)/12, q₂=(3−q₁)/22 → solve ⇒ (63/263, 33/263).",
-          "tags": ["Cournot","Best response","Exam"]
+          "tags": [
+            "Cournot",
+            "Best response",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Explain what a **best-response function** is in a continuous (Cournot) game and how the **first-order condition** produces it.",
           "answer": "A **best-response function** $q_i = B_i(q_{-i})$ gives the output that **maximises firm $i$'s profit for each possible choice of the rivals**. Because profit $u_i(q_i,q_{-i})$ is a smooth (concave) function of the firm's own output, its maximum is found by setting the derivative with respect to $q_i$ to zero — the **first-order condition** $\\partial u_i/\\partial q_i = 0$. Solving this for $q_i$ expresses the optimal own-output as a function of the rivals' outputs, i.e. the best-response curve. A **Nash equilibrium** is a point where all best-response functions hold **simultaneously** (their intersection): every firm is optimising given what the others do, so no one wants to change output.",
           "extend": "FOC ∂uᵢ/∂qᵢ=0 ⇒ best-response curve; NE = intersection of the curves.",
-          "tags": ["Cournot","Best response"]
+          "tags": [
+            "Cournot",
+            "Best response"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "In the Cournot model, the Nash equilibrium output profile is found where…",
           "answer": "Each firm's first-order condition yields its best-response function; the equilibrium is the profile where **all** best-response functions hold at once (their simultaneous solution / intersection). It is generally *not* where each firm maximises unconditionally (that ignores the rival) nor where joint profit is maximised (that is the collusive/monopoly outcome, which Cournot firms undercut).",
           "options": [
-            {"text": "all firms' best-response functions are satisfied simultaneously (their intersection).", "correct": true},
-            {"text": "each firm produces the monopoly quantity that maximises total industry profit.", "correct": false},
-            {"text": "market price equals zero.", "correct": false},
-            {"text": "each firm ignores the rival and maximises revenue alone.", "correct": false}
+            {
+              "text": "all firms' best-response functions are satisfied simultaneously (their intersection).",
+              "correct": true
+            },
+            {
+              "text": "each firm produces the monopoly quantity that maximises total industry profit.",
+              "correct": false
+            },
+            {
+              "text": "market price equals zero.",
+              "correct": false
+            },
+            {
+              "text": "each firm ignores the rival and maximises revenue alone.",
+              "correct": false
+            }
           ],
           "extend": "Cournot NE = intersection of best-response curves.",
-          "tags": ["Cournot","MC"]
+          "tags": [
+            "Cournot",
+            "MC"
+          ]
         }
       ]
     },
@@ -248,44 +408,261 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Define **Pareto optimality** in your own words and contrast it with Nash equilibrium.",
           "answer": "An outcome is **Pareto optimal** if there is **no other outcome that makes at least one player better off without making anyone worse off** — you cannot improve someone's payoff except at another's expense. An outcome that *can* be improved this way is **Pareto dominated**. This is an **efficiency** criterion about the group. A **Nash equilibrium** is a **stability** criterion about individuals: no single player can gain by deviating alone. The two are independent — a NE can be Pareto dominated (Prisoner's Dilemma), and a Pareto-optimal profile need not be a NE.",
           "extend": "Pareto = can't help someone without hurting another (efficiency ≠ stability).",
-          "tags": ["Pareto","Definition"]
+          "tags": [
+            "Pareto",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "Using the Prisoner's Dilemma, explain **why the Nash equilibrium is not Pareto optimal**, and why this makes intuitive sense.",
           "answer": "Standard Prisoner's Dilemma (rows/cols = Cooperate, Defect; higher = better):\n\n| | C | D |\n|---|---|---|\n| **C** | (3,3) | (0,5) |\n| **D** | (5,0) | (1,1) |\n\n**Nash equilibrium:** For each player, *Defect* strictly dominates *Cooperate* ($5>3$ if the other cooperates, $1>0$ if the other defects). So the unique NE is $(D,D)=(1,1)$. **Pareto:** $(C,C)=(3,3)$ makes **both** players strictly better off, so $(D,D)$ is **Pareto dominated** — it is *not* Pareto optimal, whereas $(C,C)$ is. **Intuition:** each player's dominant incentive is to defect regardless of the other, so rational individual self-interest drives them to the mutually worse outcome; the cooperative outcome is better for everyone but is **not stable**, because each would unilaterally deviate to defect. This is the core tension between individual rationality and collective efficiency (free-riding, tragedy of the commons).",
           "extend": "Both defect (stable but worse); both cooperate (better but unstable). NE ≠ Pareto.",
-          "tags": ["Prisoner's Dilemma","Pareto","Nash equilibrium"]
+          "tags": [
+            "Prisoner's Dilemma",
+            "Pareto",
+            "Nash equilibrium"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "You are a social-computing expert designing an online community where users choose to *contribute* content or *free-ride*. The situation resembles a Prisoner's Dilemma. Give **one mechanism** that could push behaviour toward the Pareto-optimal (cooperative) outcome, and **one reason it might fail**.",
           "answer": "**Mechanism (pro):** Introduce **repeated interaction with reputation / reciprocity** — because the one-shot dilemma's defection is only rational when the game ends, making it repeated with visible reputations (badges, karma, contribution scores) and reciprocal norms (e.g. tit-for-tat, access gated by past contribution) can sustain **cooperation as an equilibrium** of the repeated game: the future loss of reputation/retaliation outweighs the short-term gain from free-riding. **Counter (con):** It can **fail** when the population is large and anonymous or turnover is high — individual defection becomes unobservable and untraceable, reputation loses bite, discount factors are too low (users don't value the future), so free-riding re-emerges and the community collapses toward the inefficient NE. (Also: Sybil/whitewashing attacks let defectors reset identities and escape punishment.)",
           "extend": "Repetition + reputation sustains cooperation; anonymity/large-N kills it.",
-          "tags": ["Prisoner's Dilemma","Application","Pro/Con"]
+          "tags": [
+            "Prisoner's Dilemma",
+            "Application",
+            "Pro/Con"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["GT"],
+          "sources": [
+            "GT"
+          ],
           "q": "In the standard Prisoner's Dilemma, which statement is correct?",
           "answer": "Mutual defection $(D,D)$ is the unique Nash equilibrium (defection dominates), yet mutual cooperation $(C,C)$ makes both players strictly better off — so $(D,D)$ is **Pareto dominated / not Pareto optimal**. Thus the NE is stable but inefficient; $(C,C)$ is efficient but not an equilibrium.",
           "options": [
-            {"text": "The Nash equilibrium (both defect) is not Pareto optimal.", "correct": true},
-            {"text": "The Nash equilibrium coincides with the Pareto-optimal outcome.", "correct": false},
-            {"text": "Mutual cooperation is the unique Nash equilibrium.", "correct": false},
-            {"text": "Cooperation strictly dominates defection for each player.", "correct": false}
+            {
+              "text": "The Nash equilibrium (both defect) is not Pareto optimal.",
+              "correct": true
+            },
+            {
+              "text": "The Nash equilibrium coincides with the Pareto-optimal outcome.",
+              "correct": false
+            },
+            {
+              "text": "Mutual cooperation is the unique Nash equilibrium.",
+              "correct": false
+            },
+            {
+              "text": "Cooperation strictly dominates defection for each player.",
+              "correct": false
+            }
           ],
           "extend": "PD: unique NE (D,D) is Pareto-dominated by (C,C).",
-          "tags": ["Prisoner's Dilemma","MC"]
+          "tags": [
+            "Prisoner's Dilemma",
+            "MC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions (⚠️ slides ≥63: officially out of scope)",
+      "recap": "These 11 questions come verbatim from the Game Theory deck's \"Possible Exam Questions\" on slides 81–83 — i.e. after the slide-63 cutoff — so per the official fact sheet they are not directly examinable. However, the methods they drill (iterated strict dominance, pure & mixed Nash equilibrium via the indifference condition, and Cournot reaction functions) are precisely what exam Problem 6 tests every year using material from slides 1–62. So treat these as method practice: learn the technique, not the exact wording.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.81"
+          ],
+          "q": "Prove via iterated strict dominance that for the Prisoner's Dilemma (D,D) is a (pure, strict) Nash Equilibrium!",
+          "answer": "**Setup (deck payoff matrix, slide \"Prisoner's dilemma & Iterated dominance\", row = player 1, col = player 2):**\n\n$$\\begin{array}{c|c|c} & C & D \\\\ \\hline C & 1,\\,1 & -1,\\,2 \\\\ \\hline D & 2,\\,-1 & 0,\\,0 \\end{array}$$\n\n**Step 1 — C is strictly dominated by D for player 1.** No matter what player 2 does:\n- If player 2 plays $C$: $u_1(D,C)=2 > u_1(C,C)=1$.\n- If player 2 plays $D$: $u_1(D,D)=0 > u_1(C,D)=-1$.\n\nSince $u_1(D,\\cdot) > u_1(C,\\cdot)$ for **every** column, $D$ **strictly dominates** $C$ for player 1 $\\Rightarrow$ delete $C$ for player 1.\n\n**Step 2 — by symmetry, C is strictly dominated by D for player 2** ($u_2(\\cdot,D) > u_2(\\cdot,C)$ in every row) $\\Rightarrow$ delete $C$ for player 2.\n\n**Step 3 — iterate.** After eliminating both dominated strategies the only surviving profile is $(D,D)$. Because one round of elimination of *strictly* dominated strategies leaves a **unique** profile, that profile is the **unique, strict Nash Equilibrium**: each unilateral deviation ($D\\to C$) is *strictly* worse ($0\\to-1$ against $D$), so no player has an incentive to deviate. $\\blacksquare$\n\n**Method:** iterated elimination of strictly dominated strategies is order-independent (a strategy strictly worse against a set $D$ is strictly worse against any subset) — the exact tool exam Problem 6 asks for to find pure NE.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Iterated strict dominance",
+            "Prisoner's Dilemma",
+            "Nash equilibrium"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "Slide: Game Theory p.81"
+          ],
+          "q": "What is the rational behavior in an infinitely repeated Prisoner's Dilemma? Give a short reasoning!",
+          "answer": "**Rational behavior: cooperate** (e.g. via a reciprocating strategy such as TIT-FOR-TAT).\n\n**Reasoning — \"the shadow of the future\":** because the game is repeated indefinitely and players observe all past moves, defecting today can be *punished* by the opponent defecting in future rounds. A single sucker's payoff from testing cooperation is statistically negligible over an infinite horizon and is outweighed by the repeated gains from mutual cooperation $(C,C)$. Hence, unlike the one-shot game (where $D$ dominates), **cooperation becomes rational** in the indefinitely iterated PD.\n\n**Caveat from the deck:** this only holds for an *indefinite* horizon. With a *fixed, commonly known* number of rounds $n$, **backward induction** unravels cooperation — on round $n$ there is no future to protect, so defect; therefore round $n-1$ effectively becomes the last, and recursively $D$ is rational in every round.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Iterated Prisoner's Dilemma",
+            "Backward induction",
+            "Cooperation"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "Slide: Game Theory p.81"
+          ],
+          "q": "Derive the utility of player i for a mixed strategy profile σ = (σ₁,…,σ_I)!",
+          "answer": "A **mixed strategy** $\\sigma_j:S_j\\to[0,1]$ is a probability distribution over player $j$'s pure strategies, chosen **statistically independently** across players.\n\n**Derivation:** a pure profile $s=(s_1,\\dots,s_I)$ is realised when every player $j$ independently draws $s_j$, so by independence\n\n$$\\Pr[s] = \\prod_{j=1}^{I}\\sigma_j(s_j).$$\n\nPlayer $i$'s **expected utility** is the payoff of each pure profile weighted by its probability:\n\n$$u_i(\\sigma) \\;=\\; \\sum_{s\\in S}\\left(\\prod_{j=1}^{I}\\sigma_j(s_j)\\right)u_i(s).$$\n\n**Key property:** $u_i(\\sigma)$ is **linear in each $\\sigma_i$** (it is a convex combination of the pure-profile payoffs $u_i(s)$). This linearity is exactly why, when checking a Nash equilibrium, it suffices to check deviations to *pure* strategies — and it drives the indifference condition for mixed NE.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Mixed strategy",
+            "Expected utility",
+            "Linearity"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "Slide: Game Theory p.81"
+          ],
+          "q": "Explain why a pure strategy may be dominated by a mixed strategy even if not strictly dominated by any pure strategy (example given).",
+          "answer": "A pure strategy can be beaten by a *randomisation* over a player's other pure strategies even when no single pure strategy beats it.\n\n**Deck example** (player 1 rows $U,M,D$; payoffs for player 1 shown, any player-2 column):\n\n$$\\begin{array}{c|c|c} & L & R \\\\ \\hline U & 2,0 & -1,0 \\\\ \\hline M & 0,0 & 0,0 \\\\ \\hline D & -1,0 & 2,0 \\end{array}$$\n\n- $M$ is **not** dominated by $U$ (against $R$: $0>-1$) and **not** dominated by $D$ (against $L$: $0>-1$). So no *pure* strategy strictly dominates $M$.\n- But the **mixed** strategy $\\sigma_1=(\\tfrac12,0,\\tfrac12)$ (half $U$, half $D$) yields\n$$u_1(\\sigma_1,L)=\\tfrac12(2)+\\tfrac12(-1)=\\tfrac12,\\qquad u_1(\\sigma_1,R)=\\tfrac12(-1)+\\tfrac12(2)=\\tfrac12,$$\ni.e. $u_1(\\sigma_1,\\cdot)=\\tfrac12>0=u_1(M,\\cdot)$ **regardless** of what player 2 plays.\n\n**Why:** mixing averages the two \"extreme\" pure payoffs, smoothing away the column-by-column weakness of each pure strategy; the average can strictly exceed $M$ in every column even though neither $U$ nor $D$ does alone. $\\Rightarrow$ **$M$ is strictly dominated by a mixed strategy.**",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Mixed strategy",
+            "Strict dominance",
+            "Domination"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "Slide: Game Theory p.82"
+          ],
+          "q": "Prove that a mixed strategy may be dominated even if it assigns positive probabilities to pure strategies that are not even weakly dominated (example given).",
+          "answer": "**Deck example** (player 1 rows $U,M,D$; entries are $u_1,u_2$):\n\n$$\\begin{array}{c|c|c} & L & R \\\\ \\hline U & 1,3 & -2,0 \\\\ \\hline M & -2,0 & 1,3 \\\\ \\hline D & 0,1 & 0,1 \\end{array}$$\n\n- $U$ and $M$ are **not** dominated (not even weakly) by $D$ for player 1: against $L$, $U$ gives $1>0$; against $R$, $M$ gives $1>0$.\n- Consider the mixed strategy $\\sigma_1=(\\tfrac12,\\tfrac12,0)$, which puts positive weight on $U$ and $M$. Its payoff:\n$$u_1(\\sigma_1,L)=\\tfrac12(1)+\\tfrac12(-2)=-\\tfrac12,\\qquad u_1(\\sigma_1,R)=\\tfrac12(-2)+\\tfrac12(1)=-\\tfrac12.$$\n- The pure strategy $D$ (i.e. $\\sigma_D=(0,0,1)$) gives $u_1(\\sigma_D,\\cdot)=0$ in **both** columns.\n\nSince $0 > -\\tfrac12$ in every column, **$D$ strictly dominates $\\sigma_1$** — even though $\\sigma_1$ only mixes over $U$ and $M$, which are themselves *not even weakly dominated*. $\\blacksquare$\n\n**Take-away:** you cannot decide whether a mixed strategy is dominated just by looking at the pure strategies in its support; you must evaluate its expected payoff directly.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Mixed strategy",
+            "Dominated strategy",
+            "Weak dominance"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "Slide: Game Theory p.82"
+          ],
+          "q": "What is a Vickrey Auction? Name the rational strategy in a Vickrey auction (no explanation required)!",
+          "answer": "**Vickrey auction = sealed-bid, second-price auction:** each bidder $i$ submits one sealed bid $s_i$; the **highest bidder wins** but pays the **second-highest bid** $r_i=\\max_{j\\ne i}s_j$. Winner's utility $u_i=v_i-r_i$ (where $v_i$ is her true valuation); all others get $0$.\n\n**Rational strategy:** **bid your true valuation**, $s_i=v_i$ — this is a **weakly dominant** strategy for every bidder (so no need to know others' valuations / common knowledge can be dropped).",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Vickrey auction",
+            "Second-price auction",
+            "Weakly dominant strategy"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.82"
+          ],
+          "q": "In a mixed-strategy Nash Equilibrium: Why must a player be indifferent between all pure strategies to which he assigns positive probability? (1 sentence)",
+          "answer": "Because $u_i(\\sigma^*)=\\sum_{s_i}\\sigma_i^*(s_i)\\,u_i(s_i,\\sigma_{-i}^*)$ is a *weighted average* of the pure-strategy payoffs $u_i(s_i,\\sigma_{-i}^*)$: if any pure strategy in the support paid **more** than another, the player could shift all weight onto the better one and strictly increase her payoff (violating the NE best-response condition), so **every** pure strategy given positive probability must yield the **same** payoff — equal to $u_i(\\sigma^*)$.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Indifference condition",
+            "Mixed Nash equilibrium",
+            "Best response"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.83"
+          ],
+          "q": "Assume ((a,b,0),(c,d,0)) is a mixed-strategy NE. Does the Indifference Condition imply a = b = ½? Give a short reasoning!",
+          "answer": "**No.** The indifference condition does **not** pin a player's own probabilities to $\\tfrac12$.\n\n**Reasoning:** in a mixed NE each player is indifferent among the pure strategies in *his own* support, but that indifference is created by the **opponent's** mixing probabilities, not by his own. Concretely, player 1's weights $(a,b,0)$ are chosen so that **player 2** is indifferent between his two active strategies, and player 2's weights $(c,d,0)$ make **player 1** indifferent. So $a$ and $b$ are determined by *player 2's* payoff numbers via player 1's-indifference equation for player 2 — in general $a\\ne b$, and $a=b=\\tfrac12$ only arises in special (symmetric) payoff structures such as Matching Pennies. (Also note $a+b=1$ merely because $(a,b,0)$ is a distribution; that alone does not force $a=b=\\tfrac12$.)\n\n**Method:** solve the *opponent's* indifference equation to get each player's mixing weights — exactly the Problem-6 recipe.",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Indifference condition",
+            "Mixed Nash equilibrium",
+            "Common misconception"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.83"
+          ],
+          "q": "In Cournot competition u_i(q₁,q₂) = q_i p(q) − c_i(q_i). Derive the defining equation for the reaction function r₂(·)!",
+          "answer": "With market price $p(q)=p(q_1+q_2)$, firm 2's profit is\n$$u_2(q_1,q_2)=q_2\\,p(q_1+q_2)-c_2(q_2).$$\n\n**First-order condition** (maximise over $q_2$, holding $q_1$ fixed) — product/chain rule:\n$$\\frac{\\partial}{\\partial q_2}\\Big[q_2\\,p(q_1+q_2)-c_2(q_2)\\Big]=p(q_1+q_2)+p'(q_1+q_2)\\,q_2-c_2'(q_2)=0.$$\n\nThe maximiser is firm 2's best response to $q_1$, i.e. $q_2=r_2(q_1)$. **Inserting $r_2(q_1)$ for $q_2$** gives the **defining equation of the reaction function**:\n$$\\boxed{\\,p\\big(q_1+r_2(q_1)\\big)+p'\\big(q_1+r_2(q_1)\\big)\\,r_2(q_1)-c_2'\\big(r_2(q_1)\\big)=0\\,}$$\n\n(analogous for $r_1(\\cdot)$). The **intersection** of $r_1$ and $r_2$ gives the Cournot NE.\n\n**Worked linear case** — demand $p(q)=\\max(0,1-q)$, cost $c_i(q_i)=c\\,q_i$:\n$$r_2(q_1)=\\tfrac12(1-q_1-c),\\quad r_1(q_2)=\\tfrac12(1-q_2-c)\\ \\Rightarrow\\ q_1^*=q_2^*=\\tfrac13(1-c).$$",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Cournot competition",
+            "Reaction function",
+            "Nash equilibrium"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.83"
+          ],
+          "q": "Explain why ((½,½),(½,½)) is a mixed-strategy NE in Matching Pennies!",
+          "answer": "**Matching Pennies** (both announce H or T; if they match player 1 wins, if they differ player 2 wins):\n\n$$\\begin{array}{c|c|c} & H & T \\\\ \\hline H & 1,-1 & -1,1 \\\\ \\hline T & -1,1 & 1,-1 \\end{array}$$\n\nThere is **no pure NE** (whoever loses always wants to switch). Check the mixed profile $((\\tfrac12,\\tfrac12),(\\tfrac12,\\tfrac12))$:\n\n**If player 2 plays $(\\tfrac12,\\tfrac12)$**, player 1's expected payoffs are\n$$u_1(H)=\\tfrac12(1)+\\tfrac12(-1)=0,\\qquad u_1(T)=\\tfrac12(-1)+\\tfrac12(1)=0.$$\nBoth pure strategies pay $0$, so player 1 is **indifferent** — every mixture, including $(\\tfrac12,\\tfrac12)$, is a best response. By the symmetric argument, if player 1 plays $(\\tfrac12,\\tfrac12)$ then player 2 is indifferent too.\n\nSince each player's $(\\tfrac12,\\tfrac12)$ is a best response to the other's $(\\tfrac12,\\tfrac12)$, **no one can gain by deviating** $\\Rightarrow$ it is a (mixed) Nash Equilibrium. (Equivalently: choose player 1's weight $q$ on $H$ so player 2 is indifferent $\\Rightarrow q=\\tfrac12$.)",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Matching Pennies",
+            "Mixed Nash equilibrium",
+            "Indifference condition"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Game Theory p.83"
+          ],
+          "q": "Derive the mixed-strategy NE in the Battle of the Sexes using the Indifference Condition!",
+          "answer": "**Battle of the Sexes** (deck: player 1 = row $\\{F,B\\}$, player 2 = column $\\{B,F\\}$; entries $u_1,u_2$):\n\n$$\\begin{array}{c|c|c} & B & F \\\\ \\hline F & 0,0 & 2,1 \\\\ \\hline B & 1,2 & 0,0 \\end{array}$$\n\nBoth prefer to coordinate, but player 1 prefers $F$ and player 2 prefers $B$. Two pure NE: $(F,F)$ and $(B,B)$. Now the mixed one.\n\nLet $\\sigma_1(F)=x$ and $\\sigma_2(B)=y$.\n\n**Player 1 indifferent between $F$ and $B$** (depends on player 2's $y$):\n$$\\underbrace{0\\cdot y+2\\,(1-y)}_{F}=\\underbrace{1\\cdot y+0\\,(1-y)}_{B}\\;\\Rightarrow\\;2-2y=y\\;\\Rightarrow\\;y=\\tfrac23.$$\n\n**Player 2 indifferent between $B$ and $F$** (depends on player 1's $x$):\n$$0\\cdot x+2\\,(1-x)=1\\cdot x+0\\,(1-x)\\;\\Rightarrow\\;2-2x=x\\;\\Rightarrow\\;x=\\tfrac23.$$\n\n**Mixed NE:** $\\big((\\tfrac23,\\tfrac13),(\\tfrac23,\\tfrac13)\\big)$ — each player puts $\\tfrac23$ on their *own* preferred outcome. Note that each player's mixing weight solves the **other** player's indifference equation (the general Problem-6 method).",
+          "extend": "Method is examinable in P6 even though this slide is not.",
+          "tags": [
+            "Game theory",
+            "Battle of the Sexes",
+            "Mixed Nash equilibrium",
+            "Indifference condition"
+          ]
         }
       ]
     }

@@ -12,44 +12,77 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Define a **clique** in your own words, and state what a **maximal clique** is.",
           "answer": "A **clique** is a vertex subset $U\\subseteq V$ whose induced subgraph is **complete** — i.e. for every pair $u,v\\in U$ there is an edge $\\{u,v\\}\\in E$ (everyone is directly adjacent to everyone else). It is the strongest possible notion of a cohesive subgroup. A **maximal clique** is a clique that is **not contained in any larger clique**: you cannot add a single further vertex that is adjacent to all current members. (Distinguish from a **maximum** clique, which is a clique of the largest size in $G$; every maximum clique is maximal, but not vice versa.)",
           "extend": "Clique = complete induced subgraph; maximal ≠ maximum.",
-          "tags": ["Clique", "Cohesion", "Definition"]
+          "tags": [
+            "Clique",
+            "Cohesion",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Why do cliques model **tight social groups** well, and what is the main limitation that motivates relaxations?",
           "answer": "In a clique every member is directly tied to every other member, so it captures **maximal mutual acquaintance / cohesion** — the intuition of a close-knit friendship circle where all pairs interact. **Limitation:** the all-pairs requirement is **too strict** for real networks — a single missing edge (two members who happen not to be connected) destroys the clique, even though the group is intuitively cohesive. Real social groups tolerate a few missing ties, so we **relax** cliques either by allowing longer paths (distance-based: $n$-cliques/clans/clubs) or by allowing a few missing neighbours (degree-based: $k$-cores/$k$-plexes).",
           "extend": "One missing edge kills a clique → relax it.",
-          "tags": ["Clique", "Motivation"]
+          "tags": [
+            "Clique",
+            "Motivation"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "In graph $G$ the vertex set $U=\\{a,b,c,d\\}$ has all edges present **except** $\\{a,d\\}$. Which statement is correct?",
           "answer": "$U$ is **not** a clique, because a clique requires an edge between **every** pair; the missing edge $\\{a,d\\}$ violates completeness. Any subset that avoids $a$–$d$ together (e.g. $\\{a,b,c\\}$ or $\\{b,c,d\\}$) can still be a clique. It is not a 'maximal clique' either, since it is not a clique at all. This is exactly the fragility that motivates relaxations.",
           "options": [
-            {"text": "$U$ is not a clique; a single missing edge breaks completeness.", "correct": true},
-            {"text": "$U$ is a clique because 5 of 6 edges are present.", "correct": false},
-            {"text": "$U$ is a maximum clique of $G$.", "correct": false},
-            {"text": "$U$ is a clique iff $a$ and $d$ have a common neighbour.", "correct": false}
+            {
+              "text": "$U$ is not a clique; a single missing edge breaks completeness.",
+              "correct": true
+            },
+            {
+              "text": "$U$ is a clique because 5 of 6 edges are present.",
+              "correct": false
+            },
+            {
+              "text": "$U$ is a maximum clique of $G$.",
+              "correct": false
+            },
+            {
+              "text": "$U$ is a clique iff $a$ and $d$ have a common neighbour.",
+              "correct": false
+            }
           ],
           "extend": "All pairs, no exceptions.",
-          "tags": ["Clique", "MC"]
+          "tags": [
+            "Clique",
+            "MC"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Distinguish **maximal** clique from **maximum** clique, with a one-line example.",
           "answer": "A **maximal** clique cannot be enlarged by adding an adjacent vertex (a *local* property). A **maximum** clique is a clique of the **largest cardinality** in the whole graph (a *global* property). Every maximum clique is maximal, but not conversely. Example: in a graph that is a triangle $\\{a,b,c\\}$ plus a separate edge $\\{d,e\\}$, the edge $\\{d,e\\}$ is a **maximal** clique (size 2) but the **maximum** clique is the triangle (size 3).",
           "extend": "Maximal = can't extend; maximum = biggest overall.",
-          "tags": ["Clique", "Definition"]
+          "tags": [
+            "Clique",
+            "Definition"
+          ]
         }
       ]
     },
@@ -61,44 +94,78 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P2.2"],
+          "sources": [
+            "ET21 P2.2"
+          ],
           "q": "Explain how to find all **maximal 2-cliques** in a graph (method), and give a worked example. Consider the graph with edges $\\{1,2\\},\\{2,3\\},\\{3,4\\},\\{4,5\\},\\{2,4\\}$.",
           "answer": "**Method.** $U$ is a **2-clique** iff for **every** pair $u,v\\in U$ the geodesic distance $\\mathrm{dist}_G(u,v)\\le 2$ (directly adjacent or sharing a common neighbour), and $U$ is **maximal** with this property. Practically: (1) compute the all-pairs shortest-path (distance) matrix; (2) build the auxiliary graph $G^{\\le 2}$ that has an edge for every vertex pair at distance $\\le 2$; (3) the maximal 2-cliques of $G$ are exactly the **maximal (ordinary) cliques of $G^{\\le 2}$**.\n\n**Worked example.** Distances: $1$–$2{=}1$, $1$–$3{=}2$ (via 2), $1$–$4{=}2$ (via 2), $1$–$5{=}3$; $2$–$3{=}1,2$–$4{=}1,2$–$5{=}2$ (via 4); $3$–$4{=}1,3$–$5{=}2$ (via 4); $4$–$5{=}1$. So the only pairs at distance $>2$ are $\\{1,5\\}$. Every vertex except that pair is mutually within distance 2. Hence the **maximal 2-cliques** are $\\{1,2,3,4\\}$ and $\\{2,3,4,5\\}$ — each is internally all-within-2 and maximal, and they cannot be merged because $1$ and $5$ are at distance 3.",
           "extend": "2-clique = all pairs within 2 hops; build $G^{\\le 2}$, take its maximal cliques.",
-          "tags": ["n-clique", "Computation", "ET21"]
+          "tags": [
+            "n-clique",
+            "Computation",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Give the formal definition of an **n-clique** and explain each symbol.",
           "answer": "$U\\subseteq V$ is an **$n$-clique** iff it is a **maximal** vertex set such that for all $u,v\\in U:\\ \\mathrm{dist}_G(u,v)\\le n$. Here $\\mathrm{dist}_G(u,v)$ is the **geodesic (shortest-path) distance** in the full graph $G$, $n$ is the allowed maximum distance, and 'maximal' means no further vertex can be added while keeping all pairwise distances $\\le n$. For $n=1$ this is the ordinary clique. **Caveat:** because $\\mathrm{dist}_G$ is measured in $G$, the connecting shortest paths may pass through vertices **outside** $U$ — so an $n$-clique's own induced subgraph can have diameter $>n$ or even be disconnected. This defect is what $n$-clans and $n$-clubs fix.",
           "extend": "n-clique: all pairwise geodesic distances ≤ n (measured in G).",
-          "tags": ["n-clique", "Definition"]
+          "tags": [
+            "n-clique",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Distinguish **n-clique**, **n-clan**, and **n-club**.",
           "answer": "All three relax the clique so that members are within distance $n$, but differ in how the distance is measured / constrained:\n- **$n$-clique:** maximal $U$ with $\\mathrm{dist}_G(u,v)\\le n$ for all pairs, distance taken in the **whole graph $G$**. Paths may leave $U$; the induced diameter can exceed $n$.\n- **$n$-clan:** an **$n$-clique** whose **own diameter is $\\le n$**, i.e. the connecting paths stay **inside $U$** ($\\mathrm{dist}_{G[U]}\\le n$). Every $n$-clan is an $n$-clique.\n- **$n$-club:** a **maximal** subgraph of **diameter $\\le n$** (defined by the diameter constraint directly, not required to be an $n$-clique first).\nEvery $n$-clan is both an $n$-clique and an $n$-club. For $n=1$ all coincide with the clique.",
           "extend": "Clique=distance in G; clan=diameter inside U; club=maximal diam≤n subgraph.",
-          "tags": ["n-clique", "n-clan", "n-club"]
+          "tags": [
+            "n-clique",
+            "n-clan",
+            "n-club"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Consider a path graph $P: a-b-c$ plus an isolated-from-them structure. Within $P$, which is true for $n=2$?",
           "answer": "In the path $a-b-c$ the distances are $a$–$b{=}1$, $b$–$c{=}1$, $a$–$c{=}2$ (via $b$). All pairs are within distance 2, so $\\{a,b,c\\}$ **is a 2-clique**. Because the connecting path $a$–$c$ runs through $b$, which is itself in $U$, the induced diameter is also 2, so it is additionally a **2-clan** and a **2-club**. It is **not** an ordinary (1-)clique since $\\{a,c\\}$ is not an edge.",
           "options": [
-            {"text": "$\\{a,b,c\\}$ is a 2-clique (and here also a 2-clan/2-club).", "correct": true},
-            {"text": "$\\{a,b,c\\}$ is a 1-clique.", "correct": false},
-            {"text": "$\\{a,b,c\\}$ is not a 2-clique because $a,c$ are not adjacent.", "correct": false},
-            {"text": "$\\{a,c\\}$ is at distance 3.", "correct": false}
+            {
+              "text": "$\\{a,b,c\\}$ is a 2-clique (and here also a 2-clan/2-club).",
+              "correct": true
+            },
+            {
+              "text": "$\\{a,b,c\\}$ is a 1-clique.",
+              "correct": false
+            },
+            {
+              "text": "$\\{a,b,c\\}$ is not a 2-clique because $a,c$ are not adjacent.",
+              "correct": false
+            },
+            {
+              "text": "$\\{a,c\\}$ is at distance 3.",
+              "correct": false
+            }
           ],
           "extend": "A path of 3 is a 2-clique via the middle node.",
-          "tags": ["n-clique", "MC"]
+          "tags": [
+            "n-clique",
+            "MC"
+          ]
         }
       ]
     },
@@ -110,44 +177,78 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Define a **k-core** and describe the algorithm to compute it.",
           "answer": "A **$k$-core** is a **maximal** connected/induced subgraph in which **every vertex has (internal) degree $\\ge k$** — each member has at least $k$ neighbours *inside the subgraph*. **Algorithm (core decomposition / peeling):** repeatedly remove any vertex whose current degree is $<k$ (and its incident edges); removals may lower neighbours' degrees, triggering further removals; stop when all remaining vertices have degree $\\ge k$. The surviving subgraph is the $k$-core. It is computed in near-linear time, which makes it a popular, scalable cohesion filter.",
           "extend": "k-core: peel off all degree-<k vertices repeatedly.",
-          "tags": ["k-core", "Definition", "Algorithm"]
+          "tags": [
+            "k-core",
+            "Definition",
+            "Algorithm"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "**Worked computation.** Vertices $\\{1,2,3,4,5\\}$ with edges $\\{1,2\\},\\{1,3\\},\\{2,3\\},\\{3,4\\},\\{4,5\\}$. Find the **2-core**.",
           "answer": "Compute internal degrees: $\\deg(1)=2,\\ \\deg(2)=2,\\ \\deg(3)=3,\\ \\deg(4)=2,\\ \\deg(5)=1$. **Peel degree $<2$:** vertex $5$ has degree $1$ → remove it. Now $\\deg(4)=1$ (only was connected to 3 and 5; 5 gone) → remove $4$. Now $\\deg(3)=2$ (neighbours 1,2), $\\deg(1)=2,\\ \\deg(2)=2$ — all $\\ge 2$, stop. **2-core $=\\{1,2,3\\}$** (the triangle). The pendant chain $3$–$4$–$5$ is stripped away because those vertices cannot maintain degree 2.",
           "extend": "Strip the tail 5 then 4 → triangle {1,2,3} survives.",
-          "tags": ["k-core", "Computation"]
+          "tags": [
+            "k-core",
+            "Computation"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Define a **k-plex** and state its relation to a clique.",
           "answer": "A **$k$-plex** is a **maximal** vertex set $U$ (with $|U|=s$) in which every vertex is adjacent to **at least $s-k$** of the other members — equivalently, each vertex may be **non-adjacent to at most $k-1$** other members. So a $k$-plex allows each node to miss up to $k-1$ ties. **Relation to clique:** a **$1$-plex is exactly a clique** (miss 0 ties, adjacent to all $s-1$ others). Increasing $k$ progressively tolerates more missing edges, giving a controllable, degree-based relaxation of the clique that stays 'clique-like' (unlike $k$-cores, which only bound minimum degree and can be much sparser).",
           "extend": "k-plex: each node misses ≤ k−1 ties; 1-plex = clique.",
-          "tags": ["k-plex", "Definition"]
+          "tags": [
+            "k-plex",
+            "Definition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Which statement correctly contrasts **k-cores** and **k-plexes**?",
           "answer": "A **$k$-core** bounds the **minimum internal degree** ($\\ge k$) and is computed cheaply by peeling; it can be large and only loosely cohesive. A **$k$-plex** bounds the number of **missing** ties per node (each adjacent to $\\ge |U|-k$ others), so it stays close to a clique. The '$1$-plex = clique' identity holds; there is no analogous 'core = clique' identity (the $(|U|-1)$-core equals a clique, not the $1$-core). k-plex detection is NP-hard like clique, whereas core decomposition is polynomial.",
           "options": [
-            {"text": "A k-core fixes minimum degree ≥ k (cheap, can be loose); a k-plex bounds missing ties per node (clique-like, 1-plex = clique).", "correct": true},
-            {"text": "A 1-core is exactly a clique.", "correct": false},
-            {"text": "k-cores are NP-hard while k-plexes are polynomial.", "correct": false},
-            {"text": "k-plex and k-core are two names for the same object.", "correct": false}
+            {
+              "text": "A k-core fixes minimum degree ≥ k (cheap, can be loose); a k-plex bounds missing ties per node (clique-like, 1-plex = clique).",
+              "correct": true
+            },
+            {
+              "text": "A 1-core is exactly a clique.",
+              "correct": false
+            },
+            {
+              "text": "k-cores are NP-hard while k-plexes are polynomial.",
+              "correct": false
+            },
+            {
+              "text": "k-plex and k-core are two names for the same object.",
+              "correct": false
+            }
           ],
           "extend": "Core = min-degree bound (easy); plex = missing-tie bound (clique-like).",
-          "tags": ["k-core", "k-plex", "MC"]
+          "tags": [
+            "k-core",
+            "k-plex",
+            "MC"
+          ]
         }
       ]
     },
@@ -159,35 +260,63 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "What is a **lambda-set**, and what notion of cohesion does it capture?",
           "answer": "A **lambda-set** is a vertex set $U$ such that for all $u,v\\in U$ and any $x\\notin U$, the **edge-connectivity** satisfies $\\lambda(u,v)>\\lambda(u,x)$ — every pair of members is joined by **more edge-disjoint paths** (equivalently, needs a larger minimum edge cut to separate) than either is to any outsider. It captures cohesion as **robustness to edge failure / flow capacity**: the group stays connected under edge deletions better internally than externally. This is a very different, connectivity-based view compared with the adjacency-count view of cliques/cores.",
           "extend": "Lambda-set: members share more edge-disjoint paths internally than to outsiders.",
-          "tags": ["lambda-set", "Connectivity"]
+          "tags": [
+            "lambda-set",
+            "Connectivity"
+          ]
         },
         {
           "type": "open",
           "freq": 1,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Define an **LS-set** and state its useful nesting property.",
           "answer": "An **LS-set** is a vertex set $U$ such that **every proper subset** $U'\\subsetneq U$ has **strictly more** edges to $U\\setminus U'$ (the rest of the group) than to $V\\setminus U$ (the outside world). Intuitively, no part of the group is more strongly attached to the exterior than to its own group. **Nesting property:** two LS-sets are either **disjoint** or one **contains** the other — they never partially overlap, so LS-sets form a clean **hierarchy** of nested cohesive groups, which is convenient for hierarchical community structure.",
           "extend": "LS-set: every subset bound tighter inward; LS-sets nest (disjoint or contained).",
-          "tags": ["LS-set", "Connectivity"]
+          "tags": [
+            "LS-set",
+            "Connectivity"
+          ]
         },
         {
           "type": "mc",
           "freq": 1,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Which is the defining idea behind LS-sets / lambda-sets, in contrast to cliques and k-plexes?",
           "answer": "LS-/lambda-sets define cohesion via **edge-connectivity / robustness to edge removal** (edge-disjoint paths, min cuts), not via counting direct adjacencies. Cliques and k-plexes are **adjacency-based** (who is directly tied to whom); k-cores bound minimum degree. LS-/lambda-sets instead ask how hard it is to **cut the group apart**, capturing flow and structural robustness.",
           "options": [
-            {"text": "Cohesion as edge-connectivity / hardness of disconnecting the group.", "correct": true},
-            {"text": "Cohesion as maximum geodesic distance ≤ n.", "correct": false},
-            {"text": "Cohesion as every vertex having degree ≥ k.", "correct": false},
-            {"text": "Cohesion as every pair being directly adjacent.", "correct": false}
+            {
+              "text": "Cohesion as edge-connectivity / hardness of disconnecting the group.",
+              "correct": true
+            },
+            {
+              "text": "Cohesion as maximum geodesic distance ≤ n.",
+              "correct": false
+            },
+            {
+              "text": "Cohesion as every vertex having degree ≥ k.",
+              "correct": false
+            },
+            {
+              "text": "Cohesion as every pair being directly adjacent.",
+              "correct": false
+            }
           ],
           "extend": "Connectivity-based, not adjacency-based.",
-          "tags": ["LS-set", "lambda-set", "MC"]
+          "tags": [
+            "LS-set",
+            "lambda-set",
+            "MC"
+          ]
         }
       ]
     },
@@ -199,35 +328,64 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P2.3"],
+          "sources": [
+            "ET21 P2.3"
+          ],
           "q": "**Clique$(G,k)$** ('does $G$ have a clique of size $\\ge k$?') is NP-complete (proven by polynomial mapping from SAT). Give a **less mathematical, intuitive** explanation of why the problem is so hard.",
           "answer": "Intuitively, finding a large clique is hard because there is **no local information that tells you where to look** and **no way to build the group up safely**. To be certain that $k$ people all mutually know each other, you essentially have to **try out enormously many combinations** of $k$ members — the number of candidate subsets grows **exponentially** ($\\binom{|V|}{k}$). Worse, cohesion is a **global all-pairs** property: a very promising partial group (say $k-1$ people who all know each other) can **fail to extend at all**, and no cheap check reveals that in advance — you cannot greedily grow a clique with any guarantee, and a good-looking start can be a dead end. So there is no known shortcut better than, in the worst case, checking exponentially many possibilities. (Formally, SAT — a canonical hard problem — can be re-expressed as a clique problem, so clique is 'at least as hard as everything in NP'.)",
           "extend": "No shortcut: all-pairs global check, exponentially many subsets, greedy start can dead-end.",
-          "tags": ["NP-complete", "Complexity", "ET21"]
+          "tags": [
+            "NP-complete",
+            "Complexity",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Sketch why **Clique$(G,k)$ is in NP** and what the SAT reduction establishes.",
           "answer": "**In NP:** given a *certificate* (a proposed vertex set $U$ with $|U|\\ge k$), we can **verify in polynomial time** that all $\\binom{|U|}{2}$ pairs are edges — a fast check of a guessed solution, which is exactly what NP requires. **SAT reduction (NP-hardness):** one shows a **polynomial-time mapping** that turns any SAT/3-SAT formula $\\varphi$ into a graph $G_\\varphi$ and bound $k$ such that $\\varphi$ is satisfiable **iff** $G_\\varphi$ has a clique of size $\\ge k$ (e.g. one vertex per literal-per-clause, edges between consistent literals in different clauses, $k=$ number of clauses). Since SAT is NP-complete, this proves Clique is **NP-hard**; together with NP-membership, Clique is **NP-complete**.",
           "extend": "Verify a guess fast (NP) + SAT maps into it (NP-hard) ⇒ NP-complete.",
-          "tags": ["NP-complete", "SAT", "Complexity"]
+          "tags": [
+            "NP-complete",
+            "SAT",
+            "Complexity"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "Which statement about the complexity of clique detection is correct?",
           "answer": "Clique$(G,k)$ is **NP-complete**: it is in NP (a proposed clique is verified in polynomial time) and NP-hard (polynomial reduction from SAT). It is **not** known to be solvable in polynomial time (that would imply P = NP). Note the contrast with **k-core** computation, which **is** polynomial — a key reason cores are used as scalable filters.",
           "options": [
-            {"text": "Clique(G,k) is NP-complete: in NP and NP-hard via reduction from SAT.", "correct": true},
-            {"text": "Clique(G,k) is solvable in polynomial time by greedy growth.", "correct": false},
-            {"text": "Clique(G,k) is undecidable.", "correct": false},
-            {"text": "Clique(G,k) is in NP but not NP-hard.", "correct": false}
+            {
+              "text": "Clique(G,k) is NP-complete: in NP and NP-hard via reduction from SAT.",
+              "correct": true
+            },
+            {
+              "text": "Clique(G,k) is solvable in polynomial time by greedy growth.",
+              "correct": false
+            },
+            {
+              "text": "Clique(G,k) is undecidable.",
+              "correct": false
+            },
+            {
+              "text": "Clique(G,k) is in NP but not NP-hard.",
+              "correct": false
+            }
           ],
           "extend": "NP-complete = in NP + NP-hard.",
-          "tags": ["NP-complete", "MC"]
+          "tags": [
+            "NP-complete",
+            "MC"
+          ]
         }
       ]
     },
@@ -239,44 +397,231 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P2.3"],
+          "sources": [
+            "RT20 P2.3"
+          ],
           "q": "You are a network-analysis specialist at **Twitter**, tasked to **early-detect small groups forming new conspiracy theories** in the follower network. (1) Which dense-subnetwork model would you choose and **why**? (2) Give **one counter-argument** against using dense-subnetwork models for this task.",
           "answer": "**(1) Choice.** Because the target is **small, tightly-interacting, emerging** groups, I would pick a **strict but slightly tolerant, degree-based model — a $k$-plex (small $k$, e.g. 2-plex)**, or a **k-core pre-filter followed by clique/k-plex search**. Reasoning: a new conspiracy cluster is a set of accounts that follow/interact with **almost all** of each other; a plain clique is too fragile (a single missing follow breaks it), while a $k$-plex tolerates a few missing ties yet still guarantees near-complete mutual connection — matching a genuine tight cell. A **k-core** is a cheap first pass on the huge follower graph to strip low-degree accounts before the expensive clique/plex step, giving scalability. (Distance relaxations like 2-clubs are an acceptable alternative for reachability-based cells.)\n\n**(2) Counter-argument.** Dense-subnetwork models are **structure-only**: they flag any tightly-connected group regardless of *content*, so they produce **many false positives** — fan clubs, families, study groups and other benign tight communities look identical to a conspiracy cell. They also **detect groups only after the dense structure has already formed** (poor at the truly earliest stage) and are **sensitive to how ties are defined** (follow vs retweet vs mention) and to the NP-hard cost of exact clique search. So cohesion structure alone is a weak signal and must be combined with content/text analysis.",
           "extend": "Pick k-plex/k-core (tolerant + scalable); counter: structure-only ⇒ benign tight groups = false positives.",
-          "tags": ["Application", "Scenario", "RT20"]
+          "tags": [
+            "Application",
+            "Scenario",
+            "RT20"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P2.3"],
+          "sources": [
+            "ET21 P2.3"
+          ],
           "q": "Despite the NP-completeness of clique detection, how can we **empirically compare properties of dyadic (pairwise) social relations WITHIN cliques vs OUTSIDE cliques** in a large social network?",
           "answer": "We do **not** need a global optimal clique solution to study dyads statistically. Approach: (1) **sample / enumerate** cohesive subgroups where feasible — e.g. extract many (maximal) cliques or cheap relaxations (k-cores/k-plexes) using heuristics or work on tractable local neighbourhoods rather than solving the NP-hard problem exactly. (2) **Label each dyad** (pair of actors) as *within* a detected dense subgroup or *outside* one. (3) **Measure a dyadic property** on both groups — e.g. tie strength / interaction frequency, homophily (shared attributes, age, interests), reciprocity, or mean geodesic distance. (4) **Compare the two distributions statistically** (means, tests, effect sizes) to test hypotheses such as 'dyads inside cliques interact more / are more homophilous than dyads outside'. Because this is an **empirical, aggregate/statistical** comparison over sampled dyads, the worst-case exponential cost of *exact* clique finding is irrelevant — approximate or partial subgroup detection is enough to compare average properties.",
           "extend": "Sample subgroups, label dyads inside/outside, compare a dyadic property statistically — no exact clique needed.",
-          "tags": ["Application", "Dyads", "ET21"]
+          "tags": [
+            "Application",
+            "Dyads",
+            "ET21"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "How does the **choice of dense-subnetwork model** depend on the community-detection goal? Give the key trade-offs.",
           "answer": "The model encodes what you mean by 'group', trading **cohesion strictness vs tolerance vs cost**:\n- **Clique / $k$-plex ($k$ small):** very tight, near-complete mutual acquaintance; best for small close-knit cells, but strict and **NP-hard**.\n- **$n$-clique/clan/club:** groups defined by **reachability within $n$ hops**; good when short indirect ties matter (e.g. within-2-steps), looser than cliques.\n- **$k$-core:** cheap, **scalable** minimum-degree filter for very large graphs; loose cohesion, ideal as a pre-filter.\n- **LS-/lambda-sets:** groups that are **robust to disconnection** (flow/connectivity); good for structural-resilience questions.\nRule of thumb: stricter models → higher precision but higher cost and fragility; looser models → cheaper and more tolerant but noisier. Often combine (k-core pre-filter → clique/plex refinement).",
           "extend": "Strict = precise but costly/fragile; loose = cheap but noisy; combine them.",
-          "tags": ["Application", "Model-choice"]
+          "tags": [
+            "Application",
+            "Model-choice"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["Dense"],
+          "sources": [
+            "Dense"
+          ],
           "q": "For scalably screening a very large follower graph before an expensive exact clique/k-plex search, which model is the most sensible **first-pass filter**?",
           "answer": "A **k-core** is the right first pass: core decomposition runs in near-linear (polynomial) time and strips away all low-degree vertices that cannot belong to any dense group, drastically shrinking the graph before the NP-hard clique/k-plex step. Running exact clique/maximum-clique first defeats the purpose (it is the expensive part), and LS-sets/n-clubs are more costly and less suited to a cheap pre-filter.",
           "options": [
-            {"text": "k-core decomposition (polynomial, strips low-degree nodes first).", "correct": true},
-            {"text": "Maximum-clique search on the full graph.", "correct": false},
-            {"text": "Enumerating all LS-sets first.", "correct": false},
-            {"text": "Computing all n-clubs for n up to the diameter.", "correct": false}
+            {
+              "text": "k-core decomposition (polynomial, strips low-degree nodes first).",
+              "correct": true
+            },
+            {
+              "text": "Maximum-clique search on the full graph.",
+              "correct": false
+            },
+            {
+              "text": "Enumerating all LS-sets first.",
+              "correct": false
+            },
+            {
+              "text": "Computing all n-clubs for n up to the diameter.",
+              "correct": false
+            }
           ],
           "extend": "Peel with k-core first, then do the expensive clique step on what survives.",
-          "tags": ["Application", "k-core", "MC"]
+          "tags": [
+            "Application",
+            "k-core",
+            "MC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "The deck closes with two 'Possible Exam Questions' slides (p.37–38) that collect the questions below. Per the official fact sheet, roughly 30–40% of the exam is drawn directly from this pool or from only minor variants of it.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "In how far can Emergence as a point of view mediate between individualistic and collectivistic points of view when investigating groups? (2–3 sentences)",
+          "answer": "The **individualist** school holds that all group phenomena can be derived from analysing dyadic individual relations, whereas the **collectivist** school assigns an independent reality and its own parameters to groups over and above their members. **Emergence** (the modern view) mediates between the two: group-level structure *emerges* from the individual interactions yet is not fully reducible to them. Thus one needs neither a pure reduction to dyads nor a fully autonomous group reality.",
+          "tags": [
+            "groups",
+            "emergence",
+            "social-psychology"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "Nominate two characteristics of small groups!",
+          "answer": "Any two of: fewer than about **20 members** (tied to human social-perception limits); members share a **network of interpersonal attraction**; often **common goals and common norms**, a special communication structure, a special role- and affect-structure, and **group awareness**. Homans additionally requires that members communicate **face-to-face**, often, over a span of time.",
+          "tags": [
+            "groups",
+            "small-groups",
+            "social-psychology"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "What are quasi groups? (1 sentence)",
+          "answer": "A **quasi group** is merely a *profile cluster* — a set of individuals grouped only by shared profile/attribute similarity, not by actual social ties or interaction — and is therefore not a group in the full social sense.",
+          "extend": "Recall the slide's warning: clustering profile elements of individuals to find groups risks producing only quasi groups; determining groups via the social network avoids this.",
+          "tags": [
+            "groups",
+            "quasi-group",
+            "sociometry"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "Is a (Web-)community a group in the sociological sense? Give one supporting argument and one counter-argument!",
+          "answer": "**Supporting:** a web-community can share common goals, common norms, a special communication structure and group awareness, and its members subjectively identify with an in-group versus out-group (Tajfel's Social Identity Theory) — all hallmarks of a group. **Counter:** it typically has far more than ~20 members (beyond the social-perception limit) and its communication is not face-to-face, which Homans' definition requires, so it may be only a quasi group / profile cluster rather than a group in the strict sociological sense.",
+          "tags": [
+            "groups",
+            "web-community",
+            "social-identity-theory"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "Can cliques overlap? Explain your answer briefly!",
+          "answer": "Yes. A graph usually contains **many different maximal cliques, and they can overlap without being identical** — i.e. two distinct maximal cliques may share one or more vertices. For example, two triangles that share a single common vertex are both maximal cliques and overlap in that vertex. (Only when one clique is a subset of another do we speak of nesting; distinct maximal cliques merely intersect.)",
+          "tags": [
+            "cliques",
+            "overlap",
+            "maximal-clique"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Dense Subnetworks p.37"
+          ],
+          "q": "Given the definitions [U is N-clique iff ∀u,v∈V: dist_G(u,v) ≤ N; U is N-club iff diam(G[U]) ≤ N; U is N-clan iff U is maximal N-clique and diam(G[U]) ≤ N]: Name all N-cliques, N-clubs, N-clans in the following graph!",
+          "answer": "Taking $N=2$ on this graph (edges $1\\!-\\!2,\\ 1\\!-\\!3,\\ 2\\!-\\!3,\\ 2\\!-\\!4,\\ 3\\!-\\!5,\\ 4\\!-\\!6,\\ 5\\!-\\!6$):\n- **maximal 2-cliques:** $\\{1,2,3,4,5\\}$ and $\\{2,3,4,5,6\\}$ — nodes 1 and 6 are at distance 3, so no 2-clique can contain both.\n- **2-clubs:** $\\{1,2,3,4\\}$, $\\{1,2,3,5\\}$ and $\\{2,3,4,5,6\\}$ — each *induced* subgraph has diameter $\\le 2$.\n- **2-clan:** $\\{2,3,4,5,6\\}$ — the only maximal 2-clique whose induced diameter is $\\le 2$; $\\{1,2,3,4,5\\}$ has induced diameter 3 (path $4\\!-\\!2\\!-\\!3\\!-\\!5$), so it is not a clan.",
+          "extend": "This is the same red graph shown on the N-clique/N-club/N-clan example slide, so memorise the worked result. Every N-clan is an N-clique and every N-clan is an N-club, but not every N-club is an N-clan.",
+          "tags": [
+            "n-clique",
+            "n-club",
+            "n-clan",
+            "worked-example"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Dense Subnetworks p.38"
+          ],
+          "q": "Explain why N-cliques do not have to be connected!",
+          "answer": "The $N$-clique condition is **non-local**: $\\mathrm{dist}_G(u,v)\\le N$ is measured in the *whole* graph $G$, not in the induced subgraph $G[U]$. The shortest paths that realise $\\mathrm{dist}_G(u,v)\\le N$ may run through vertices **outside** $U$, so within $G[U]$ two members can be far apart or even mutually unreachable. Consequently $G[U]$ need not be connected and can have $\\mathrm{diam}(G[U]) > N$.",
+          "tags": [
+            "n-clique",
+            "connectivity",
+            "non-local"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Dense Subnetworks p.38"
+          ],
+          "q": "Are N-clubs closed under exclusion and are they nested? Explain briefly!",
+          "answer": "**No** on both counts. Unlike cliques, the distance-based relaxations ($N$-cliques, $N$-clubs, $N$-clans) are **not generally closed under exclusion** — removing a member can violate the diameter (or maximality) condition — and they are **not nested**. These are precisely the socially meaningful structural properties that cliques possess but that these constructs lose.",
+          "extend": "Contrast with N-plexes, which ARE closed under exclusion and nested, making them better candidates for social groups than the distance-based structures.",
+          "tags": [
+            "n-club",
+            "closed-under-exclusion",
+            "nested"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Dense Subnetworks p.38"
+          ],
+          "q": "What are considerations when choosing N if N-cliques are used as prototypes for social groups in a social network? (1–2 sentences)",
+          "answer": "Small distances are characteristic **even of very large** social networks (cf. the 'six degrees' effect), so an over-large $N$ lets an $N$-clique swallow a huge, socially meaningless portion of the network. $N$ should therefore be kept small (typically $N=1$, an ordinary clique, or $N=2$); with larger $N$ the structure becomes interesting for modelling influence/neighbourhood spheres and information flow rather than as a tight social group.",
+          "tags": [
+            "n-clique",
+            "parameter-choice",
+            "small-world"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Dense Subnetworks p.38"
+          ],
+          "q": "Is the problem \"Find the size k of a maximum clique of an undirected graph G\" efficiently solvable? (1–2 sentences, informal explanation)",
+          "answer": "**No, not efficiently in general.** The decision problem $\\mathrm{CLIQUE}(G,k)$ — 'does $G$ contain a clique of size at least $k$?' — is **NP-complete** (proved by reduction from SATISFIABILITY), and the maximum $k$ can be recovered from it by binary search in $O(T(|V|)\\log|V|)$. Hence, unless $\\mathrm{P}=\\mathrm{NP}$, no polynomial algorithm exists; naive exhaustive search costs $O(|V|^2\\,2^{|V|})$, improvable only to an exponential base of about $1.38$.",
+          "extend": "Remember the summary table: clique and N-plex are closed-under-exclusion and nested but NOT computationally tractable, whereas N-core is the reverse (tractable, but neither closed under exclusion nor nested).",
+          "tags": [
+            "clique",
+            "np-complete",
+            "complexity"
+          ]
         }
       ]
     }

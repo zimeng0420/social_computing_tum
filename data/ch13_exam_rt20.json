@@ -12,20 +12,32 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P1.2"],
+          "sources": [
+            "RT20 P1.2"
+          ],
           "q": "**Social Context.** (1) Provide a definition of **short-term mobile social context** in your own words. (2) Attempt a definition for the tentative concept **\"ultra-short-term social context\"**.",
           "answer": "**(1) Short-term mobile social context.** The *social* part of context describes the social situation surrounding a user: which other people are (co-)present, their relationships, roles and the social setting. *Mobile* means it is sensed/derived on the move via the user's mobile device and its sensors (location, Bluetooth/WiFi proximity, microphone, calendar). *Short-term* means the currently active, transient social situation — who is physically co-present **right now** and the ongoing interaction — as opposed to stable long-term ties. So: **the momentarily sensed, transient social situation of a mobile user (the co-present people and the current social interaction), inferred from the phone in the here-and-now and valid only for the current encounter.**\n\n**(2) Ultra-short-term social context.** A still finer time scale, describing the **instantaneous micro-social state of an interaction** — on the order of seconds or sub-seconds. It captures a single social act or micro-signal: the current conversational turn, a glance, a gesture, the momentary attentional/affective configuration between the co-present people. Where short-term context describes *who is around and what interaction is happening*, ultra-short-term context describes *the immediate micro-dynamics inside that interaction at this instant*.",
           "extend": "Short-term = who's co-present now; ultra-short-term = the sub-second micro-signal (glance, turn, gesture) inside the interaction.",
-          "tags": ["Context","Social Context","Definition"]
+          "tags": [
+            "Context",
+            "Social Context",
+            "Definition"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P1.3"],
+          "sources": [
+            "RT20 P1.3"
+          ],
           "q": "A company plans a new **mobile dating app**. As a social gaming / social computing expert, suggest context ideas and their use, judged on creativity/uniqueness, user acceptance, realism, utility, fun and business potential. Give: (1) one **mobile context** idea and its use, (2) one **short-term social context** idea and its use, (3) one **long-term social context** idea and its use.",
           "answer": "**(1) Mobile context — venue/activity context.** From location + venue category + accelerometer the app infers the user's current *situation* (at a concert, gym, museum, hiking). **Use:** surface matches who are currently at the *same kind of venue* or nearby and open to a spontaneous meet-up (\"people who also love live music, here now\"). Utility + fun (real, low-effort meetings), unique vs. plain geo-distance apps, clear business potential (venue partnerships).\n\n**(2) Short-term social context — current co-presence.** Detect who the user is *with right now* (alone vs. out with a group) via proximity sensing. **Use:** a \"wingmen\"/availability mode — only show the user as available when alone, or trigger a **double-date** feature when two befriended users are co-present with the app. Raises acceptance (respects the moment, no awkward pings mid-date) and adds a playful social-game layer.\n\n**(3) Long-term social context — stable social circles.** Use durable memberships and ties (workplace, clubs, long-term friend groups, mutual friends). **Use:** **friend-of-friend / shared-community matching** that boosts trust and safety (\"3 mutual friends, both in the climbing club\"). Strong realism and acceptance (trust reduces catfishing fear), high utility, and a defensible business moat via the social graph.",
           "extend": "Mobile = where/what you're doing now; short-term social = who's with you now; long-term social = your stable circles (friends-of-friends for trust).",
-          "tags": ["Context","Application","Dating App"]
+          "tags": [
+            "Context",
+            "Application",
+            "Dating App"
+          ]
         }
       ]
     },
@@ -37,29 +49,47 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P2.1"],
+          "sources": [
+            "RT20 P2.1"
+          ],
           "q": "Describe the **basic idea of the Social Semantic Web**! (Just listing terms from the lecture slide will not count.)",
           "answer": "The Social Semantic Web is the **convergence of the Social Web and the Semantic Web**. The **Social Web** (Web 2.0) is about people: user-generated content, social networks, collaboration and bottom-up **folksonomies** (free tagging). The **Semantic Web** is about machines: formally structured, machine-readable data with **ontologies, RDF and linked data** so that meaning can be processed and reasoned over. The basic idea is to **add machine-understandable semantics to socially produced content and relations** — enriching users' tags, contributions and social ties with formal structure (e.g. FOAF for people/relations, SIOC for online communities). This makes social data **interoperable, linkable and reasoning-capable across platforms**, bridging bottom-up folksonomies with top-down ontologies so that machines can interpret and integrate what people collectively create.",
           "extend": "Social Web (people, tags, folksonomies) + Semantic Web (ontologies, RDF, linked data) → machines understand social content. FOAF/SIOC.",
-          "tags": ["Social Semantic Web","Web 2.0","Ontologies"]
+          "tags": [
+            "Social Semantic Web",
+            "Web 2.0",
+            "Ontologies"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P2.2"],
+          "sources": [
+            "RT20 P2.2"
+          ],
           "q": "Provide a **general characterization of Game Mechanics for Social Games**!",
           "answer": "**Game mechanics** are the formal rules and constructs that define how a game works — the actions available to players, the rules governing them, and the feedback/reward loops that drive engagement. For **social games** they are specifically built to **exploit the social graph and social interaction**. General characterization:\n\n- **Building blocks of play:** rules + incentive structures that produce emergent, engaging behaviour (progression, resource/collection mechanics, appointment mechanics, competition via leaderboards, cooperation).\n- **Socially driven:** they leverage friends and the network — **asynchronous multiplayer** interaction, **reciprocity/social obligation** (help requests, gifting), **virality** (invite-to-progress), and **status/reputation**.\n- **Motivation:** they target both **intrinsic** motives (fun, mastery, social relatedness/competence) and **extrinsic** ones (points, badges, status), often framed by self-determination theory.\n- **Business logic:** virality and retention loops fuel growth and monetization.\n\nIn short: **rule-based incentive structures that turn the social network itself into the core engagement and growth engine.**",
           "extend": "Rules + reward loops that harness the social graph: reciprocity, virality, asynchronous multiplayer, status — intrinsic + extrinsic motivation.",
-          "tags": ["Game Mechanics","Social Games","Motivation"]
+          "tags": [
+            "Game Mechanics",
+            "Social Games",
+            "Motivation"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P2.3"],
+          "sources": [
+            "RT20 P2.3"
+          ],
           "q": "You are a network-analysis specialist at Twitter, tasked with **early-detecting small groups developing new conspiracy theories** during the US election. New-content detection is handled by an NLP colleague; your boss insists you use **dense sub-network models** on the **follower network**. (1) Which dense sub-network model would you choose and why? (2) Give one **counter-argument** against using dense-subnetwork models for this task.",
           "answer": "**(1) Model & why — a relaxed cohesive-subgroup model (k-core / k-plex / n-clique), not strict cliques.** Emerging groups form follower structures that are dense but **not perfectly connected** — a strict **clique** (every pair linked) is too rigid and would miss a young, still-forming group. A **relaxed** model such as a **k-plex** (each member connected to all but k others) or **k-core** (every member has ≥ k internal links) tolerates missing edges while still requiring genuine cohesion, and both are **computationally feasible** on a huge follower graph (unlike clique enumeration, which is NP-hard). I would therefore choose a k-core / k-plex to balance cohesion with robustness to missing links.\n\n**(2) One counter-argument.** Density is **content-blind**: most dense follower groups are perfectly benign (families, fan clubs, sports teams, colleagues), so dense-subgraph detection yields a **huge false-positive rate** and needs the NLP signal anyway. Worse, a group that is *already dense* has typically **already coalesced and started spreading** — by the time the subgraph is measurably dense, early detection has failed. So structural density is both a poor proxy for conspiracy content and a *lagging* indicator, undermining the \"early\" goal.",
           "extend": "Choose relaxed cohesion (k-core/k-plex) over cliques — tolerant + tractable. Counter: density ≠ conspiracy (benign dense groups everywhere) and dense = already too late.",
-          "tags": ["Dense Subnetworks","k-core","Application"]
+          "tags": [
+            "Dense Subnetworks",
+            "k-core",
+            "Application"
+          ]
         }
       ]
     },
@@ -71,29 +101,47 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P3.1"],
+          "sources": [
+            "RT20 P3.1"
+          ],
           "q": "**PageRank:** explain the expression for PageRank centrality (for damping $d\\approx 1$):\n$$c(p)=\\sum_{q\\in\\Gamma^-(p)} \\frac{c(q)}{\\deg^+(q)}$$\nwhere $\\Gamma^-(p)$ denotes the set of in-neighbors of $p$.",
           "answer": "The formula defines importance **recursively as flow along directed edges**. $c(p)$ is the centrality of page $p$. $\\Gamma^-(p)$ is the set of **in-neighbors** — the pages $q$ that link *to* $p$. Each such $q$ passes on a share of **its own** centrality $c(q)$, split **equally among all pages it points to**; $\\deg^+(q)$ is $q$'s **out-degree**, so the share sent along each outgoing edge is $c(q)/\\deg^+(q)$. Summing these incoming shares gives $p$'s centrality.\n\nIntuition: a page is important if it is pointed to by **important pages that do not point to too many others** — a link from a focused, prestigious page is worth more than a link from a page that links to everyone. The value $c$ is the **self-consistent (stationary) distribution** of a random surfer following links. $d\\approx 1$ means the **damping/teleportation term is dropped**: we ignore random restarts and consider pure link-flow, so the equation is the homogeneous eigenvector relation without the baseline $(1-d)/N$ term.",
           "extend": "You get a slice of each backlinker's score, divided by how many links it hands out; d≈1 drops the teleport term (pure link flow).",
-          "tags": ["PageRank","Centrality","Formula"]
+          "tags": [
+            "PageRank",
+            "Centrality",
+            "Formula"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P3.2"],
+          "sources": [
+            "RT20 P3.2"
+          ],
           "q": "**Random walk centrality:** explain the expression for the probability $p_{js}$ of finding ourselves at vertex $j$ after $r$ steps for a walk starting at $s$ (neglecting the sink corrections $M\\to M^t$, i.e. setting $\\forall i: M_{it}=0$):\n$$p_{js}=[M^r]_{js}, \\qquad M_{ij}=\\frac{A_{ij}}{k_j}=\\text{prob. of going from } j \\text{ to } i \\text{ in one step.}$$",
           "answer": "$M$ is the **one-step transition matrix** of a random walk. Its entry $M_{ij}=A_{ij}/k_j$ is the probability of moving **from $j$ to $i$** in a single step: $A_{ij}$ is the adjacency entry (1 if the edge $j\\!\\to\\! i$ exists, else 0) and dividing by $k_j$ (the degree / number of out-edges of $j$) makes the walker pick **uniformly at random among $j$'s neighbours**, so each column sums to 1 — a valid probability distribution.\n\nRaising $M$ to the power $r$ chains $r$ independent steps: by the Chapman–Kolmogorov rule, $[M^r]_{js}$ sums the probabilities over **all length-$r$ paths from $s$ to $j$**, giving the total probability of being **at $j$ after exactly $r$ steps having started at $s$**. Random-walk centrality then rates a vertex by how often such a diffusing walk visits/ends at it. Setting $M_{it}=0$ for the sink $t$ would make $t$ absorbing (the walk stops there); here that correction is neglected.",
           "extend": "M = column-stochastic step matrix (A_ij/k_j); M^r = r-step transition; [M^r]_js = prob. of being at j after r steps from s.",
-          "tags": ["Random Walk","Centrality","Transition Matrix"]
+          "tags": [
+            "Random Walk",
+            "Centrality",
+            "Transition Matrix"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P3.3"],
+          "sources": [
+            "RT20 P3.3"
+          ],
           "q": "**Shortest-path betweenness** is $c(v)=\\sum_{a\\neq v}\\sum_{b\\neq v}\\delta_{ab}(v)$ with $\\delta_{ab}(v)=\\sigma_{ab}(v)/\\sigma_{ab}$, where $\\sigma_{ab}(v)$ is the number of shortest $a\\!-\\!b$ paths through $v$ and $\\sigma_{ab}$ the total number of shortest $a\\!-\\!b$ paths. A variant for large-company social networks: instead of *all* shortest $a\\!-\\!b$ paths, only use those that pass through **at least one node of a pre-determined set $Z$**. Provide and discuss one **pro** and one **counter** argument.",
           "answer": "**Pro.** In a large company, $Z$ can be the set of *organizationally meaningful* nodes — managers, official communication hubs, compliance/gatekeeper roles. Restricting to shortest paths that pass through $Z$ makes betweenness measure **brokerage relative to sanctioned/critical channels** rather than all traffic: it highlights who is central *for the flows that actually matter* (information that must route through a gatekeeper), filters out irrelevant peripheral chatter, and answers questions like \"who mediates access to leadership?\". It focuses the metric on the structurally important backbone.\n\n**Counter.** The variant is **only as good as the (subjective) choice of $Z$** and **systematically ignores communication that bypasses $Z$**. Real influence in companies often flows through **informal channels** that avoid official nodes; those informal brokers — arguably the most interesting ones — are made invisible, and a node genuinely central in the *whole* network is undervalued if it doesn't route through $Z$. This biases and distorts the measure and makes it easy to game by simply avoiding $Z$.",
           "extend": "Restricting to paths through Z focuses on official gatekeeper flows (pro) but hides informal brokers and hinges on a subjective Z (counter).",
-          "tags": ["Betweenness","Centrality","Variant"]
+          "tags": [
+            "Betweenness",
+            "Centrality",
+            "Variant"
+          ]
         }
       ]
     },
@@ -105,29 +153,47 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P4.1"],
+          "sources": [
+            "RT20 P4.1"
+          ],
           "q": "**Graph clustering.** (1) Why are **agglomerative (bottom-up)** graph-clustering algorithms \"easier\" than **splitting-based (divisive)** ones? (2) Should you use **shifting-based** methods as a **sole** graph-clustering approach?",
           "answer": "**(1)** Agglomerative clustering starts with every node in its own cluster and repeatedly **merges the closest pair**. At each step the decision is *local and small*: among the $O(k^2)$ current cluster pairs, pick the most similar — a well-defined greedy choice. Divisive clustering must instead decide, for a cluster, **how to split it into two**, but the number of ways to bipartition a set of $n$ elements is **exponential** ($2^{\\,n-1}-1$ nontrivial cuts). Searching that exponential partition space for the best split is combinatorially hard, whereas merging searches only a polynomial set of pairs — hence agglomerative is easier.\n\n**(2)** **No — not on its own.** Shifting-based methods **move individual nodes between existing clusters** to improve a quality function (local, Kernighan–Lin-style optimization). They only **refine** a given clustering and are **prone to getting stuck in local optima**, and they need a reasonable **initial partition** to start from. They are best used as a **post-processing / refinement step** on top of another method (e.g. an agglomerative or spectral initialization), not as the sole clustering approach.",
           "extend": "Merging searches O(k²) pairs; splitting searches 2^(n-1) cuts — that's why bottom-up is easier. Shifting = refinement only (local optima), never solo.",
-          "tags": ["Graph Clustering","Agglomerative","Refinement"]
+          "tags": [
+            "Graph Clustering",
+            "Agglomerative",
+            "Refinement"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P4.2"],
+          "sources": [
+            "RT20 P4.2"
+          ],
           "q": "**Metric clustering.** (1) Give one Social Computing application for which a **crisp** cluster assignment ($r_{nk}\\in\\{0,1\\}$) is a good choice. (2) Give one for which a **fuzzy / probabilistic** assignment ($r_{nk}\\in[0,1]$) is a good choice.",
           "answer": "**(1) Crisp ($r_{nk}\\in\\{0,1\\}$) — each point belongs to exactly one cluster.** Good when a **hard, unique, mutually-exclusive** decision is required: e.g. **partitioning a social graph into disjoint communities for server sharding / load-balancing**, or assigning each user to exactly one access-control group or one region/billing bucket. There is one correct box per user and overlap makes no sense.\n\n**(2) Fuzzy / probabilistic ($r_{nk}\\in[0,1]$) — graded/overlapping membership.** Good when entities genuinely belong to **several groups at once**: e.g. **overlapping social circles / multi-interest user profiles** (a person is simultaneously part of family, work and hobby communities), or **topic/interest modelling** for recommendations where a user has partial affinity to many topics. Soft memberships capture the mixed, uncertain reality and feed graded recommendations.",
           "extend": "Crisp = one-and-only-one box (disjoint communities, access groups); fuzzy = overlapping memberships (multi-interest profiles, overlapping circles).",
-          "tags": ["Metric Clustering","Crisp vs Fuzzy","Application"]
+          "tags": [
+            "Metric Clustering",
+            "Crisp vs Fuzzy",
+            "Application"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P4.3"],
+          "sources": [
+            "RT20 P4.3"
+          ],
           "q": "**GMM responsibilities.** For the responsibility of Gaussian $k$ for datapoint $x_n$,\n$$\\gamma(z_{nk})=p(z_k=1|x_n)=\\frac{p(z_k=1)\\,p(x_n|z_k=1)}{p(x_n)}\\overset{(*2)}{=}\\frac{p(z_k=1)\\,p(x_n|z_k=1)}{\\sum_{j=1}^K p(z_j=1)\\,p(x_n|z_j=1)}\\overset{(*3)}{=}\\frac{\\pi_k\\,\\mathcal{N}(x_n|\\mu_k,\\Sigma_k)}{\\sum_{j=1}^K \\pi_j\\,\\mathcal{N}(x_n|\\mu_j,\\Sigma_j)}$$\n(1) What are the possible values of the latent variables $z_{nk}$? (2) Why are we allowed to do step $(*2)$? (3) How can we measure the true values $z_{nk}$? (4) Step $(*3)$: explain why $p(x_n|z_k=1)=\\mathcal{N}(x_n|\\mu_k,\\Sigma_k)$.",
           "answer": "**(1)** $z_{nk}\\in\\{0,1\\}$ — a **binary indicator** — with the **1-of-$K$ constraint** $\\sum_{k}z_{nk}=1$. Exactly one component $k$ has $z_{nk}=1$ (the one that generated $x_n$) and all others are 0 (one-hot encoding).\n\n**(2)** Step $(*2)$ just rewrites the denominator $p(x_n)$ using the **law of total probability / marginalization** over the latent variable: $p(x_n)=\\sum_{j=1}^K p(z_j=1)\\,p(x_n|z_j=1)$. This is valid because the $K$ components are **mutually exclusive and exhaustive** (the 1-of-$K$ variable takes exactly one value), so summing the joint over all possibilities recovers the marginal.\n\n**(3)** We **cannot measure them directly** — $z$ is a **latent / hidden (unobserved) variable**; that is the whole point of the mixture model. We could only know the true $z_{nk}$ if we had **ground-truth labels** telling us which component actually produced each point (labeled data). Absent that, we can only **infer** them probabilistically via the responsibilities in the E-step of EM.\n\n**(4)** By the **modelling assumption of a GMM**: conditioning on $z_k=1$ means \"$x_n$ was drawn from component $k$\", and each component is defined to be a **single multivariate Gaussian** with its own mean $\\mu_k$ and covariance $\\Sigma_k$. Hence the class-conditional density is exactly $p(x_n|z_k=1)=\\mathcal{N}(x_n|\\mu_k,\\Sigma_k)$, while $\\pi_k=p(z_k=1)$ is the corresponding mixing weight (prior).",
           "extend": "z is one-hot {0,1}, Σ_k z=1; (*2) = marginalize p(x) over exclusive/exhaustive components; z is latent → only labels reveal it; conditioning on component k IS its Gaussian.",
-          "tags": ["GMM","EM","Latent Variables"]
+          "tags": [
+            "GMM",
+            "EM",
+            "Latent Variables"
+          ]
         }
       ]
     },
@@ -139,29 +205,47 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.1"],
+          "sources": [
+            "RT20 P5.1"
+          ],
           "q": "**Poisson random graph & Watts-Strogatz.** You must simulate a large real-world friendship network. (1) Why is $C^{(1)}=p=O(1/n)$ for a Poisson random graph $G_{n,p}$ if the mean degree $z$ is fixed? (2) Why is this problematic for the goal? (3) Why is a fixed $z$ realistic for a friendship network? (4) If you used a Watts-Strogatz model instead, how would you determine the rewiring parameter $p$ from empirical knowledge of friendship networks?",
           "answer": "**(1)** In $G_{n,p}$ every possible edge exists **independently** with probability $p$. The clustering coefficient $C^{(1)}$ is the probability that two neighbours of a node are themselves connected — but by independence that is **just $p$**. The mean degree is $z=p(n-1)\\approx pn$, so for **fixed $z$** we have $p=z/(n-1)=O(1/n)$. Hence $C^{(1)}=p=O(1/n)\\to 0$ as $n$ grows.\n\n**(2)** Real friendship networks exhibit **high, roughly constant clustering** (your friends tend to be friends of each other — strong triadic closure/transitivity). The Poisson model instead gives **vanishing clustering** for large $n$, so it fundamentally **fails to reproduce the transitivity** that characterizes friendship networks — the simulation would be structurally unrealistic.\n\n**(3)** People can only maintain a **bounded number of friendships** due to cognitive and time limits (cf. Dunbar's number). This cap **does not grow with the total population $n$**, so as the network gets larger the *mean degree stays roughly constant* — making a fixed $z$ realistic.\n\n**(4)** Choose $p$ so the model **reproduces empirically measured friendship-network properties** — namely **high clustering together with short average path length** (the small-world regime). Concretely: start from the ring lattice (high clustering, long paths) and **increase $p$ just enough** that the average path length collapses to the observed small value while clustering stays high. Because friendship networks are strongly clustered but small-world, this corresponds to a **small but non-zero $p$**; one estimates it by matching the model's $C$ and average shortest-path length $L$ to the empirical ones.",
           "extend": "Independent edges ⇒ C=p=z/(n-1)=O(1/n)→0, but real friendships are highly clustered (fail); degree is capped (Dunbar) so z fixed; pick WS p small — enough to shrink L while keeping C high (small-world).",
-          "tags": ["Poisson Graph","Watts-Strogatz","Clustering"]
+          "tags": [
+            "Poisson Graph",
+            "Watts-Strogatz",
+            "Clustering"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.2"],
+          "sources": [
+            "RT20 P5.2"
+          ],
           "q": "**Price's model** for a directed citation network (preferential attachment). (1) If a paper has average out-degree $m$, why do we have $\\sum_k k\\,p_k=m$? (2) Explain why the probability that a new paper cites a paper of in-degree $k$ is\n$$\\frac{(k+1)\\,p_k}{\\sum_k (k+1)\\,p_k}.$$",
           "answer": "**(1)** $p_k$ is the fraction of papers with **in-degree** $k$, so $\\sum_k k\\,p_k$ is the **mean in-degree** of the network. Every citation is one **out-edge from a citing paper and simultaneously one in-edge to a cited paper**, so the total number of edges equals both $m\\times N$ (from the out-degree side, average out-degree $m$ over $N$ papers) and $N\\times\\overline{k_{\\text{in}}}$ (from the in-degree side). Equating and dividing by $N$: **mean in-degree = mean out-degree = $m$**, i.e. $\\sum_k k\\,p_k=m$. Intuitively, citations are conserved — on average each paper is cited as often as it cites.\n\n**(2)** Price's preferential attachment makes a new paper cite an existing paper with probability **proportional to its in-degree plus a constant**, here **$(k+1)$**. The **\"+1\" (initial attractiveness $a=1$)** is essential: without it a paper with $k=0$ citations could never be cited and the process would stall — the offset gives brand-new, uncited papers a **non-zero chance**. The probability of landing on a paper of in-degree $k$ is proportional to the **number of such papers times their attractiveness**: $p_k\\,(k+1)$. Normalizing over all $k$ gives the denominator $\\sum_k (k+1)p_k$. (This normalization evaluates to $\\sum_k k\\,p_k+\\sum_k p_k=m+1$, so the probability is $\\tfrac{(k+1)p_k}{m+1}$.) So: **$p_k$ = share of in-degree-$k$ papers, $(k+1)$ = preferential + baseline attractiveness, denominator = normalization to a probability.**",
           "extend": "Citations conserved ⇒ mean in-degree = mean out-degree = m. Attach ∝ (k+1): the +1 lets uncited papers still get cited; normalize by Σ(k+1)p_k = m+1.",
-          "tags": ["Price's Model","Preferential Attachment","Citation Network"]
+          "tags": [
+            "Price's Model",
+            "Preferential Attachment",
+            "Citation Network"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.3"],
+          "sources": [
+            "RT20 P5.3"
+          ],
           "q": "**Social Signal Processing.** Write a research-proposal sketch for a machine-learning mobile app that classifies the sentiment $\\in\\{$positive, negative, neutral$\\}$ of general, human, co-present (\"physical\"), one-to-one conversations. (1) Which **sensors and SSP methods** would you use and why? (2) How would you determine the **ground truth**?",
           "answer": "**(1) Sensors & methods.** The dominant, always-available signal on a phone in a physical one-to-one talk is **audio**, so I would use the **microphone** and extract **paralinguistic / prosodic** features — pitch (F0), energy/loudness, speaking rate, pauses, voice quality and **turn-taking** dynamics — because affect and sentiment are carried strongly by **nonverbal vocal cues (\"honest signals\")** that are robust and non-intrusive. Optionally add the **front camera** for **facial-expression / affect recognition** when available, and **ASR + NLP** to exploit lexical sentiment in the spoken content, plus the **accelerometer** for gestural cues. These are fused and fed to a **supervised ML classifier** (e.g. SVM or a neural network) trained on labelled affective-conversation data to output positive/negative/neutral. Audio-centred SSP is chosen for **coverage, low intrusiveness and strong affect signal**.\n\n**(2) Ground truth.** Collect **labelled conversation data**: obtain labels by **human annotation** — trained third-party annotators code the recorded conversations for sentiment, measuring **inter-annotator agreement** to ensure reliability — and/or by **self-report**, where participants rate the sentiment of their own conversation immediately afterwards. These provide the supervised targets against which the classifier is trained and evaluated.",
           "extend": "Mic → prosody/turn-taking (honest signals), optional camera/ASR, supervised classifier. Ground truth = human annotators (inter-rater agreement) and/or participant self-report.",
-          "tags": ["Social Signal Processing","Sentiment","Ground Truth"]
+          "tags": [
+            "Social Signal Processing",
+            "Sentiment",
+            "Ground Truth"
+          ]
         }
       ]
     },
@@ -173,29 +257,47 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.1"],
+          "sources": [
+            "RT20 P6.1"
+          ],
           "q": "**Kleinberg model.** For node $i$ we sample $q_2$ long-range edges where node $j$ is chosen with $P(j)\\propto r(i,j)^{-\\alpha}$ for grid distance $r(i,j)$; on a $b$-ary occupation tree we instead use $P(j)\\propto b^{-\\beta\\,\\mathrm{lca}(i,j)}$. Now we want decentralized routing with respect to **personal interests**, given for each individual $i$ as a set of hashtags $H(i)$. Suggest an expression for $P(j)$ in this case and explain your approach.",
           "answer": "**Idea:** both given cases put a **power-law on a notion of distance** in some \"space\" (grid distance; tree/lca distance). So I define a **distance / dissimilarity on the interest space of hashtag sets** and apply the same heavy-tailed rule.\n\n**Distance.** Use overlap of hashtag sets, e.g. the **Jaccard distance**\n$$d(i,j)=1-\\frac{|H(i)\\cap H(j)|}{|H(i)\\cup H(j)|}\\in[0,1],$$\nso individuals sharing many hashtags are \"close\" and those with disjoint interests are \"far\".\n\n**Suggested distribution (analogue of the grid law):**\n$$P(j)\\propto d(i,j)^{-\\alpha}\\quad\\text{(with a small offset to avoid division by 0), i.e. } P(j)\\propto \\big(\\varepsilon+1-\\mathrm{Jaccard}(H(i),H(j))\\big)^{-\\alpha}.$$\nEquivalently one can use the **rank-based** form that Kleinberg shows gives navigable small worlds in a general space: $P(j)\\propto \\mathrm{rank}_i(j)^{-1}$, where $\\mathrm{rank}_i(j)=|\\{k: d(i,k)\\le d(i,j)\\}|$ is how many nodes are at least as interest-similar to $i$ as $j$.\n\n**Explanation.** Interests define an abstract metric space; a **power-law over that distance** mixes mostly-local ties (people with very similar hashtags) with occasional long jumps to distant-interest people. That heavy tail is exactly what makes the network **navigable by greedy decentralized routing** (route toward the target's interests), just as $\\alpha=$ grid dimension does geographically — with the exponent tuned to the effective dimensionality of the interest space.",
           "extend": "Turn hashtag overlap into a distance (Jaccard), then reuse Kleinberg's power law P(j) ∝ d(i,j)^(-α) (or rank-based) — local ties + rare long jumps = navigable.",
-          "tags": ["Kleinberg","Decentralized Routing","Small World"]
+          "tags": [
+            "Kleinberg",
+            "Decentralized Routing",
+            "Small World"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.2"],
+          "sources": [
+            "RT20 P6.2"
+          ],
           "q": "Determine the **pure Nash equilibrium** of the following game via **iterated strict dominance** (show your reasoning). Row player chooses $\\{U,M,D\\}$, column player $\\{L,M,R\\}$; entries are (row, column) payoffs:\n\n| | L | M | R |\n|---|---|---|---|\n| **U** | 5, 2 | 3, 3 | 5, 0 |\n| **M** | 9, 5 | 5, 1 | 10, 7 |\n| **D** | 10, 2 | 2, 1 | 3, 11 |",
           "answer": "Iterated elimination of **strictly** dominated strategies:\n\n**Step 1 — Row player.** Compare the row player's payoffs (first number) across columns $(L,M,R)$: $U=(5,3,5)$, $M=(9,5,10)$, $D=(10,2,3)$. Row $M$ gives $9>5,\\;5>3,\\;10>5$ against $U$ in **every** column, so **$M$ strictly dominates $U$** ⟹ **eliminate $U$**.\n\n**Step 2 — Column player** (rows $M,D$ remain). Column payoffs (second number) over the remaining rows $(M,D)$: $L=(5,2)$, $M=(1,1)$, $R=(7,11)$. Column $R$ gives $7>5$ and $11>2$ vs $L$, and $7>1,\\;11>1$ vs $M$, so **$R$ strictly dominates both $L$ and $M$** ⟹ **eliminate $L$ and $M$**; only column $R$ survives.\n\n**Step 3 — Row player** (only column $R$ left). Row payoffs in $R$: $M=10$, $D=3$, so **$M$ dominates $D$** ⟹ **eliminate $D$**.\n\n**Result:** the only surviving cell is **$(M,R)$**, the **pure Nash equilibrium**, with payoff **$(10,7)$**. (Check: given $R$, row prefers $M$ (10 vs 5,3); given $M$, column prefers $R$ (7 vs 5,1) — a mutual best response.)",
           "extend": "M dominates U → drop U; then R dominates L and M → keep R; then M beats D → equilibrium (M,R) = (10,7).",
-          "tags": ["Game Theory","Nash Equilibrium","Iterated Dominance"]
+          "tags": [
+            "Game Theory",
+            "Nash Equilibrium",
+            "Iterated Dominance"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P6.3"],
+          "sources": [
+            "RT20 P6.3"
+          ],
           "q": "For the **mixed Nash equilibrium** of the following game via the **indifference condition**, write down the necessary **system of equations** — **DO NOT solve it**. Row player $\\{U,M,D\\}$ with probabilities $(p_U,p_M,p_D)$, column player $\\{L,M,R\\}$ with $(q_L,q_M,q_R)$; entries are (row, column):\n\n| | L | M | R |\n|---|---|---|---|\n| **U** | 8, 8 | 2, 4 | 1, 1 |\n| **M** | 4, 2 | 3, 3 | 7, 7 |\n| **D** | 1, 1 | 2, 2 | 9, 0 |",
           "answer": "In a fully-mixed equilibrium each player's mix must make the **other** player indifferent among the strategies in her support.\n\n**Column player indifferent** (its expected payoffs from $L,M,R$, given the row mix, must be equal — using column payoffs):\n$$\\underbrace{8p_U+2p_M+1p_D}_{L}=\\underbrace{4p_U+3p_M+2p_D}_{M}=\\underbrace{1p_U+7p_M+0p_D}_{R}$$\ntogether with the normalization\n$$p_U+p_M+p_D=1,\\qquad p_U,p_M,p_D\\ge 0.$$\n\n**Row player indifferent** (its expected payoffs from $U,M,D$, given the column mix, must be equal — using row payoffs):\n$$\\underbrace{8q_L+2q_M+1q_R}_{U}=\\underbrace{4q_L+3q_M+7q_R}_{M}=\\underbrace{1q_L+2q_M+9q_R}_{D}$$\ntogether with\n$$q_L+q_M+q_R=1,\\qquad q_L,q_M,q_R\\ge 0.$$\n\nThat is the required system (row's probabilities equalize the column player's payoffs and vice-versa, plus the two simplex constraints). **Not solved, as instructed.**",
           "extend": "Each side's mix makes the OTHER indifferent: 2 chains of equalities (column payoffs in p; row payoffs in q) + the two Σ=1 constraints. Don't solve.",
-          "tags": ["Game Theory","Mixed Nash","Indifference"]
+          "tags": [
+            "Game Theory",
+            "Mixed Nash",
+            "Indifference"
+          ]
         }
       ]
     }

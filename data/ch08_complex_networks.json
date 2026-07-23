@@ -12,50 +12,95 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Name and briefly explain **three** statistical properties that typically distinguish a real social network from a Poisson random graph.",
           "answer": "1. **Heavy-tailed / scale-free degree distribution.** Real networks often follow a **power law** $p_k\\propto k^{-\\alpha}$ with a few very high-degree **hubs**, whereas a random graph has a **Poisson** degree distribution $p_k=e^{-z}z^k/k!$ that is tightly concentrated around the mean $z$ and has essentially no hubs.\n2. **High clustering.** Real networks have a large **clustering coefficient** $C$ (two friends of a person tend to know each other — transitivity). In $G_{n,p}$ the clustering $C=p=z/n\\to 0$ as $n$ grows, so it is far too low.\n3. **Small-world short paths.** The mean geodesic distance grows only logarithmically, $l\\propto\\log n$; random graphs also have this property, but they miss the *simultaneous* high clustering — real networks have **both** short paths **and** high clustering. (A further signature is the existence of a **giant component**.)",
           "extend": "Real ≈ scale-free + high clustering + short paths; random ≈ short paths but low clustering, no hubs.",
-          "tags": ["Properties","Scale-free","Small-world"]
+          "tags": [
+            "Properties",
+            "Scale-free",
+            "Small-world"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Define the **clustering coefficient** $C$ of a network and give the intuitive meaning of a high value.",
           "answer": "$$C=\\frac{3\\times(\\text{number of triangles})}{\\text{number of connected triples}}$$ where a **connected triple** is a vertex with an ordered pair of neighbours (a path of length 2 centred on it) and a **triangle** closes such a triple; the factor 3 appears because each triangle contains three triples. Equivalently $C$ is the **probability that two neighbours of a randomly chosen vertex are themselves adjacent**. A **high** $C$ means strong **transitivity** — 'a friend of my friend is also my friend' — i.e. dense local neighbourhoods, characteristic of real social networks.",
           "extend": "C = P(two of my friends know each other) = triangle density.",
-          "tags": ["Clustering","Definition"]
+          "tags": [
+            "Clustering",
+            "Definition"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Which pair of properties together defines a **small-world** network?",
           "answer": "The small-world property is the *combination* of **short average path length** ($l\\propto\\log n$) with **high clustering**. Short paths alone are shared by ordinary random graphs; it is the coexistence with high local clustering that is the hallmark of Watts–Strogatz small worlds.",
           "options": [
-            {"text": "Short average path length $l\\propto\\log n$ **and** high clustering coefficient", "correct": true},
-            {"text": "Long average path length and low clustering", "correct": false},
-            {"text": "A power-law degree distribution and a giant component", "correct": false},
-            {"text": "High clustering and a Poisson degree distribution", "correct": false}
+            {
+              "text": "Short average path length $l\\propto\\log n$ **and** high clustering coefficient",
+              "correct": true
+            },
+            {
+              "text": "Long average path length and low clustering",
+              "correct": false
+            },
+            {
+              "text": "A power-law degree distribution and a giant component",
+              "correct": false
+            },
+            {
+              "text": "High clustering and a Poisson degree distribution",
+              "correct": false
+            }
           ],
           "extend": "Small-world = short paths AND high clustering (not one or the other).",
-          "tags": ["Small-world","MC"]
+          "tags": [
+            "Small-world",
+            "MC"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "A network is called **scale-free** when its degree distribution $p_k$ …",
           "answer": "**Scale-free** means the degree distribution follows a **power law** $p_k\\propto k^{-\\alpha}$: heavy-tailed, so there is no characteristic degree scale and a few hubs dominate. A Poisson or Gaussian distribution has a well-defined typical degree $z$ and is *not* scale-free.",
           "options": [
-            {"text": "follows a power law $p_k\\propto k^{-\\alpha}$", "correct": true},
-            {"text": "is Poisson, $p_k=e^{-z}z^k/k!$", "correct": false},
-            {"text": "is uniform over all degrees", "correct": false},
-            {"text": "is sharply peaked (Gaussian) around the mean degree", "correct": false}
+            {
+              "text": "follows a power law $p_k\\propto k^{-\\alpha}$",
+              "correct": true
+            },
+            {
+              "text": "is Poisson, $p_k=e^{-z}z^k/k!$",
+              "correct": false
+            },
+            {
+              "text": "is uniform over all degrees",
+              "correct": false
+            },
+            {
+              "text": "is sharply peaked (Gaussian) around the mean degree",
+              "correct": false
+            }
           ],
           "extend": "Scale-free ⇔ power law ⇔ heavy tail ⇔ hubs.",
-          "tags": ["Scale-free","MC"]
+          "tags": [
+            "Scale-free",
+            "MC"
+          ]
         }
       ]
     },
@@ -67,53 +112,94 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.1"],
+          "sources": [
+            "RT20 P5.1"
+          ],
           "q": "**Poisson random graph.** For a fixed mean degree $z$, (a) why is the clustering coefficient $C^{(1)}=p=O(1/n)$? (b) Why is that problematic when simulating a real friendship network? (c) Why is holding $z$ fixed (independent of $n$) nevertheless realistic for friendship networks?",
           "answer": "Let $n$ = number of vertices, $p$ = edge probability, mean degree $z=np$, so $p=z/n$.\n\n**(a)** In $G_{n,p}$ edges exist **independently**. The clustering coefficient is the probability that two neighbours of a vertex are themselves connected; because independence means that probability is just the baseline edge probability, $C^{(1)}=p$. Substituting $p=z/n$ gives $C^{(1)}=z/n=O(1/n)$ — with $z$ fixed it $\\to 0$ as the network grows.\n\n**(b)** Real friendship networks are **highly clustered** (a friend of my friend is very often also my friend — transitivity), with $C$ of order $0.1$–$0.5$ that does **not** shrink with population size. A model whose clustering vanishes like $1/n$ therefore drastically **under-represents triangles / local density**, so it cannot reproduce the local structure of real friendships.\n\n**(c)** People can only maintain a **bounded number of friendships** (limited time, cognitive limit ≈ Dunbar's number). The typical number of friends does **not** grow when the population/world grows, so the mean degree $z$ stays roughly constant while $n$ increases — exactly the 'fixed $z$, growing $n$' regime.",
           "extend": "Independence ⇒ C=p=z/n→0; real friendships are transitive (high C) but with bounded degree z.",
-          "tags": ["G(n,p)","Clustering","Exam"]
+          "tags": [
+            "G(n,p)",
+            "Clustering",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P5.1"],
+          "sources": [
+            "ET21 P5.1"
+          ],
           "q": "**Facebook-like network modelled by $G_{n,p}$.** Critique **one** step of the standard small-world argument: mean degree is a constant $z$, so $p=z/n$; the degree has variance $np(1-p)$; the number of vertices at distance $d$ is $\\approx z^{d}$; setting $z^{l}=n$ gives the mean path length $l$.",
           "answer": "Define $n$ = #vertices, $p=z/n$ edge probability, $z$ mean degree, $l$ mean geodesic length. The chain $z^{l}=n\\Rightarrow l=\\dfrac{\\log n}{\\log z}$ correctly predicts **short (logarithmic) paths**, but the derivation of $z^{d}$ is the weak step:\n\n- It assumes that from a vertex you reach $z$ **new** vertices at each step, i.e. the local neighbourhood is a **tree with no overlap**. In reality neighbourhoods **overlap** — because real networks are highly **clustered**, many of the $z$ neighbours of your neighbours are people you already reached (shared triangles). So the true growth is **slower than $z^{d}$**, the estimate double-counts vertices, and $z^{l}=n$ is only a first approximation.\n- Equivalently: the branching-factor argument ignores that $G_{n,p}$ produces almost **no clustering**, whereas the Facebook graph is strongly clustered, so the 'no-overlap' assumption underlying $z^{d}$ does not hold. (One may also note the degree distribution is Poisson, not the heavy-tailed/hub distribution seen on Facebook.)",
           "extend": "z^d assumes a loop-free tree — real clustering makes neighbourhoods overlap, so it over-counts reachable nodes.",
-          "tags": ["G(n,p)","Small-world","Exam"]
+          "tags": [
+            "G(n,p)",
+            "Small-world",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 3,
-          "sources": ["ET21 P5.1"],
+          "sources": [
+            "ET21 P5.1"
+          ],
           "q": "For the same $G_{n,p}$ 'Facebook' model: (a) why is a **random mixing pattern** (assigning ethnographic labels to vertices uniformly at random) usually **not** realistic? (b) Why is $C^{(1)}=p=O(1/n)$ problematic here?",
           "answer": "**(a)** Real social ties show **homophily** ('birds of a feather'): people are far more likely to befriend others of similar age, ethnicity, language, interests, etc. Assigning labels **uniformly at random** and then wiring edges independently of the labels produces a **neutral / random mixing pattern** with no correlation between the endpoints' attributes, so it destroys the strong **within-group clustering and assortative mixing** actually observed. Hence a random-label model mis-represents who-connects-to-whom.\n\n**(b)** As in $G_{n,p}$, edge independence forces the clustering coefficient $C^{(1)}=p=z/n=O(1/n)$, which $\\to0$ for fixed mean degree $z$. A Facebook-like network is **strongly clustered** (dense friend-of-friend triangles) with clustering that does **not** decay with size, so the model's vanishing clustering fails to reproduce the real local community structure.",
           "extend": "Random labels ignore homophily; C=p=O(1/n) kills the real triangles.",
-          "tags": ["G(n,p)","Homophily","Exam"]
+          "tags": [
+            "G(n,p)",
+            "Homophily",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Explain the argument that $G_{n,p}$ is a **small world**, i.e. derive $l\\approx\\dfrac{\\log n}{\\log z}$.",
           "answer": "Starting from one vertex you have on average $z$ neighbours at distance 1. Treating the neighbourhood as (approximately) a **tree**, each of those has $z$ further neighbours, so roughly $z^{d}$ vertices lie at distance $d$. To reach essentially the whole graph the ball must contain $\\sim n$ vertices, giving $$z^{l}\\approx n\\;\\Rightarrow\\; l\\approx\\frac{\\log n}{\\log z}.$$ Because $l$ grows only **logarithmically** in $n$, path lengths are short — the small-world property. Symbols: $n$ #vertices, $z=np$ mean degree, $l$ mean shortest-path length, $d$ a distance. **Weakness:** the $z^{d}$ count assumes non-overlapping (loop-free) neighbourhoods and thus ignores clustering, so it over-estimates how fast new vertices are reached.",
           "extend": "z^l = n ⇒ l = log n / log z: logarithmic paths, but the tree assumption ignores clustering.",
-          "tags": ["G(n,p)","Small-world"]
+          "tags": [
+            "G(n,p)",
+            "Small-world"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "In $G_{n,p}$ with fixed mean degree $z=np$, how does the clustering coefficient behave as $n\\to\\infty$?",
           "answer": "$C^{(1)}=p=z/n$. With $z$ fixed this is $O(1/n)$ and tends to **0** as $n$ grows — the core reason $G_{n,p}$ cannot reproduce the high clustering of real networks.",
           "options": [
-            {"text": "It vanishes like $O(1/n)$", "correct": true},
-            {"text": "It stays constant at $z$", "correct": false},
-            {"text": "It grows like $\\log n$", "correct": false},
-            {"text": "It approaches 1", "correct": false}
+            {
+              "text": "It vanishes like $O(1/n)$",
+              "correct": true
+            },
+            {
+              "text": "It stays constant at $z$",
+              "correct": false
+            },
+            {
+              "text": "It grows like $\\log n$",
+              "correct": false
+            },
+            {
+              "text": "It approaches 1",
+              "correct": false
+            }
           ],
           "extend": "C = p = z/n → 0.",
-          "tags": ["G(n,p)","Clustering","MC"]
+          "tags": [
+            "G(n,p)",
+            "Clustering",
+            "MC"
+          ]
         }
       ]
     },
@@ -125,35 +211,63 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.1"],
+          "sources": [
+            "RT20 P5.1"
+          ],
           "q": "If you use the **Watts–Strogatz** model instead of $G_{n,p}$ to simulate a friendship network, how would you determine the **rewiring parameter $p$** from empirical knowledge of that network?",
           "answer": "Watts–Strogatz interpolates between a **regular lattice** ($p=0$: high clustering, long paths) and a **random graph** ($p=1$: low clustering, short paths); the rewiring probability $p$ tunes this trade-off. To pick $p$ you **calibrate the model to measured statistics** of the real network:\n\n1. **Measure** the empirical **clustering coefficient** $C_{\\text{emp}}$ (and, if available, the mean shortest-path length $l_{\\text{emp}}$) of the real friendship network, and its size $n$ and mean degree $k$.\n2. The model's clustering $C(p)$ is a **known decreasing function** of $p$ (roughly $C(p)\\approx C(0)(1-p)^3$). **Solve / tune** $p$ so that $C(p)=C_{\\text{emp}}$ (equivalently sweep $p$ in simulation and match both $C$ and $l$ to the empirical values).\n3. The $p$ that reproduces the observed **high clustering together with short average paths** is the estimate — typically a **small** $p$, since only a few long-range short-cuts are needed to shorten paths while clustering is largely preserved.",
           "extend": "Fit p by matching the model's C(p) (and l) to the network's measured clustering / path length — usually small p.",
-          "tags": ["Watts-Strogatz","Calibration","Exam"]
+          "tags": [
+            "Watts-Strogatz",
+            "Calibration",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Explain how the Watts–Strogatz model produces a network with **both** short average path length **and** high clustering, and what the two extremes $p=0$ and $p=1$ correspond to.",
           "answer": "You begin with a **ring lattice** in which each vertex is joined to its $k$ nearest neighbours: neighbours share many common neighbours, so **clustering is high**, but to cross the ring you take many hops, so **paths are long**. With probability $p$ each edge is **rewired** to a random endpoint, creating occasional **long-range short-cuts**. Even a *few* short-cuts dramatically cut the average path length (down to $\\sim\\log n$), while the vast majority of local, un-rewired edges keep the clustering high. Extremes: $p=0$ = pure **lattice** (high clustering, long paths); $p=1$ = essentially a **random graph** (short paths, low clustering). For an intermediate range of $p$ you obtain the **small-world** regime with both properties at once.",
           "extend": "A few random short-cuts crush path length; most local edges preserve clustering. p=0 lattice, p=1 random.",
-          "tags": ["Watts-Strogatz","Small-world"]
+          "tags": [
+            "Watts-Strogatz",
+            "Small-world"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "In the Watts–Strogatz model, what does a **small** rewiring probability $p$ (but $p>0$) achieve?",
           "answer": "A small $p$ inserts just a **few long-range short-cuts**. These collapse the average path length to $\\sim\\log n$ (short paths) while leaving almost all local edges intact, so **clustering stays high** — exactly the small-world regime. $p=0$ keeps long paths; $p=1$ destroys clustering.",
           "options": [
-            {"text": "Short average paths while keeping high clustering (small-world regime)", "correct": true},
-            {"text": "A pure regular lattice with long paths", "correct": false},
-            {"text": "A pure random graph with almost no clustering", "correct": false},
-            {"text": "A power-law (scale-free) degree distribution", "correct": false}
+            {
+              "text": "Short average paths while keeping high clustering (small-world regime)",
+              "correct": true
+            },
+            {
+              "text": "A pure regular lattice with long paths",
+              "correct": false
+            },
+            {
+              "text": "A pure random graph with almost no clustering",
+              "correct": false
+            },
+            {
+              "text": "A power-law (scale-free) degree distribution",
+              "correct": false
+            }
           ],
           "extend": "A pinch of rewiring buys short paths cheaply, keeps the clustering.",
-          "tags": ["Watts-Strogatz","MC"]
+          "tags": [
+            "Watts-Strogatz",
+            "MC"
+          ]
         }
       ]
     },
@@ -165,50 +279,95 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["RT20 P5.2"],
+          "sources": [
+            "RT20 P5.2"
+          ],
           "q": "**Price's model** (directed citation network, preferential attachment). (a) If each paper has average out-degree $m$, explain why $\\sum_k k\\,p_k = m$. (b) Explain why the probability that a new paper cites an existing paper of in-degree $k$ is $\\propto (k+1)\\,p_k$.",
           "answer": "Notation: $p_k$ = fraction of papers with **in-degree** $k$ (number of citations *received*); $m$ = mean **out-degree** (references each new paper *makes*).\n\n**(a)** $\\sum_k k\\,p_k$ is by definition the **mean in-degree** of the network (average over all vertices of their in-degree, weighted by how many have each value). In a directed graph every edge is one paper's out-edge and another paper's in-edge, so the total number of edges equals both $\\sum_v \\deg^-(v)$ and $\\sum_v \\deg^+(v)$; hence the **mean in-degree equals the mean out-degree**. Since each new paper contributes on average $m$ out-edges, the mean out-degree is $m$, and therefore $$\\sum_k k\\,p_k=\\langle k\\rangle_{\\text{in}}=\\langle k\\rangle_{\\text{out}}=m.$$\n\n**(b)** Under **preferential attachment** a new paper is more likely to cite an already well-cited paper (rich-get-richer), so the attractiveness of a paper grows with its in-degree $k$. Price adds a constant offset of $1$, using attractiveness $\\propto(k+1)$, so that a paper with $k=0$ citations still has a **non-zero** chance of being cited (otherwise no paper could ever get its first citation). The number of papers currently having in-degree $k$ is $\\propto p_k$. Multiplying the per-paper attractiveness $(k+1)$ by the number of such papers $p_k$, the total probability that the new citation lands on *some* paper of in-degree $k$ is $$P(\\text{cite a paper of in-degree }k)\\;\\propto\\;(k+1)\\,p_k.$$",
           "extend": "Mean in-degree = mean out-degree = m; attractiveness (k+1) so first citation is possible, times p_k papers available.",
-          "tags": ["Price","Preferential attachment","Exam"]
+          "tags": [
+            "Price",
+            "Preferential attachment",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Explain the **'rich get richer'** mechanism of preferential attachment and why it produces a **power-law** degree distribution.",
           "answer": "In **preferential attachment** each incoming vertex/edge chooses its target with probability **proportional to the target's current degree** (its popularity). A vertex that already has many links is therefore more likely to gain even more — a **positive feedback / cumulative-advantage** loop ('the rich get richer'). Early or lucky high-degree vertices grow fastest and become **hubs**, while most vertices stay small. Solving the resulting growth equation gives a **scale-free** degree distribution $p_k\\propto k^{-\\alpha}$ (for BA, $\\alpha=3$): a heavy power-law tail with a few dominant hubs — matching real citation, web and social graphs, unlike the Poisson $G_{n,p}$.",
           "extend": "Attach ∝ degree ⇒ cumulative advantage ⇒ hubs ⇒ power law p_k∝k^{-α}.",
-          "tags": ["Preferential attachment","Scale-free"]
+          "tags": [
+            "Preferential attachment",
+            "Scale-free"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "In **Price's** model of a citation network, why is the attachment probability taken $\\propto (k+1)$ rather than $\\propto k$ (with $k$ the paper's in-degree)?",
           "answer": "With $\\propto k$, a brand-new paper (in-degree $k=0$) would have **zero** probability of ever being cited, so it could never acquire its first citation. The additive offset makes it $\\propto (k+1)$, giving every paper a **non-zero base attractiveness** while still rewarding highly-cited papers.",
           "options": [
-            {"text": "So that a paper with $k=0$ citations can still receive its first citation", "correct": true},
-            {"text": "To make the degree distribution Poisson instead of power-law", "correct": false},
-            {"text": "To guarantee every new paper cites exactly $k$ papers", "correct": false},
-            {"text": "Because in-degree and out-degree must be equal for each paper", "correct": false}
+            {
+              "text": "So that a paper with $k=0$ citations can still receive its first citation",
+              "correct": true
+            },
+            {
+              "text": "To make the degree distribution Poisson instead of power-law",
+              "correct": false
+            },
+            {
+              "text": "To guarantee every new paper cites exactly $k$ papers",
+              "correct": false
+            },
+            {
+              "text": "Because in-degree and out-degree must be equal for each paper",
+              "correct": false
+            }
           ],
           "extend": "+1 gives the uncited paper a foot in the door.",
-          "tags": ["Price","MC"]
+          "tags": [
+            "Price",
+            "MC"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "The Barabási–Albert / preferential-attachment mechanism produces which kind of degree distribution?",
           "answer": "Preferential attachment (attach with probability proportional to degree) yields a **scale-free power law** $p_k\\propto k^{-\\alpha}$ (BA: exponent $\\alpha=3$), with heavy tail and hubs — not a Poisson distribution, which is what random/static wiring gives.",
           "options": [
-            {"text": "A power law $p_k\\propto k^{-\\alpha}$ (scale-free, with hubs)", "correct": true},
-            {"text": "A Poisson distribution $p_k=e^{-z}z^k/k!$", "correct": false},
-            {"text": "A uniform distribution over degrees", "correct": false},
-            {"text": "A delta peak: all vertices have the same degree", "correct": false}
+            {
+              "text": "A power law $p_k\\propto k^{-\\alpha}$ (scale-free, with hubs)",
+              "correct": true
+            },
+            {
+              "text": "A Poisson distribution $p_k=e^{-z}z^k/k!$",
+              "correct": false
+            },
+            {
+              "text": "A uniform distribution over degrees",
+              "correct": false
+            },
+            {
+              "text": "A delta peak: all vertices have the same degree",
+              "correct": false
+            }
           ],
           "extend": "Preferential attachment ⇒ scale-free power law.",
-          "tags": ["Barabási-Albert","MC"]
+          "tags": [
+            "Barabási-Albert",
+            "MC"
+          ]
         }
       ]
     },
@@ -220,35 +379,63 @@
         {
           "type": "open",
           "freq": 3,
-          "sources": ["SS20 P5.1"],
+          "sources": [
+            "SS20 P5.1"
+          ],
           "q": "**Mixing patterns via the Pearson degree correlation** $\\rho(k_X,k_Y)$. Give a comparative explanation of the measured values $\\rho_{\\text{company directors}}=0.208$ and $\\rho_{\\text{student friendships}}=-0.029$.",
           "answer": "$\\rho(k_X,k_Y)$ is the **Pearson correlation coefficient** between the degrees $k_X$ and $k_Y$ of the two vertices joined by an edge, taken over all edges; it lies in $[-1,1]$ and measures **degree assortativity**. $\\rho>0$ = assortative (similar-degree vertices connect), $\\rho\\approx0$ = neutral/random mixing, $\\rho<0$ = disassortative.\n\n- **Company directors, $\\rho=0.208>0$: clearly assortative.** Well-connected directors (who sit on many boards — high degree) tend to share boards with **other highly-connected directors**, so high-degree vertices link to high-degree vertices. This reflects an **elite / clique of busy directors** meeting each other repeatedly. The positive $\\rho$ quantifies this 'hubs connect to hubs' tendency.\n- **Student friendships, $\\rho=-0.029\\approx0$: essentially neutral (very slightly disassortative).** A student's number of friends shows **almost no correlation** with the popularity of their friends — popular and unpopular students mix roughly at random with respect to degree. The tiny negative sign hints at a marginal tendency for high-degree students to also befriend lower-degree ones, but it is so close to $0$ that the network is effectively **degree-neutral**.\n\n**Comparison:** directors form an assortative 'rich-club' of mutually well-connected hubs, whereas student friendships mix essentially at random by degree — a much weaker, near-zero pattern.",
           "extend": "ρ=0.208 → hubs bond with hubs (director rich-club); ρ=−0.029 ≈ 0 → students mix at random by degree.",
-          "tags": ["Assortativity","Pearson","Exam"]
+          "tags": [
+            "Assortativity",
+            "Pearson",
+            "Exam"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Define **assortative** vs **disassortative** mixing by degree, and state which is typical of social vs technological networks.",
           "answer": "Mixing by degree is captured by the **Pearson correlation** $\\rho$ of the degrees at the two ends of an edge. **Assortative** ($\\rho>0$): high-degree vertices preferentially connect to **other high-degree** vertices (and low to low) — 'like connects to like'. **Disassortative** ($\\rho<0$): high-degree vertices connect mostly to **low-degree** vertices. Empirically, many **social** networks (co-authorship, boards of directors) are **assortative**, while many **technological / biological** networks (the Internet, protein interactions, the WWW) are **disassortative**. $\\rho\\approx0$ means neutral/random mixing.",
           "extend": "Assortative = hubs↔hubs (social); disassortative = hubs↔leaves (tech/bio).",
-          "tags": ["Assortativity","Compare"]
+          "tags": [
+            "Assortativity",
+            "Compare"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "A network has degree-assortativity $\\rho(k_X,k_Y)=-0.03$. How should it be interpreted?",
           "answer": "A value so close to $0$ indicates **neutral / essentially random** mixing by degree — a vertex's degree is uncorrelated with its neighbours' degrees. The tiny negative sign is only a marginal disassortative lean, not a strong effect. Values near $+1$ would be strongly assortative, near $-1$ strongly disassortative.",
           "options": [
-            {"text": "Essentially neutral (random) mixing, with a marginal disassortative lean", "correct": true},
-            {"text": "Strongly assortative — hubs firmly connect to hubs", "correct": false},
-            {"text": "Strongly disassortative — hubs connect only to leaves", "correct": false},
-            {"text": "A perfect power-law degree distribution", "correct": false}
+            {
+              "text": "Essentially neutral (random) mixing, with a marginal disassortative lean",
+              "correct": true
+            },
+            {
+              "text": "Strongly assortative — hubs firmly connect to hubs",
+              "correct": false
+            },
+            {
+              "text": "Strongly disassortative — hubs connect only to leaves",
+              "correct": false
+            },
+            {
+              "text": "A perfect power-law degree distribution",
+              "correct": false
+            }
           ],
           "extend": "ρ near 0 ⇒ random mixing, sign barely matters.",
-          "tags": ["Assortativity","MC"]
+          "tags": [
+            "Assortativity",
+            "MC"
+          ]
         }
       ]
     },
@@ -260,35 +447,285 @@
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Why does a Poisson random graph have far **lower** clustering than a real social network of the same size and mean degree? Give the intuition and the scaling.",
           "answer": "In $G_{n,p}$ edges are placed **independently**, so given that $u$–$w$ and $u$–$v$ are edges, the chance that $v$–$w$ is *also* an edge is just the baseline $p$ — no boost from sharing a common neighbour. Hence $C=p=z/n=O(1/n)$, which **vanishes** as $n$ grows at fixed mean degree $z$. In a **real** social network, ties are **not** independent: shared friends, common activities and homophily make a friend-of-a-friend very likely to be a friend, so triangles are abundant and $C$ is large (order $0.1$–$0.5$) and roughly **size-independent**. The gap is the failure of the independence assumption — real networks are strongly **transitive**.",
           "extend": "Independence ⇒ no triangle bonus, C=z/n→0; real ties are transitive ⇒ C large and size-stable.",
-          "tags": ["Clustering","Transitivity"]
+          "tags": [
+            "Clustering",
+            "Transitivity"
+          ]
         },
         {
           "type": "open",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Distinguish the **clustering coefficient** (transitivity) from the **degree distribution** as descriptors of network structure, and name a model that targets each.",
           "answer": "They capture **different** aspects. The **degree distribution** $p_k$ is a *global first-order* statistic — how link counts are spread across vertices (Poisson vs power-law/scale-free); it is reproduced by **preferential attachment (Barabási–Albert / Price)**, which generates hubs. The **clustering coefficient** $C$ is a *local, second-order* statistic — the density of triangles / transitivity in neighbourhoods; it is reproduced by the **Watts–Strogatz** model, which starts from a clustered lattice. A model can match one and miss the other: BA gets the power-law tail but has low clustering; $G_{n,p}$ gets neither the hubs nor the clustering.",
           "extend": "Degree distribution = who has how many links (BA); clustering = how tangled the neighbourhood is (Watts-Strogatz).",
-          "tags": ["Clustering","Degree distribution","Compare"]
+          "tags": [
+            "Clustering",
+            "Degree distribution",
+            "Compare"
+          ]
         },
         {
           "type": "mc",
           "freq": 2,
-          "sources": ["CN"],
+          "sources": [
+            "CN"
+          ],
           "q": "Which statement about clustering in real social networks vs the Poisson random graph $G_{n,p}$ is correct?",
           "answer": "Real social networks have **high** clustering that stays roughly constant as the network grows, whereas $G_{n,p}$ has $C=p=z/n=O(1/n)$, which is tiny and **decreases** with size — the reason $G_{n,p}$ underestimates real triangle density.",
           "options": [
-            {"text": "Real networks keep high clustering as $n$ grows, while $G_{n,p}$ has $C=O(1/n)\\to0$", "correct": true},
-            {"text": "Both have clustering that vanishes like $1/n$", "correct": false},
-            {"text": "$G_{n,p}$ has higher clustering than real social networks", "correct": false},
-            {"text": "Clustering is identical in both because the mean degree is the same", "correct": false}
+            {
+              "text": "Real networks keep high clustering as $n$ grows, while $G_{n,p}$ has $C=O(1/n)\\to0$",
+              "correct": true
+            },
+            {
+              "text": "Both have clustering that vanishes like $1/n$",
+              "correct": false
+            },
+            {
+              "text": "$G_{n,p}$ has higher clustering than real social networks",
+              "correct": false
+            },
+            {
+              "text": "Clustering is identical in both because the mean degree is the same",
+              "correct": false
+            }
           ],
           "extend": "Real C stays high; random C = z/n → 0.",
-          "tags": ["Clustering","MC"]
+          "tags": [
+            "Clustering",
+            "MC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-pool",
+      "title": "📌 Slide Question Pool — Possible Exam Questions",
+      "recap": "These are the deck's own \"Possible Exam Questions\" slides (Complex Networks p.65–68). Per the fact sheet, roughly 30–40% of the exam is drawn directly from this slide question pool, so treat every item here as high-yield.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Complex Networks p.65"
+          ],
+          "q": "Informally define the term \"Small World Effect\"! (1 sentence)",
+          "answer": "The **Small World Effect** means that the mean shortest-path length $\\ell$ between nodes is \"small\" — it grows only logarithmically with the number of nodes, $\\ell(n) \\in O(\\log n)$ — so even in a huge network any two nodes are linked by a short chain of intermediaries.",
+          "extend": "Empirically confirmed by the low $\\ell$ values in the deck's real-network table (e.g. film actors $\\ell \\approx 3.48$ for $n \\approx 450{,}000$).",
+          "tags": [
+            "small-world",
+            "path-length"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.65"
+          ],
+          "q": "What is the disadvantage of the expression $\\ell = \\frac{1}{\\frac{1}{2}n(n+1)}\\sum_{i \\ge j} d_{ij}$ for the average path length in a network? (1 sentence) Suggest an alternative expression avoiding this disadvantage!",
+          "answer": "**Disadvantage:** if the graph has disconnected components, some distances are $d_{ij} = \\infty$, so the sum — and hence $\\ell$ — diverges (becomes infinite).\n\n**Alternative:** use the *harmonic mean*, in which unreachable pairs contribute $0$ instead of $\\infty$:\n\n$$\\ell^{-1} = \\frac{1}{\\frac{1}{2}n(n+1)}\\sum_{i \\ge j} d_{ij}^{-1}$$",
+          "extend": "The normalizing factor $\\tfrac12 n(n+1) = \\tfrac12 n(n-1) + n$ counts unordered pairs plus the $n$ self-distances $d_{ii}=0$.",
+          "tags": [
+            "path-length",
+            "harmonic-mean"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Complex Networks p.65"
+          ],
+          "q": "State the expression for the fraction of nodes with degree k (= probability of a node having degree k) in case of a power-law degree distribution!",
+          "answer": "For a power-law degree distribution the fraction of nodes with degree $k$ is\n\n$$p_k \\sim k^{-\\alpha}$$\n\ni.e. it decays as a power of the degree with exponent $-\\alpha$ (typically $2 \\le \\alpha \\le 3$).",
+          "extend": "Contrast with an exponential distribution $p_k \\sim e^{-k/\\kappa}$; power-law examples in the deck include the WWW, Internet, citation and metabolic networks.",
+          "tags": [
+            "degree-distribution",
+            "power-law"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.65"
+          ],
+          "q": "If a power-law distribution has an exponent of (−α): What is the exponent of the corresponding cumulative distribution?",
+          "answer": "The cumulative distribution is $P_k = \\sum_{k' = k}^{\\infty} p_{k'}$. Summing (integrating) $p_{k'} \\sim k'^{-\\alpha}$ raises the exponent by one:\n\n$$P_k \\sim \\sum_{k' = k}^{\\infty} k'^{-\\alpha} \\sim k^{-(\\alpha - 1)}$$\n\nso the cumulative distribution has exponent $-(\\alpha - 1)$.",
+          "extend": "This is why exponents are often estimated from the cumulative curve: it is less noisy, and one just adds $1$ to the fitted slope to recover $\\alpha$.",
+          "tags": [
+            "power-law",
+            "cumulative-distribution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Complex Networks p.65"
+          ],
+          "q": "Sketch a power-law distribution in a log-log coordinate system!",
+          "answer": "In log-log axes a power law becomes a **straight line with negative slope $-\\alpha$**, since\n\n$$\\log p_k = -\\alpha \\log k + \\text{const}.$$\n\nSketch: axes $\\log k$ (horizontal) and $\\log p_k$ (vertical); plot a straight, downward-sloping line of slope $-\\alpha$ (e.g. for $p_k = k^{-2}$ the line falls one decade in $p_k$ per half-decade in $k$).",
+          "extend": "This straight-line signature is the standard visual test for a power law; an exponential $p_k \\sim e^{-k/\\kappa}$ instead curves downward (it is straight on a log-linear plot, not log-log).",
+          "tags": [
+            "power-law",
+            "log-log-plot"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Complex Networks p.66"
+          ],
+          "q": "What are the two disadvantages of the assortativity measure $Q = \\frac{\\sum_i P(i|i) - 1}{N - 1}$ with $P(j|i) = e_{ij}/\\sum_j e_{ij}$ and a normalized mixing matrix $e = \\frac{E}{\\lVert E \\rVert},\\ \\sum_{ij} e_{ij} = 1$?",
+          "answer": "1. **Asymmetry of $E$:** the mixing matrix is generally not symmetric, so conditioning on $i$ vs. on $j$ gives *two different values* — the measure is not uniquely defined.\n2. **It does not respect the sizes of the classes:** all classes are weighted equally regardless of how many nodes/edges they contain, so large and small groups distort $Q$.",
+          "extend": "The deck's preferred fix is the modularity-style coefficient $r = \\dfrac{\\operatorname{Tr}\\, e - \\lVert e^2 \\rVert}{1 - \\lVert e^2 \\rVert}$, which is symmetric and normalized.",
+          "tags": [
+            "assortativity",
+            "mixing-matrix"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.66"
+          ],
+          "q": "Give a precise expression for the degree distribution $p_k$ in a Poisson Random Graph model $G_{n,p}$! Qualitatively sketch $p_k$ for $n \\to \\infty$, keeping the mean degree z fixed! (Hint: the Poisson approximation for $p_k$ is $p_k \\sim \\frac{z^k e^{-z}}{k!}$)",
+          "answer": "Each of a node's $n-1$ possible edges is present independently with probability $p$, so the degree is binomial:\n\n$$p_k = \\binom{n-1}{k} p^k (1-p)^{\\,n-1-k}.$$\n\nTaking $n \\to \\infty$ with the mean degree $z = (n-1)p$ held fixed gives the **Poisson** limit\n\n$$p_k = \\frac{z^k e^{-z}}{k!}.$$\n\n**Sketch:** a single-humped (unimodal) curve, rising from $p_0 = e^{-z}$, peaking near $k = z$, then falling off faster than exponentially — sharply concentrated around $z$ with no heavy tail.",
+          "extend": "The concentrated Poisson tail is exactly why random graphs are a poor model for real networks, which show heavy power-law tails.",
+          "tags": [
+            "random-graph",
+            "poisson",
+            "degree-distribution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Complex Networks p.66"
+          ],
+          "q": "Emergence of a giant component in a Poisson random graph model: Explain the following expression for the fraction of nodes u that do not belong to the giant component: $u = \\sum_{k=0}^{\\infty} p_k u^k$! (1–2 sentences) For $p_k = \\frac{z^k e^{-z}}{k!}$ derive a transcendental equation for $S = 1 - u$! Sketch S qualitatively as a function of z! Explain in 1 sentence the relation to phase transitions!",
+          "answer": "**Meaning:** $u$ is the probability a node is *not* in the giant component, which happens only if none of its edges lead into it; a node of degree $k$ has this probability $u^k$, and averaging over the degree distribution $p_k$ gives the self-consistency equation $u = \\sum_k p_k u^k$.\n\n**Derivation (Poisson):**\n\n$$u = \\sum_{k=0}^{\\infty} \\frac{z^k e^{-z}}{k!}\\, u^k = e^{-z}\\sum_k \\frac{(zu)^k}{k!} = e^{-z} e^{zu} = e^{-z(1-u)}.$$\n\nSubstituting $u = 1 - S$ yields the transcendental equation\n\n$$S = 1 - e^{-zS}.$$\n\n**Sketch of $S(z)$:** $S = 0$ for all $z \\le 1$, then a non-trivial solution branches off continuously at $z = 1$ and $S$ rises toward $1$ as $z$ grows.\n\n**Phase transition:** the sudden appearance of the giant component at the critical mean degree $z = 1$ is a continuous (second-order) phase transition.",
+          "extend": "$z_c = 1$ is the percolation threshold: below it only small $O(\\log n)$ components exist, above it a unique $O(n)$ giant component forms.",
+          "tags": [
+            "giant-component",
+            "phase-transition",
+            "percolation"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.67"
+          ],
+          "q": "Watts-Strogatz model: informally describe the model for D=1!",
+          "answer": "Start from a **one-dimensional ring lattice** of $n$ nodes in which every node is joined to its $2k$ nearest neighbours (a regular, highly clustered graph). Then go through each edge and, **with probability $p$, rewire it** to a randomly chosen node. The parameter $p$ interpolates between the ordered lattice ($p = 0$) and a random graph ($p = 1$); for small intermediate $p$ a few long-range \"shortcuts\" appear that dramatically shorten path lengths while local clustering stays high — reproducing the small-world property.",
+          "extend": "$D=1$ refers to the underlying lattice dimension; the same construction generalizes to higher-dimensional lattices.",
+          "tags": [
+            "watts-strogatz",
+            "small-world"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.67"
+          ],
+          "q": "Watts-Strogatz model: Interpret / explain the following diagram in view of the rewiring parameter p! (1–2 sentences)",
+          "answer": "The diagram plots the normalized mean vertex–vertex distance and the clustering coefficient against the rewiring probability $p$ (log axis). As $p$ increases from $0$, the **mean path length collapses very early** — even a handful of random shortcuts is enough to make distances random-graph-like — whereas the **clustering coefficient stays high and only drops much later** at large $p$. The wide intermediate range where distance is already low but clustering is still high is precisely the **small-world regime**.",
+          "extend": "The separation of the two curves exists because one shortcut affects the global path length of many nodes but barely changes local triangle density.",
+          "tags": [
+            "watts-strogatz",
+            "clustering",
+            "path-length"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 2,
+          "sources": [
+            "Slide: Complex Networks p.67"
+          ],
+          "q": "Watts-Strogatz variant (2) (only additional shortcuts), degree distribution $p_j = \\binom{L}{j-2k}\\left[\\frac{2kp}{L}\\right]^{j-2k}\\left[1 - \\frac{2kp}{L}\\right]^{L-j+2k}$ for $j \\ge 2k$, and $p_j = 0$ for $j < 2k$. Why is $p_j = 0$ for $j < 2k$?",
+          "answer": "In variant (2) shortcuts are **only added, never removed** — no original lattice edge is ever deleted. Hence every node keeps its $2k$ initial ring connections and can only *gain* degree. Its degree is therefore always $j \\ge 2k$, so the probability of any degree below $2k$ is exactly zero.",
+          "extend": "The extra degree $j - 2k$ (the number of added shortcut ends) is what follows the binomial term — a node can only have $0, 1, 2, \\dots$ shortcuts on top of its baseline $2k$.",
+          "tags": [
+            "watts-strogatz",
+            "degree-distribution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Complex Networks p.67"
+          ],
+          "q": "What is the meaning of the expression 2kp/L?",
+          "answer": "$\\frac{2kp}{L}$ is the **success probability of the binomial** degree distribution: for each of the $L$ possible shortcut endpoints, it is the probability that it connects to a given vertex. Consequently the expected number of shortcut ends attached to a vertex is $L \\cdot \\frac{2kp}{L} = 2kp$, i.e. the **mean extra degree** a node acquires from shortcuts.",
+          "extend": "Here $L$ (= $n$) is the number of trials; total shortcut ends added scale with the number of original edges rewired, $\\sim nkp$.",
+          "tags": [
+            "watts-strogatz",
+            "degree-distribution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 3,
+          "sources": [
+            "Slide: Complex Networks p.67"
+          ],
+          "q": "Model of Price: Informally motivate the terms on the right side of the recursion equation for the net change of $np_k$ per added vertex: $(n+1)p_{k,n+1} - np_{k,n} = \\left[k\\,p_{k-1,n} - (k+1)\\,p_{k,n}\\right]\\frac{m}{m+1}$",
+          "answer": "The left side is the **net change in the number of vertices of degree $k$** when one new vertex (with $m$ outgoing citations) is added. On the right, citations attach by **preferential attachment** (probability $\\propto$ current degree):\n\n- $+\\,k\\,p_{k-1,n}$: vertices currently of degree $k-1$ receive a new citation and are promoted *into* the degree-$k$ class; the rate is proportional to their degree $k-1$ (written as the gain factor $k$ acting on $p_{k-1}$).\n- $-\\,(k+1)\\,p_{k,n}$: vertices currently of degree $k$ receive a citation and are promoted *out* to degree $k+1$, a loss proportional to their degree.\n- $\\frac{m}{m+1}$: the normalization from Price's shifted attachment rule ($\\propto k + 1$ with $m$ edges per new vertex), i.e. the probability that a given edge lands on a particular vertex per unit of degree.",
+          "extend": "Solving this recursion in the stationary limit gives Price's power law $p_k \\sim k^{-\\alpha}$ with $\\alpha = 2 + 1/m$.",
+          "tags": [
+            "price-model",
+            "preferential-attachment"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 4,
+          "sources": [
+            "Slide: Complex Networks p.68"
+          ],
+          "q": "Network resilience: what is the difference in effect between randomly removing nodes with (a) constant probability q or (b) removing the highest degree nodes? (Explain informally in 1-2 sentences!)",
+          "answer": "In a power-law (scale-free) network the two attack modes differ drastically:\n\n- **(a) Random removal** (each node with constant probability $q$): almost **no effect** on mean distances / connectivity, because the overwhelming majority of nodes are low-degree, so removing random ones barely alters the structure — such networks are *robust to random failure*.\n- **(b) Removing the highest-degree nodes** (hubs): a **drastic effect** — mean path length shoots up and the network quickly fragments, because the few hubs hold the whole network together — such networks are *fragile to targeted attack*.",
+          "extend": "This robust-yet-fragile behaviour motivates targeted vaccination of hubs to disrupt disease spread in human contact networks.",
+          "tags": [
+            "resilience",
+            "robustness",
+            "scale-free"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 5,
+          "sources": [
+            "Slide: Complex Networks p.68"
+          ],
+          "q": "Models of Epidemiology: quantities: susceptibles s, infectives i, recovered r, infection rate β, recovery rate γ: Explain the pragmatics of / interpret the following set of differential equations: $\\frac{ds}{dt} = -\\beta i s,\\quad \\frac{di}{dt} = \\beta i s - \\gamma i,\\quad \\frac{dr}{dt} = \\gamma i$",
+          "answer": "This is the **SIR model** (fractions $s + i + r = 1$):\n\n- $\\dfrac{ds}{dt} = -\\beta i s$: susceptibles *decrease* through infectious contacts; the rate is proportional to the meeting frequency of susceptibles and infectives $i\\,s$, scaled by the infection rate $\\beta$.\n- $\\dfrac{di}{dt} = \\beta i s - \\gamma i$: infectives *gain* newly infected individuals ($+\\beta i s$) and *lose* those who recover ($-\\gamma i$).\n- $\\dfrac{dr}{dt} = \\gamma i$: recovered (immune/removed) individuals grow as infectives recover at rate $\\gamma$.\n\nThe totals are conserved, and the three flows chain together: $S \\to I \\to R$.",
+          "extend": "An epidemic grows only if $\\frac{di}{dt} > 0$ at the start, i.e. when the basic reproduction number $R_0 = \\beta s_0/\\gamma > 1$.",
+          "tags": [
+            "epidemiology",
+            "SIR",
+            "differential-equations"
+          ]
         }
       ]
     }
